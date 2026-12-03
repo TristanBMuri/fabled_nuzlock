@@ -277,8 +277,8 @@ and the resulting `src/` equals the branch's. The old patch was exactly `git dif
   known, encounter gates of trainer-less zones rough, shops / gifts / hidden items not placed,
   random team variants reduced to Team 1. The 3.0 and Vanilla folders of the same commit are
   untested with the converter.
-- Not re-run at the end: the step-3 AI diff after the last two engine commits (they touch only
-  `bdsp_play`, not the AI; the AI diff after the move-patch change was exact: 720/720).
+- Re-run at the end on the final build: the AI diff, off-policy 630 decisions (TV 0.001: the
+  last-turn-confusion class) and on-policy bosses 792 decisions (TV 0.000), top choice 100% both.
 
 ## Cost (for the paper's "cost of adding a game")
 
