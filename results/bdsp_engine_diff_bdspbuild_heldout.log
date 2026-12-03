@@ -5,7 +5,7 @@
          1  volatile:lockon
   engine error:    1 (0%)
          1  Invalid move for s2: uproar
-  compared:        995; disagree: 15 (2%)
+  compared:        995; disagree: 14 (1%)
         10  missing
         10  tv
          7  hp
@@ -22,4 +22,4 @@
       pikachu            1/6
       kricketune         1/78
       dreameater         1/2
-      bite               1/37
+      bulletseed         1/6

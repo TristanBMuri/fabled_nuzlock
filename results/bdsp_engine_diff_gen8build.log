@@ -4,7 +4,6 @@
        338  item:quickclaw
        288  item:roseincense
        222  item:metronome
-        14  volatile:metronome0
          4  item:mentalherb
          4  volatile:lockon
          4  item:zoomlens
@@ -29,23 +28,3 @@
       kinesis            1/1
       bulldoze           1/3
       crunch             1/5
-
-turn 1: infernape ['blaze', 'fistplate'] bibarel  vs  stunky ['aftermath', ''] memento  flags=['missing', 'extra', 'tv'] dhp=[-0.0, 0.0]
-   engine 0.00  showdown 1.00  ((1, '', (-4, 0, -4, 0, 0, 0, 0), (0, 1, 2, 3, 4, 5), ()), (0, 'fnt', (), (1,), ()), 'none')
-   engine 1.00  showdown 0.00  ((1, '', (-2, 0, -2, 0, 0, 0, 0), (0, 1, 2, 3, 4, 5), ()), (0, 'fnt', (), (1,), ()), 'none')
-
-turn 2: bibarel ['simple', 'splashplate'] swordsdance  vs  glameow ['owntempo', ''] taunt  flags=['missing', 'extra', 'tv'] dhp=[-0.0, -0.0]
-   engine 1.00  showdown 0.00  ((1, '', (-2, 0, -4, 0, 0, 0, 0), (0, 1, 2, 3, 4, 5), ()), (1, '', (0, 0, 0, 0, 0, 0, 0), (1,), ()), 'none')
-   engine 0.00  showdown 1.00  ((1, '', (0, 0, -4, 0, 0, 0, 0), (0, 1, 2, 3, 4, 5), ()), (1, '', (0, 0, 0, 0, 0, 0, 0), (1,), ()), 'none')
-
-turn 2: torterra ['overgrow', 'softsand'] strength  vs  haunter ['levitate', ''] curse  flags=['missing', 'extra', 'tv', 'hp'] dhp=[0.25, 0.495]
-   engine 1.00  showdown 0.00  ((0, '', (2, 0, 0, 0, 0, 0, 0), (0, 1, 2, 3, 4, 5), ()), (0, '', (1, 1, 0, 0, -1, 0, 0), (0, 1, 2), ()), 'none')
-   engine 0.00  showdown 1.00  ((0, '', (2, 0, 0, 0, 0, 0, 0), (0, 1, 2, 3, 4, 5), ()), (0, '', (0, 0, 0, 0, 0, 0, 0), (0, 1, 2), ()), 'none')
-
-turn 2: bibarel ['simple', 'splashplate'] swordsdance  vs  remoraid ['sniper', ''] gyarados  flags=['missing', 'extra', 'tv'] dhp=[-0.0, -0.0]
-   engine 0.00  showdown 1.00  ((3, '', (2, 0, 0, 0, 0, 0, 0), (0, 1, 2, 3, 4, 5), ()), (0, '', (0, 0, 0, 0, 0, 0, 0), (0, 1, 2), ()), 'none')
-   engine 1.00  showdown 0.00  ((3, '', (1, 0, 0, 0, 0, 0, 0), (0, 1, 2, 3, 4, 5), ()), (0, '', (0, 0, 0, 0, 0, 0, 0), (0, 1, 2), ()), 'none')
-
-turn 1: infernape ['blaze', 'fistplate'] bibarel  vs  marill ['thickfat', ''] charm  flags=['missing', 'extra', 'tv'] dhp=[-0.0, -0.0]
-   engine 0.00  showdown 1.00  ((1, '', (-4, 0, 0, 0, 0, 0, 0), (0, 1, 2, 3, 4, 5), ()), (0, '', (0, 0, 0, 0, 0, 0, 0), (0, 1), ()), 'none')
-   engine 1.00  showdown 0.00  ((1, '', (-2, 0, 0, 0, 0, 0, 0), (0, 1, 2, 3, 4, 5), ()), (0, '', (0, 0, 0, 0, 0, 0, 0), (0, 1), ()), 'none')
