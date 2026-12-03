@@ -4,6 +4,18 @@ The agent's report (and its memory if restarted). Branches: project `t3/bdsp-rus
 (this checkout), engine `t3/bdsp-rust-engine-port` in `poke-engine/` (a worktree of the fork,
 based on `nuzlock` fcf6b95). Nothing merged, nothing pushed.
 
+## Summary (final, 2026-12-03 23:50)
+
+| step | result (all measured tonight; commands in each section) |
+|---|---|
+| 1 baseline | pytest 61/61; engine gen8 939/939; rr: the known 50 failures (incl. 3 test_rr_conformance already failing on `nuzlock`); engine_diff Gen 8 974/1000, RR 383/400 |
+| 2 BDSP mechanics | feature `bdsp`, package `poke_engine_bdsp`; BDSP trainer positions agreeing with Showdown **31.3% -> 98.5%** (held-out boxes **98.1%**) |
+| 3 Gen 4 AI in Rust | the Rust AI's exact choice distribution **equals the Python AI's on 2777 of 2780 decisions** (full information, off- and on-policy, routes and bosses); 98.4-98.7% top-choice agreement under the planner's partial information; 18 us a decision |
+| 4 fights end to end | seed 300, 31 fights x 8: Showdown path vs engine path **same majority outcome 31/31, mean abs. dP(win) 0.012, 48x less compute**; same player on both simulators (hybrid): within noise on the 6 hardest fights x 64 after two engine-path fixes (PP, damage rolls) |
+| 5 Luminescent | `scripts/build_luminescent.py` (data gitignored, AGPL), 531 trainers in story order; engine gaps: 0 unknown species / moves / abilities, 2 items (done), 18 changed moves (done: `POKE_ENGINE_MOVE_PATCH`), 472 changed species (done via `rl/game_state.py`, equal to Showdown's state on all 37,920 BDSP mons tested); fights run engine-only, **unverified** (no reference sim) |
+| 6 patch | `rl/poke-engine.patch` = `git diff f7b147f` of the engine branch; applies cleanly to f7b147f and reproduces `src/` exactly |
+| after | gen8 and rr builds unchanged: engine outcome tables identical on all 1000 Gen 8 and 400 RR engine_diff positions (975/1000 and 380/400 agree: Showdown sampling noise, 3 borderline flags flip each way); rr test failures identical; gen8 939/939; bdsp 955/955 |
+
 ## Setup (decisions)
 
 - The T3 harness had already made `poke-engine/` a worktree of the fork on branch
@@ -63,6 +75,10 @@ dump's `volatileData` carries the Metronome item's `numConsecutive`.
 | Gen 8 build (before), seeds 300-303 | 67% (items) | 4.6% | 31.3% |
 | bdsp build, seeds 300-303 (development) | 0.5% | 1.0% | **98.5%** |
 | bdsp build, seeds 310-313, sampling seed 1 (held out) | 0.4% | 1.5% | **98.0%** |
+
+Final build (after steps 3-5 also changed the converter: Belch, Ghost Curse; and the engine:
+Safety Goggles, Terrain Extender), re-measured at the end: development 985/1000 = **98.5%**, held
+out 981/1000 = **98.1%**, Gen 8 build 313/1000 (`results/bdsp_engine_diff_*.log`).
 
 Reproduce: `uv run python rl/bdsp_matchups.py --seeds 300-303` (2 s), then
 `uv run python rl/bdsp_engine_diff.py --positions 1000` (`--build gen8` for the before row;
@@ -145,11 +161,41 @@ chooser's box at the level cap), every boss and every 20th route trainer.
 
 The fights that are not sure wins agree within the noise of 8 battles: Candice deaths 0.62 / 0.88,
 Volkner 0.25 / 0.12, Bertha 0.50 / 1.25, Lucian 1.12 / 0.88, Cynthia wins 0.62 / 0.88 and deaths
-4.12 / 3.88. Flint: the engine lost 2 of 8 with no death: the 100-turn cap (a long stall; the
-Showdown path's searched Flint fight took 393 s for 8 battles). Seed 301, bosses only: see below
-(added when the run finished). Not measured: whether the two paths agree on a run (whole
-gauntlet) rather than fight by fight; the engine path's MCTS is not the Showdown path's searcher
-(different players), so agreement here is of outcomes, not of decisions.
+4.12 / 3.88. Seed 301, bosses only (`results/bdsp_fights_s301_bosses.log`): Cynthia 0.50 / 1.00
+and **Flint 1.00 / 0.12 (7 of 8 engine fights lost at the 100-turn cap)**. Both gaps were
+followed up:
+
+**Separating the player from the simulator.** The two paths have different players (the calc
+bot's rollout search on partial information vs MCTS against an exact AI model). A third path,
+`--paths hybrid`: the fight on Showdown against the Python AI, the player = the same engine MCTS
+deciding on the converted state each turn. Hybrid vs engine = the same player on two simulators.
+- **Flint was an engine bug, now fixed**: Luxray with Choice Specs locked into Rest, an endless
+  loop: poke-engine deducts PP only below 10 (a search shortcut), so a 10-PP move never ran out.
+  `bdsp_play` now deducts every use in the played fight (changing generate_instructions instead
+  broke 640 vanilla tests, which expect exact instruction lists: reverted). Seed 301 Flint after:
+  16 / 16 wins, 0 turn-cap losses.
+- **Cynthia was mostly the player**: the hybrid (same MCTS player on Showdown) wins as often as
+  the engine path.
+- **A residual bias, found and fixed**: on the six hardest fights x 64 battles, the engine path
+  gave the player ~0.15-0.25 fewer deaths a fight than the hybrid. Half of it is the information
+  regime (the Python AI on Showdown plays with partial information by default, the Rust AI with
+  full; `--full-info`), the rest was `bdsp_play` drawing outcomes with mean damage
+  (`branch_on_damage=false`): a KO on high rolls never happens. With damage rolls sampled:
+
+| six hardest fights x 64 battles, P(win) / deaths a fight | hybrid, partial info | hybrid, full info | engine, mean damage | **engine, rolls sampled** |
+|---|---|---|---|---|
+| seed 300 (Candice, Volkner, Bertha, Flint, Lucian, Cynthia) | 0.945 / 0.98 | 0.969 / 0.91 | 0.979 / 0.83 | **0.948 / 1.02** |
+| seed 301 | 0.990 / 0.64 | 0.997 / 0.53 | 0.997 / 0.41 | **0.992 / 0.56** |
+
+**Final run, final engine, all three paths** (`results/bdsp_fights_final_s300.log`, seed 300, 31
+fights x 8): P(win) Showdown 0.976 / hybrid 0.992 / engine 0.988; deaths a fight 0.302 / 0.169 /
+0.250; Showdown vs engine same majority outcome **31/31**, mean abs. dP(win) 0.012, deaths 0.125,
+**48x less compute** (1203 s vs 25 s summed); hybrid vs engine 31/31, 0.004, 0.097.
+
+With 64 battles the standard error of deaths a fight is ~0.1: the final engine path is within
+noise of the same player on Showdown with full information (`results/bdsp_fights_hard64_*.log`).
+All 31-fight runs, hybrid vs engine (16 battles a fight, before the rolls fix): same majority
+outcome 62 / 62 after the PP fix, mean |dP(win)| 0.000 / 0.012.
 
 Reproduce: `uv run python rl/bdsp_fights.py --seed 300 --battles 8 --every 20 --workers 6` (~8 min
 wall with another job on the machine).
@@ -181,7 +227,7 @@ TMs / held items only from the ground items of zones with trainers (no shops, gi
 | | count | status |
 |---|---|---|
 | species / moves / abilities unknown to the engine | **0 / 0 / 0** | nothing to do |
-| items unknown to the engine | 2 (Safety Goggles, Terrain Extender; 1 trainer mon each) | open |
+| items unknown to the engine | 2 (Safety Goggles, Terrain Extender; 1 trainer mon each) | **done** (bdsp.rs, 2 tests) |
 | moves whose numbers differ from Showdown gen 8 | **18** of 564 used: power 18, accuracy 4, type 2 (Cut Grass, Rock Climb Rock), PP 10 | **done** for the engine: `POKE_ENGINE_MOVE_PATCH` |
 | species whose base stats / types / abilities differ from Showdown gen 8 | **472 of 629** (abilities 370, stats 188, types 52; 27 forms not in gen 8) | **done** for the engine via `rl/game_state.py`: the state carries stats, types and abilities |
 | ability / item *effects* changed in Luminescent's code | not visible in the tables | unknown |
@@ -200,9 +246,57 @@ TMs / held items only from the ground items of zones with trainers (no shops, gi
 - `rl/engine_fights.py --game luminescent`: Luminescent fights entirely on the engine (state
   from the folder, move patch on, `bdsp_play`). There is **no reference simulator** for
   Luminescent (the Showdown clones are read-only and have no Luminescent mod), so these fights
-  are unverified: the engine's Gen 8 ability effects stand in for Luminescent's, and the AI
-  scores with vanilla move numbers.
+  are unverified: the engine's Gen 8 ability effects stand in for Luminescent's. Seed 300's
+  walk (the env's capped box, fast chooser), 37 fights x 8 battles in **9 s wall**: every fight
+  won, 0.15 deaths a fight (E4 Aaron 1.25, Lucian 1.38, Cynthia 1.00; `results/lumi_engine_fights_s300.log`).
+  Luminescent is meant to be hard; the capped box vs Team 1 sets wins anyway: worth a look by the
+  owner before trusting the folder (level rule, IVs / EVs of Luminescent trainers, Team 1 choice).
+- Changed in the env for nothing: two BDSP-specific constants in scripts/ would need one line each
+  for a new game, which I did not edit (the other agent's refactor): `gauntlet.STONE_GATE`
+  (`rl/bdsp_matchups.py --game` sets it at run time) and the rival name `Pokémon Trainer Cedric`
+  (the converter uses that name). The planner's Showdown battles (runner.py,
+  gen8customgamenogimmicks) would play Luminescent with vanilla data: use the engine path.
 
-## Cost so far
+## Step 6: the fork's backup patch (done)
 
-Steps 1-2: ~35 min wall time (22:20-22:55). Step 3: ~1 h 10 min (to ~00:05). Rust builds are incremental, ~7 s.
+`rl/poke-engine.patch` = `git diff f7b147f HEAD` inside `poke-engine/` (the engine branch: `nuzlock`
+plus the 8 BDSP commits), 51 files, 852 kB. Checked: `git apply` on an export of f7b147f succeeds
+and the resulting `src/` equals the branch's. The old patch was exactly `git diff f7b147f nuzlock`.
+
+## Unfinished or doubtful
+
+- BDSP conformance left: Copycat, Power Swap, a sound move through Substitute, Sweet Scent's
+  evasion, Lock-On / Mind Reader and Mean Look (`trapper`) volatiles, Uproar, Struggle (the engine
+  refuses it; the Rust AI then returns every option): ~1.5% of positions together.
+- The AI: three positions in 2780 (confusion on its last turn, dropped by the converter); the
+  partial-information regime of the planner is not modelled (the engine state is full information).
+- `bdsp_play` is a full-information player against an exact AI model: it is not the planner's
+  battler. Plugging the engine into plan_gauntlet.py was out of scope (not rewritten, as asked).
+- The volatile bitset (u128) has 5 free bits left (123 used).
+- Luminescent: no reference simulator, ability / item effect changes in Luminescent's code not
+  known, encounter gates of trainer-less zones rough, shops / gifts / hidden items not placed,
+  random team variants reduced to Team 1. The 3.0 and Vanilla folders of the same commit are
+  untested with the converter.
+- Not re-run at the end: the step-3 AI diff after the last two engine commits (they touch only
+  `bdsp_play`, not the AI; the AI diff after the move-patch change was exact: 720/720).
+
+## Cost (for the paper's "cost of adding a game")
+
+- Wall time: 22:20 -> 23:50 = **~1.5 h** for everything above, one agent, with another agent's
+  7-worker job on the machine. By step: setup + baseline ~10 min; BDSP mechanics ~15 min; the AI
+  port and its exact diff ~25 min; fights end to end incl. two engine-path bugs ~30 min;
+  Luminescent converter, gap list, state builder, items ~20 min; final checks ~10 min.
+- Compute: every measurement ran in seconds to ~8 min (6 workers); the slow part is always the
+  Showdown reference (1203 s of 1228 s in the final 3-path run).
+- Tokens: not metered by me; a rough guess from the session length is 3-5 M input tokens
+  (mostly re-read context) and ~0.15 M output tokens.
+- Size: engine +4.4k lines (21 files: bdsp.rs ~400, bdsp_ai.rs ~1150, bdsp_ai_data.rs ~830
+  generated, bdsp_play.rs ~120, tests ~250, small hooks); project: 9 new Python files
+  (~1300 lines: rl/bdsp_matchups.py, bdsp_engine_diff.py, bdsp_ai_data.py, bdsp_ai_diff.py,
+  bdsp_fights.py, game_state.py, engine_fights.py, lumi_gaps.py, scripts/build_luminescent.py)
+  and +~25 lines in existing files (rl/convert.py, rl/engine_diff.py, ai_util/sim_bridge.js: 2
+  lines, pyproject.toml, .gitignore, rl/README.md).
+- What made it cheap: BDSP's reference battles were already Gen 8 Showdown, so the engine needed
+  content (items), not mechanics; the Python AI was readable line for line; exact enumeration of
+  both AIs' rolls turned "agreement" into an equality test that found the one float-order bug.
+  A game with its own mechanics (RR) or no reference sim (Luminescent) costs more.
