@@ -77,6 +77,52 @@ design: Stockpile has no layers (a 4th Stockpile still boosts; Spit Up power unc
 Metronome count ignores whether the last move failed, Quick Claw does not combine with Quick Draw.
 The engine's volatile bitset is a u128: 122 of 128 bits are now used.
 
+## Step 3: the Gen 4 trainer AI in Rust (done)
+
+`poke-engine/src/genx/bdsp_ai.rs` (~1100 lines, `#[cfg(feature = "bdsp")]`): `ai_util/bdsp_ai.py`
+line for line (the switch check, Basic / EvalAttack / Expert over every usable move, the post-KO
+switch-in), deciding on the numbers the Python AI sees, not on the engine's mechanics: poke-env's
+move data and the Gen 4 effect classes come from a generated table (`rl/bdsp_ai_data.py` ->
+`src/genx/bdsp_ai_data.rs`, 796 moves), and calc_bot's damage formula is ported term for term at
+the max roll, in f64 and in the Python's operation order (it multiplies and divides by a multi-hit
+move's expected hits, and that float rounding decides ties between Fury Swipes and a single hit:
+found by the diff). Every random roll of the Python AI (`_odds`, `randrange`, the tie-break) is a
+weighted coin; `bdsp_ai_choice_weighted` enumerates all of them depth first and returns each choice
+with its exact probability (sampling 2048 times past 2048 branches; never reached in the diffs).
+18 us a decision at bosses. Bindings: `bdsp_ai_choice_weighted`, `bdsp_ai_debug` (per-move script
+deltas with every roll forced one way), `mcts_vs_ai` / `monte_carlo_tree_search_vs_ai` (MCTS with
+side two drawn from the AI, as RR's).
+
+**Measured** (`rl/bdsp_ai_diff.py`): BDSP fights on Showdown, p2 = the Python AI; at every p2
+decision with more than one option, the Python AI's rolls are enumerated too (its `random` and
+`_odds` patched with the same depth-first walk), so both distributions are exact; agreement =
+the most probable choices overlap, tv = total variation between the two distributions.
+
+| positions (`results/bdsp_ai_diff.log`) | decisions | top choice agrees | mean TV | exactly equal |
+|---|---|---|---|---|
+| off-policy (p1 = calc bot), all trainers | 634 | 100.0% | 0.000 | all |
+| on-policy (p1 = engine MCTS vs the Rust AI), all trainers | 606 | 100.0% | 0.000 | all |
+| off-policy, bosses only | 693 | 100.0% | 0.003 | all but 1-2 |
+| on-policy, bosses only (3 seeds) | 758 / 820 / 709 | 99.9-100% | 0.001-0.002 | all but 1-3 |
+| off-policy, the planner's partial information (the Python AI sees only revealed mons) | 642 | 98.4% | 0.015 | |
+| bosses, partial information | 764 | 98.7% | 0.010 | |
+
+RR's port reached 97% / 96% (a looser measure: the Python pick in the Rust top set). Here the two AIs
+are the same AI on full information. **Disagreement classes left:** (1) confusion on its last turn:
+the converter drops it (Showdown ends it before the move) but the Python AI still sees the foe as
+confused (Confuse Ray -5); all residual cases in the full-information runs. (2) After a faint,
+poke-env's mirror keeps the fainted mon's stat stages, Showdown and so the converted state have
+cleared them, so the post-KO damage ranking can pick another mon (3 of 777 in one run). (3) Under
+the planner's default partial information the Python AI counts only the player's revealed mons
+(hazards scored -10 while the player's bench is unseen) and only revealed moves; the engine state
+is full information, so the Rust AI plays the full-docs regime. (4) No PP left: the Python AI
+Struggles, the engine has no Struggle (the Rust AI then returns every option). Converter fixes found
+here: Belch is disabled until Showdown offers it (the engine had no berry rule), and the Ghost Curse
+has its own volatile `ghostcurse` (the vanilla CURSE mark stays, so the vanilla tests pass).
+
+Reproduce: `uv run python rl/bdsp_ai_diff.py --battles 200 --workers 6` (seconds; `--p1 engine`
+on-policy, `--bosses`, `--partial-info`; `--rescore <log>` re-runs a Rust build on saved states).
+
 ## Cost so far
 
-Steps 1-2: ~35 min wall time (22:20-22:55). Rust builds are incremental, ~7 s.
+Steps 1-2: ~35 min wall time (22:20-22:55). Step 3: ~1 h 10 min (to ~00:05). Rust builds are incremental, ~7 s.
