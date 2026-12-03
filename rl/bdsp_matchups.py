@@ -18,6 +18,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
+import gauntlet  # noqa: E402
+
+if "--game" in sys.argv:  # the game folder under data/ (before the env reads it at import)
+    gauntlet.GAME = sys.argv[sys.argv.index("--game") + 1]
+    if gauntlet.GAME not in gauntlet.STONE_GATE:  # a new game: evolution stones at the second gym, as BDSP
+        gyms = [e["location"] for e in gauntlet.load_game()["order"] if e["breakpoint"] == "gym_leader"]
+        gauntlet.STONE_GATE[gauntlet.GAME] = gyms[1]
+
 import plan_gauntlet as pg  # noqa: E402
 from nuzlocke_env import ORDER, NuzlockeEnv  # noqa: E402
 
@@ -44,6 +52,7 @@ def main():
     ap.add_argument("--seeds", default="300-303", help="a range a-b or a comma list")
     ap.add_argument("--slice", type=int, default=len(ORDER))
     ap.add_argument("--out", default="logs/bdsp_matchups.jsonl")
+    ap.add_argument("--game", default="bdsp", help="data/<game> (read at import, see the top of the file)")
     args = ap.parse_args()
     a, _, b = args.seeds.partition("-")
     seeds = range(int(a), int(b) + 1) if b else [int(s) for s in args.seeds.split(",")]
