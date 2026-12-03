@@ -242,8 +242,9 @@ def apply(args: argparse.Namespace) -> None:
 
 
 def parser(doc: str = __doc__) -> argparse.ArgumentParser:
-    """The planner and rules flags (league_test.py takes the same ones)."""
-    ap = argparse.ArgumentParser(description=doc, formatter_class=argparse.RawDescriptionHelpFormatter)
+    """The planner and rules flags (league_test.py takes the same ones; a script's own --out replaces ours)."""
+    ap = argparse.ArgumentParser(description=doc, formatter_class=argparse.RawDescriptionHelpFormatter,
+                                 conflict_handler="resolve")
     ap.add_argument("--episodes", type=int, default=20)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--policy", choices=["calc"], help="'calc' for the damage-calc bot (ai_util/calc_bot.py); omitted = SimpleHeuristics")
