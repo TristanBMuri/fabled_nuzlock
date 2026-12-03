@@ -71,7 +71,7 @@ def run_job(env, args, path: str, j: int) -> list[dict]:
                 env.step(1 + i)
             env.step(0)  # the opener, searched like any breakpoint; the block follows locked
             if not env.done:
-                pg.play(env, args.lam, False, False)  # the rest of the block, party locked
+                pg.play(pg.resume(env), args.lam, False, False)  # the rest of the block, party locked
             deaths = before - sum(m.alive for m in env.roster)
             row = {"snapshot": stem, "replay": j, "rank": rank, "n_candidates": n, "fast_score": score,
                    "fast_p_win": p_win, "fast_p_death": float(np.mean(p_death)), "fast_progress": progress,

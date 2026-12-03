@@ -31,8 +31,9 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
-from nuzlocke_env import DEEP_HP, EVOS, MAX_PARTY, ORDER, RISK_BATTLES, SLICE_LEN, TRAINERS, NuzlockeEnv, Rules  # noqa: E402
+from nuzlocke_env import DEEP_HP, EVOS, MAX_PARTY, ORDER, RISK_BATTLES, SLICE_LEN, TRAINERS, BdspGame, NuzlockeEnv, Rules  # noqa: E402
 from gauntlet import load_species, pack_team, trainer_mons  # noqa: E402
+from run_env import RunEnv  # noqa: E402
 
 HP_WEIGHT = 0.2  # margin tie-breaker weight in the party score (most candidates show 0 deaths at n=8)
 SWAPS = "all"  # --swaps: score every single swap, or (hard) at breakpoints and when the cover six's own query is not clean
@@ -131,26 +132,37 @@ SNAPSHOT = ("run_id", "trainer_idx", "roster", "graveyard", "party", "_rival_fam
 
 def episode(env: NuzlockeEnv, seed: int, lam: float, verbose: bool, fast: bool = False,
             save: Path | None = None) -> dict:
-    env.reset(seed=seed)
+    run = RunEnv(BdspGame(env), "bdsp")
+    run.reset(seed)
     if EVENTS is not None:
         env.trace_tag, env.trace_seed = f"{EVENTS.name.removesuffix('.events.jsonl')}_s{seed}", seed
-    return play(env, lam, verbose, fast, save, seed=seed)
+    return play(run, lam, verbose, fast, save, seed=seed)
 
 
-def play(env: NuzlockeEnv, lam: float, verbose: bool, fast: bool = False, save: Path | None = None,
+def resume(env: NuzlockeEnv) -> RunEnv:
+    """The env's run as it stands (a restored League opener) under run_env."""
+    run = RunEnv(BdspGame(env), "bdsp")
+    run.reset()
+    return run
+
+
+def play(run: RunEnv, lam: float, verbose: bool, fast: bool = False, save: Path | None = None,
          seed: int | None = None) -> dict:
-    """The planner from the env's current state to the end of the run. save: pickle the
-    run state here at the League opener (once). seed: names the episode in the events."""
-    deaths, first_death_at, deaths_at, graves = 0, None, {}, []
-    while not env.done:
-        if env.phase == "ENCOUNTER":
-            alts, catch = env.pending[0], env.can_catch
+    """The planner from the run's current state to its end (run.game.env: the NuzlockeEnv). save:
+    pickle the run state here at the League opener (once). seed: names the episode in the events.
+    Returns the table's numbers; "row" is run_env's result row."""
+    env = run.game.env
+    graves = []
+    while not run.done:
+        if run.offer:
+            alts, catch = run.offer, env.can_catch
             pick = max(range(len(alts)), key=lambda i: final_bst(alts[i].species))  # the method choice
             if verbose:
                 print(f"  offer {' | '.join(f'{m.species}@{m.level}' for m in alts)}: "
                       f"{'caught ' + alts[pick].species if catch else 'no room'}  box {len(env.roster)}/{env.max_roster}")
-            env.step(1 + pick if catch else 0)
+            run.step(1 + pick if catch else 0)
             continue
+        team = None
         if env.party_locked:  # the League: no swaps, full heal between fights — the fielded party fights on
             if verbose:
                 print(f"  [locked] {ORDER[env.trainer_idx]['trainer_name']}: party fights on, "
@@ -160,37 +172,29 @@ def play(env: NuzlockeEnv, lam: float, verbose: bool, fast: bool = False, save: 
                 save.parent.mkdir(parents=True, exist_ok=True)
                 save.write_bytes(pickle.dumps({k: getattr(env, k) for k in SNAPSHOT}))
                 save = None
-            for i in choose_party(env, lam, verbose, fast):
-                env.step(1 + i)
-        alive_before = sum(m.alive for m in env.roster)
-        t = env.trainer_idx
-        fielded = [f"{env.roster[i].species}@{env.roster[i].level}" for i in env.party]
-        env.step(0)  # confirm -> battle
-        died = alive_before - sum(m.alive for m in env.roster)
-        deaths += died
-        if died:
-            deaths_at[t] = died
-            DEATHS_AT[t] = DEATHS_AT.get(t, 0) + died
-            for m in env.graveyard[-died:]:
-                DEATHS_BY_SPECIES[m.species] = DEATHS_BY_SPECIES.get(m.species, 0) + 1
-                graves.append([t, m.species])
+            team = choose_party(env, lam, verbose, fast)
+        f = run.step(team)[-1]
+        t, died = f["t"], len(f["died"])
+        for sp in f["died"]:
+            DEATHS_AT[t] = DEATHS_AT.get(t, 0) + 1
+            DEATHS_BY_SPECIES[sp] = DEATHS_BY_SPECIES.get(sp, 0) + 1
+            graves.append([t, sp])
         trace = f"trace_{env.trace_tag}_{t}.json" if ORDER[t]["breakpoint"] == "champion" else None
-        emit("battle", seed=seed, i=t, won=env.trainer_idx > t, party=fielded,
-             died=[m.species for m in env.graveyard[-died:]] if died else [], box=sum(m.alive for m in env.roster),
+        emit("battle", seed=seed, i=t, won=f["won"], party=f["team"], died=f["died"], box=sum(m.alive for m in env.roster),
              **({"trace": f"{EVENTS.parent.name}/{trace}"} if trace and EVENTS is not None else {}))
-        if env.trainer_idx == t:
+        if not f["won"]:
             LOSSES_AT[t] = LOSSES_AT.get(t, 0) + 1
-        if died and first_death_at is None:
-            first_death_at = t
         if verbose:
-            print(f"  trainer {t:2d} -> {'won' if env.trainer_idx > t else 'LOST'}, "
+            print(f"  trainer {t:2d} -> {'won' if f['won'] else 'LOST'}, "
                   f"deaths {died} | {env.render()}")
     if verbose:
         print(f"  end of run at trainer {env.trainer_idx}:\n{env.tracker()}")
-    r = {"cleared": env.trainer_idx, "deaths": deaths,
-         "cleared_no_death": env.trainer_idx if first_death_at is None else first_death_at,
-         "slice_clear": env.trainer_idx >= env.slice_len, "deaths_at": deaths_at}
-    emit("episode", seed=seed, cleared=r["cleared"], no_death=r["cleared_no_death"], deaths=deaths,
+    row = run.row()
+    r = {"cleared": row["cleared"], "deaths": len(row["deaths"]), "cleared_no_death": row["cleared_no_death"],
+         "slice_clear": row["cleared"] >= env.slice_len, "deaths_at": {}, "row": row}
+    for g in graves:
+        r["deaths_at"][g[0]] = r["deaths_at"].get(g[0], 0) + 1
+    emit("episode", seed=seed, cleared=r["cleared"], no_death=r["cleared_no_death"], deaths=r["deaths"],
          clear=r["slice_clear"], graves=graves, party=[f"{env.roster[i].species}@{env.roster[i].level}" for i in env.party])
     return r
 
@@ -337,7 +341,7 @@ def main() -> None:
         print("  deaths by species: " + ", ".join(
             f"{sp} {d}" for sp, d in sorted(by_species.items(), key=lambda kv: -kv[1])[:12]))
     if args.out:
-        Path(args.out).write_text("".join(json.dumps({k: v for k, v in r.items() if k != "deaths_at"}) + "\n" for r in rows))
+        Path(args.out).write_text("".join(json.dumps({**r["row"], "slice_clear": r["slice_clear"]}) + "\n" for r in rows))
         emit("end", minutes=round((time.time() - t0) / 60, 1), cleared=k("cleared"), no_death=k("cleared_no_death"),
              deaths=k("deaths"), clear=k("slice_clear"))
 

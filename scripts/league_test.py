@@ -39,7 +39,7 @@ def run_jobs(args, jobs: list[tuple[str, int]]) -> list[dict]:
         env.rng = random.Random(f"{Path(path).stem}-{j}")  # evolutions after the opener
         env._apply_level_rule(ORDER[env.trainer_idx])  # the block cap (66) — snapshots predate the eager rule
         start = env.trainer_idx
-        r = pg.play(env, args.lam, args.verbose, args.fast)
+        r = pg.play(pg.resume(env), args.lam, args.verbose, args.fast)
         last = args.slice - 1
         row = {"snapshot": Path(path).stem, "replay": j, "start": start, "reached": r["cleared"],
                "clear": r["slice_clear"], "deaths": r["deaths"],

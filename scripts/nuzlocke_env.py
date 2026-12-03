@@ -368,3 +368,44 @@ class NuzlockeEnv:
         if self.dropped:
             lines.append(f"    dropped (no room): {', '.join(self.dropped)}")
         return "\n".join(lines)
+
+
+class BdspGame:
+    """BDSP's run for run_env.RunEnv: a NuzlockeEnv run. An offer is one area's alternatives (one
+    per method; catch k or skip with 0); a team is roster indices, ignored inside the locked League
+    block (the fielded party fights on). Progress (cleared) is the trainer index reached."""
+
+    def __init__(self, env: NuzlockeEnv):
+        self.env, self.of = env, env.slice_len
+
+    def start(self, seed: int) -> str:
+        self.env.reset(seed=seed)
+        return self.env.roster[0].species
+
+    def offer(self) -> list[Mon] | None:
+        return self.env.pending[0] if self.env.phase == "ENCOUNTER" and not self.env.done else None
+
+    def catch(self, k: int) -> None:
+        self.env.step(k)
+
+    def box(self) -> list[int]:
+        return [i for i, m in enumerate(self.env.roster) if m.alive]
+
+    def fight(self) -> tuple | None:
+        return None if self.env.done else (self.env.trainer_idx, ORDER[self.env.trainer_idx]["trainer_name"])
+
+    def cleared(self) -> int:
+        return self.env.trainer_idx
+
+    def play(self, team: list[int] | None) -> list[dict]:
+        env = self.env
+        if not env.party_locked:
+            for i in team:
+                env.step(1 + i)
+        t = env.trainer_idx
+        fielded = [f"{env.roster[i].species}@{env.roster[i].level}" for i in env.party]
+        alive_before = sum(m.alive for m in env.roster)
+        env.step(0)  # confirm -> battle
+        died = alive_before - sum(m.alive for m in env.roster)
+        return [{"t": t, "name": ORDER[t]["trainer_name"], "team": fielded, "won": env.trainer_idx > t,
+                 "died": [m.species for m in env.graveyard[-died:]] if died else []}]
