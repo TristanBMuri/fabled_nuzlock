@@ -199,6 +199,43 @@ CLAUDE.md and README.md: no command there was made wrong by these changes (the c
 already stale before tonight: 61.) Docstrings updated where they described the old wiring (`build_rr.py`,
 `rr_run.py`, `gauntlet.load_game`, `runner.ENEMY`).
 
+## Reverted
+
+Nothing: no step failed a gate.
+
+## What is left, and what blocks it
+
+1. **One implementation for both games' runs** (beyond the shared `RunEnv`). Blocked by substance, not wiring:
+   the mon model (persistent vs rebuilt per fight), the encounter model (offers vs auto-catch, family vs species
+   dupes), the battle stack (gen-8 `runner.py` + risk queries vs `rr_team_probe` context + engine search). Any
+   merge changes one game's numbers; it should be a decision ("which model is the benchmark's?"), not a refactor.
+2. **`--game` on the run scripts.** `nuzlocke_env.py` builds `TRAINERS / ORDER / EVOS / RIVAL` at import, and
+   `plan_gauntlet.py` imports them; spawned workers re-import with the default game. Cheapest honest path when a
+   BDSP-shaped third game exists: make those four lazy (a function returning them, ~15 lines touched) and add
+   `--game` that sets `gauntlet.GAME` in `main` and in each worker before the env is built.
+3. **`gauntlet.GAME`** stays (decision above). Removing it = passing the game through `gauntlet.py`'s ~25 functions.
+4. **RR facts still in RR code** (fine for RR, a cost for a second CFRU-family game): `rr_probe.DUMP_ID` (the
+   twelve bosses' dump ids), `HP_NPC = 44` (the Saffron Hidden Power NPC), `ability_gates()` (Brock / raid dens /
+   Saffron by name), the tracker-format readers (`block_of`, `tracker_id`), the hardcore rules (`hardcore()`).
+   Each is a fact about the game and could move to `game.json` / the build step the day a second CFRU game
+   comes; not done tonight because one game uses them.
+5. Not touched (out of scope or forbidden): `rl/lesson*.py`, `rl/cockpit.*`, `ui/`, `results/`, the Rust engine,
+   HANDOFF / NOTEBOOK / project_overview.
+
+## A third game: how long now (estimate)
+
+- **BDSP-shaped** (Luminescent Platinum: same region and engine family): a data folder built like `data/bdsp/`
+  (the `build_order / build_tms / build_items / build_dex` scrapers are BDSP-specific: the bulk of the work,
+  1–2 days), a `game.json` (minutes), the enemy AI if it differs from `bdsp_ai.py` (a port, 1–3 days), the engine
+  build (the engine agent's work). Then `NuzlockeEnv` / `plan_gauntlet` / `RunEnv` run it unchanged once item 2
+  above is done (~1 hour). Before tonight it also needed the `GAME == "bdsp"` gate branch, the rival literals and
+  the enemy-AI import edited.
+- **CFRU-shaped** (another FireRed hack): the `rr_*` pipeline is reusable but still names RR facts (item 4);
+  expect 3–5 days, most of it data (sheets / dump → `trainers.json`, `encounters.json`, `order.json` with caps,
+  reach, gates, gifts) and the AI port.
+- **A new engine family** (Gen 5, Emerald expansion): a new game object for `RunEnv` (~70 lines, like `RRGame`)
+  plus its whole fight pipeline; weeks, dominated by the simulator / AI, not by this layer.
+
 ## Line counts
 
 | | before (916ec0e) | after |
