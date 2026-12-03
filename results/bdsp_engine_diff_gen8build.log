@@ -1,0 +1,51 @@
+
+1000 positions, 200 Showdown samples each (gen8customgamenogimmicks BDSP trainers, gen8 build)
+  not convertible: 672 (67%)
+       338  item:quickclaw
+       288  item:roseincense
+       222  item:metronome
+        14  volatile:metronome0
+         4  item:mentalherb
+         4  volatile:lockon
+         4  item:zoomlens
+         4  item:bigroot
+         1  volatile:trapper
+  engine error:    0 (0%)
+  compared:        328; disagree: 15 (5%)
+        14  extra
+        13  missing
+        13  tv
+         2  hp
+  choices most often in a disagreement (flagged / compared):
+      bibarel            5/38
+      swordsdance        4/25
+      strength           2/17
+      gyarados           2/25
+      memento            1/3
+      taunt              1/4
+      curse              1/1
+      charm              1/4
+      bronzor            1/3
+      kinesis            1/1
+      bulldoze           1/3
+      crunch             1/5
+
+turn 1: infernape ['blaze', 'fistplate'] bibarel  vs  stunky ['aftermath', ''] memento  flags=['missing', 'extra', 'tv'] dhp=[-0.0, 0.0]
+   engine 0.00  showdown 1.00  ((1, '', (-4, 0, -4, 0, 0, 0, 0), (0, 1, 2, 3, 4, 5), ()), (0, 'fnt', (), (1,), ()), 'none')
+   engine 1.00  showdown 0.00  ((1, '', (-2, 0, -2, 0, 0, 0, 0), (0, 1, 2, 3, 4, 5), ()), (0, 'fnt', (), (1,), ()), 'none')
+
+turn 2: bibarel ['simple', 'splashplate'] swordsdance  vs  glameow ['owntempo', ''] taunt  flags=['missing', 'extra', 'tv'] dhp=[-0.0, -0.0]
+   engine 1.00  showdown 0.00  ((1, '', (-2, 0, -4, 0, 0, 0, 0), (0, 1, 2, 3, 4, 5), ()), (1, '', (0, 0, 0, 0, 0, 0, 0), (1,), ()), 'none')
+   engine 0.00  showdown 1.00  ((1, '', (0, 0, -4, 0, 0, 0, 0), (0, 1, 2, 3, 4, 5), ()), (1, '', (0, 0, 0, 0, 0, 0, 0), (1,), ()), 'none')
+
+turn 2: torterra ['overgrow', 'softsand'] strength  vs  haunter ['levitate', ''] curse  flags=['missing', 'extra', 'tv', 'hp'] dhp=[0.25, 0.495]
+   engine 1.00  showdown 0.00  ((0, '', (2, 0, 0, 0, 0, 0, 0), (0, 1, 2, 3, 4, 5), ()), (0, '', (1, 1, 0, 0, -1, 0, 0), (0, 1, 2), ()), 'none')
+   engine 0.00  showdown 1.00  ((0, '', (2, 0, 0, 0, 0, 0, 0), (0, 1, 2, 3, 4, 5), ()), (0, '', (0, 0, 0, 0, 0, 0, 0), (0, 1, 2), ()), 'none')
+
+turn 2: bibarel ['simple', 'splashplate'] swordsdance  vs  remoraid ['sniper', ''] gyarados  flags=['missing', 'extra', 'tv'] dhp=[-0.0, -0.0]
+   engine 0.00  showdown 1.00  ((3, '', (2, 0, 0, 0, 0, 0, 0), (0, 1, 2, 3, 4, 5), ()), (0, '', (0, 0, 0, 0, 0, 0, 0), (0, 1, 2), ()), 'none')
+   engine 1.00  showdown 0.00  ((3, '', (1, 0, 0, 0, 0, 0, 0), (0, 1, 2, 3, 4, 5), ()), (0, '', (0, 0, 0, 0, 0, 0, 0), (0, 1, 2), ()), 'none')
+
+turn 1: infernape ['blaze', 'fistplate'] bibarel  vs  marill ['thickfat', ''] charm  flags=['missing', 'extra', 'tv'] dhp=[-0.0, -0.0]
+   engine 0.00  showdown 1.00  ((1, '', (-4, 0, 0, 0, 0, 0, 0), (0, 1, 2, 3, 4, 5), ()), (0, '', (0, 0, 0, 0, 0, 0, 0), (0, 1), ()), 'none')
+   engine 1.00  showdown 0.00  ((1, '', (-2, 0, 0, 0, 0, 0, 0), (0, 1, 2, 3, 4, 5), ()), (0, '', (0, 0, 0, 0, 0, 0, 0), (0, 1), ()), 'none')

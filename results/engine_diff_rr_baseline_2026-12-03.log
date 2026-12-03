@@ -1,0 +1,63 @@
+   Building poke-engine-bdsp @ file:///var/home/tristan/.t3/worktrees/nuzlock_rl/t3-f87956e8-99188fa35fa0aef3/poke-engine/poke-engine-py-bdsp
+      Built poke-engine-bdsp @ file:///var/home/tristan/.t3/worktrees/nuzlock_rl/t3-f87956e8-99188fa35fa0aef3/poke-engine/poke-engine-py-bdsp
+Installed 1 package in 0.37ms
+  25 positions
+  50 positions
+  75 positions
+  100 positions
+  125 positions
+  150 positions
+  175 positions
+  200 positions
+  225 positions
+  250 positions
+  275 positions
+  300 positions
+  325 positions
+  350 positions
+  375 positions
+  400 positions
+
+400 positions, 100 Showdown samples each (gen9rrcustomgamenogimmicks)
+  not convertible: 0 (0%)
+  engine error:    0 (0%)
+  compared:        400; disagree: 17 (4%)
+        13  tv
+        11  missing
+        10  hp
+         8  extra
+  choices most often in a disagreement (flagged / compared):
+      mysticalfire       2/2
+      rocksmash          1/1
+      metronome          1/1
+      aircutter          1/1
+      mightyena          1/1
+      jumpluff           1/2
+      lastresort         1/1
+      snarl              1/2
+      crobat             1/1
+      cut                1/1
+      assist             1/1
+      lombre             1/1
+
+turn 3: farigiraf ['armortail', ''] futuresight  vs  shiftry ['chlorophyll', 'lifeorb'] alcremie  flags=['missing', 'extra', 'tv', 'hp'] dhp=[0.0, 0.505]
+   engine 0.00  showdown 1.00  ((0, '', (0, 0, 2, 0, 0, 0, 0), (0, 1, 2, 3, 4, 5), ()), (4, 'fnt', (), (0, 1, 2, 3), ()), 'sun')
+   engine 1.00  showdown 0.00  ((0, '', (0, 0, 2, 0, 0, 0, 0), (0, 1, 2, 3, 4, 5), ()), (4, '', (0, 0, 0, 0, 0, 0, 0), (0, 1, 2, 3, 4), ()), 'sun')
+
+turn 3: bronzong ['levitate', ''] abomasnow  vs  cherrimsunshine ['flowergift', 'focussash'] venusaur  flags=['missing', 'extra', 'tv'] dhp=[-0.0, -0.0]
+   engine 0.00  showdown 1.00  ((5, '', (0, 0, 0, 0, 0, 0, 0), (1, 2, 3, 4, 5), ()), (1, '', (0, 0, 0, 0, 0, 0, 0), (0, 1, 2), ()), 'sun')
+   engine 1.00  showdown 0.00  ((5, '', (0, 0, 0, 0, 0, 0, 0), (1, 2, 3, 4, 5), ()), (1, '', (0, 0, 0, 0, 0, 0, 0), (0, 1, 2), ()), 'snow')
+
+turn 1: exeggutor ['chlorophyll', ''] mysticalfire  vs  meditite ['purepower', 'muscleband'] numel  flags=['missing', 'extra', 'tv'] dhp=[-0.0, -0.001]
+   engine 1.00  showdown 0.00  ((0, '', (0, 0, 0, 0, 0, 0, 0), (0, 1, 2, 3, 4, 5), ()), (2, '', (0, 0, -1, 0, 0, 0, 0), (0, 1, 2, 3), ()), 'none')
+   engine 0.00  showdown 1.00  ((0, '', (0, 0, 0, 0, 0, 0, 0), (0, 1, 2, 3, 4, 5), ()), (2, '', (0, 0, -2, 0, 0, 0, 0), (0, 1, 2, 3), ()), 'none')
+
+turn 2: exeggutor ['chlorophyll', ''] mysticalfire  vs  numel ['simple', 'passhoberry'] ancientpower  flags=['missing', 'extra', 'tv'] dhp=[-0.01, 0.009]
+   engine 0.90  showdown 0.00  ((0, '', (0, 0, 0, 0, 0, 0, 0), (0, 1, 2, 3, 4, 5), ()), (2, '', (0, 0, -3, 0, 0, 0, 0), (0, 1, 2, 3), ()), 'none')
+   engine 0.00  showdown 0.90  ((0, '', (0, 0, 0, 0, 0, 0, 0), (0, 1, 2, 3, 4, 5), ()), (2, '', (0, 0, -4, 0, 0, 0, 0), (0, 1, 2, 3), ()), 'none')
+   engine 0.00  showdown 0.10  ((0, '', (0, 0, 0, 0, 0, 0, 0), (0, 1, 2, 3, 4, 5), ()), (2, '', (2, 2, -2, 2, 2, 0, 0), (0, 1, 2, 3), ()), 'none')
+   engine 0.10  showdown 0.00  ((0, '', (0, 0, 0, 0, 0, 0, 0), (0, 1, 2, 3, 4, 5), ()), (2, '', (1, 1, -2, 1, 1, 0, 0), (0, 1, 2, 3), ()), 'none')
+
+turn 3: exeggutor ['chlorophyll', ''] wyrdeer  vs  numel ['simple', 'passhoberry'] rocktomb  flags=['missing', 'extra', 'tv'] dhp=[-0.017, -0.0]
+   engine 0.00  showdown 1.00  ((2, '', (0, 0, 0, 0, -1, 0, 0), (0, 1, 2, 3, 4, 5), ()), (2, '', (-2, 0, -4, 0, 0, 0, 0), (0, 1, 2, 3), ()), 'none')
+   engine 1.00  showdown 0.00  ((2, '', (0, 0, 0, 0, -1, 0, 0), (0, 1, 2, 3, 4, 5), ()), (2, '', (-1, 0, -4, 0, 0, 0, 0), (0, 1, 2, 3), ()), 'none')

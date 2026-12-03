@@ -1,0 +1,24 @@
+
+1000 positions, 200 Showdown samples each (gen8customgamenogimmicks BDSP trainers, bdsp build)
+  not convertible: 5 (0%)
+         4  volatile:lockon
+         1  volatile:trapper
+  engine error:    0 (0%)
+  compared:        995; disagree: 10 (1%)
+         9  tv
+         8  missing
+         7  extra
+         2  hp
+  choices most often in a disagreement (flagged / compared):
+      copycat            3/9
+      luxray             2/61
+      swordsdance        2/57
+      powerswap          2/2
+      kadabra            1/3
+      waterpulse         1/22
+      staravia           1/42
+      substitute         1/16
+      growl              1/24
+      nastyplot          1/8
+      spitup             1/4
+      bibarel            1/126

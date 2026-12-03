@@ -146,8 +146,8 @@ function dumpSide(side) {
       spent: !!p.abilityState.phoenixDownActivated,  // RR Phoenix Down: once per battle
       // Rollout / Ice Ball: hits done; Protosynthesis / Quark Drive: the boosted stat
       volatileData: i === 0 ? Object.fromEntries(Object.entries(p.volatiles)
-        .filter(([, v]) => v.hitCount !== undefined || v.bestStat)
-        .map(([k, v]) => [k, { hitCount: v.hitCount || 0, bestStat: v.bestStat || '', fromBooster: !!v.fromBooster }])) : {},
+        .filter(([, v]) => v.hitCount !== undefined || v.bestStat || v.numConsecutive !== undefined)  // + the Metronome item's count
+        .map(([k, v]) => [k, { hitCount: v.hitCount || 0, bestStat: v.bestStat || '', fromBooster: !!v.fromBooster, numConsecutive: v.numConsecutive || 0 }])) : {},
     })),
   };
 }

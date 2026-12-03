@@ -17,6 +17,7 @@ import poke_engine
 
 pe = poke_engine  # the build in use: Gen 8 (poke_engine) or Radical Red (poke_engine_rr), see use_rr()
 RR = False
+BDSP = False  # the BDSP build (use_bdsp): switches by slot, like RR (trainers field two of one species)
 _RR_ITEMS: dict = {}
 _RR_MEGAS: set = set()  # mega formes: a mon in one has used its side's one mega evolution
 
@@ -41,6 +42,16 @@ def use_rr(on: bool = True) -> None:
     # not in the engine's item enum (normal-mode Surge / Erika): dropped like a Z crystal, else
     # those fights fall back to Showdown search; the dump still carries the exact terrain turns left
     _RR_ITEMS["terrainextender"] = "z"
+
+
+def use_bdsp() -> None:
+    """Convert BDSP trainer fights (gen8customgamenogimmicks) for the BDSP build of the engine
+    (feature `bdsp`: gen8 + the held items BDSP carries, OVERNIGHT_ENGINE.md)."""
+    global pe, RR, BDSP
+    import poke_engine_bdsp
+    pe, RR, BDSP = poke_engine_bdsp, False, True
+    known.cache_clear()
+    _engine_megas_rayquaza.cache_clear()
 
 
 STATUS = {"": "none", "brn": "burn", "par": "paralyze", "slp": "sleep", "frz": "freeze",
@@ -149,6 +160,8 @@ def _volatile(v: str, active: dict, dump: dict, issues: list) -> str:
     data = active.get("volatileData", {}).get(v, {})
     if v in ("rollout", "iceball"):
         return f"rollout{data.get('hitCount', 0)}"
+    if v == "metronome":  # the item's consecutive-use count (the BDSP build: metronome0-5)
+        return f"metronome{min(data.get('numConsecutive', 0), 5)}"
     if v in FIELD_BOOST:
         key, on = FIELD_BOOST[v]
         if data.get("fromBooster") and dump[key] in on:
