@@ -1,0 +1,39 @@
+31 fights (seed 300), 16 battles each a path. showdown: calc bot + search 9,8 vs the Python Gen 4 AI; hybrid: Showdown + Python AI, MCTS 10000 as the player; engine: MCTS 10000 vs the Rust Gen 4 AI, all on poke-engine
+
+    # trainer                    bp         win hy dth hy win en dth en   s hy   s en
+    0 Youngster Tristan          none         1.00   0.00   1.00   0.00    0.3    0.1
+   20 Gym Leader Roark           gym_leader   1.00   0.00   1.00   0.00    1.0    0.6
+   40 Camper Zackary             none         1.00   0.00   1.00   0.00    0.3    0.1
+   58 Gym Leader Gardenia        gym_leader   1.00   0.31   1.00   0.38    2.1    1.8
+   60 Team Galactic Grunt        none         1.00   0.00   1.00   0.00    0.6    0.3
+   80 Lass Cassidy               none         1.00   0.00   1.00   0.00    0.3    0.1
+  100 Pokémon Trainer Cedric     none         1.00   0.00   1.00   0.00    1.5    0.9
+  120 Scientist Shaun            none         1.00   0.00   1.00   0.00    0.6    0.3
+  140 Ruin Maniac Karl           none         1.00   0.00   1.00   0.00    1.2    0.9
+  160 Team Galactic Grunt        none         1.00   0.00   1.00   0.00    0.6    0.3
+  166 Gym Leader Maylene         gym_leader   1.00   0.00   1.00   0.00    2.8    2.2
+  180 Lady Kylie                 none         1.00   0.00   1.00   0.00    1.0    0.6
+  200 Sailor Damian              none         1.00   0.00   1.00   0.00    0.6    0.3
+  204 Gym Leader Wake            gym_leader   1.00   0.00   1.00   0.44    2.8    2.2
+  216 Gym Leader Fantina         gym_leader   1.00   0.19   1.00   0.12    2.0    1.5
+  220 Ninja Boy Joel             none         1.00   0.00   1.00   0.00    1.4    1.0
+  250 Gym Leader Byron           gym_leader   1.00   0.19   1.00   0.19    3.9    3.8
+  260 Worker Holden              none         1.00   0.00   1.00   0.00    0.5    0.2
+  280 Swimmer Haley              none         1.00   0.00   1.00   0.00    0.7    0.4
+  300 Skier Kaitlyn              none         1.00   0.00   1.00   0.00    0.6    0.3
+  317 Gym Leader Candice         gym_leader   1.00   0.88   1.00   0.88    3.7    2.3
+  320 Scientist Fredrick         none         1.00   0.00   1.00   0.00    0.6    0.3
+  340 Team Galactic Grunt        none         1.00   0.00   1.00   0.00    1.0    0.6
+  355 Gym Leader Volkner         gym_leader   1.00   0.00   1.00   0.00    4.3    3.0
+  360 Tuber Conner               none         1.00   0.00   1.00   0.00    0.4    0.1
+  380 Swimmer Troy               none         1.00   0.00   1.00   0.00    0.6    0.3
+  400 Elite Four Aaron           elite_four   1.00   0.31   1.00   0.00    4.2    3.4
+  401 Elite Four Bertha          elite_four   1.00   0.69   1.00   1.00    3.3    2.9
+  402 Elite Four Flint           elite_four   1.00   0.38   1.00   0.19    9.0    8.7
+  403 Elite Four Lucian          elite_four   1.00   0.50   1.00   0.50    5.5    4.1
+  404 Champion Cynthia           champion     0.62   3.88   1.00   1.75   10.3    8.3
+
+  hybrid    P(win) 0.988  deaths 0.236  clean wins 0.863  time 68 s
+  engine    P(win) 1.000  deaths 0.175  clean wins 0.859  time 52 s
+  hybrid vs engine: mean |dP(win)| 0.012, mean |d deaths| 0.113, same majority outcome 31/31, speed-up 1.3x
+  wall 31 s

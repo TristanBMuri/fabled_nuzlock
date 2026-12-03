@@ -1,0 +1,24 @@
+14 fights (seed 301), 8 battles each a path; Showdown: calc bot + search 9,8 vs the Python Gen 4 AI; engine: MCTS 10000 vs the Rust Gen 4 AI
+
+    # trainer                      bp          win sd  win en  dth sd  dth en   s sd   s en
+    0 Youngster Tristan            none          1.00    1.00    0.00    0.00    1.4    0.0
+   20 Gym Leader Roark             gym_leader    1.00    1.00    0.00    0.00   21.3    0.6
+   58 Gym Leader Gardenia          gym_leader    1.00    1.00    0.00    0.00   17.6    1.0
+  166 Gym Leader Maylene           gym_leader    1.00    1.00    0.12    0.00   32.5    0.8
+  204 Gym Leader Wake              gym_leader    1.00    1.00    0.00    0.25   48.9    1.0
+  216 Gym Leader Fantina           gym_leader    1.00    1.00    0.00    0.25   53.2    1.0
+  250 Gym Leader Byron             gym_leader    1.00    1.00    0.00    0.75   66.1    1.9
+  317 Gym Leader Candice           gym_leader    1.00    1.00    0.25    0.38   65.9    1.4
+  355 Gym Leader Volkner           gym_leader    1.00    1.00    0.25    0.75   93.4    2.1
+  400 Elite Four Aaron             elite_four    1.00    1.00    0.00    0.00   50.1    1.5
+  401 Elite Four Bertha            elite_four    1.00    1.00    0.12    0.00  105.5    1.8
+  402 Elite Four Flint             elite_four    1.00    0.12    0.00    0.12  435.6   25.8  engine turn-cap losses 7
+  403 Elite Four Lucian            elite_four    1.00    1.00    1.00    0.25  133.6    3.0
+  404 Champion Cynthia             champion      0.50    1.00    4.62    1.38  264.9    6.5
+
+  fights compared: 14
+  mean P(win):     Showdown 0.964   engine 0.938   mean |diff| 0.098
+  mean deaths:     Showdown 0.455   engine 0.295   mean |diff| 0.446
+  clean wins:      Showdown 0.821   engine 0.705
+  same majority outcome (win / loss): 92.9%
+  time (summed over workers): Showdown 1390 s, engine 48 s, speed-up 28.8x; wall 516 s
