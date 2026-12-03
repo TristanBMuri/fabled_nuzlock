@@ -91,8 +91,6 @@ def main() -> None:
     arena, _ = rp.arena(block.get("battleEffect", ""))
     enemy_packed, dump_cap, _ = rp.boss_team(int(boss[1:]) if boss.startswith("#") else boss)
     cap = max(cap, dump_cap)
-    md = rp.load_game("rr")["moves"]
-    boss_types = {md[mv]["type"] for mon in enemy_packed.split("]") for mv in mon.split("|")[4].split(",") if mv in md}
     party = []
     for sp in r["best_team"]:
         ev = evolve(sp, cap, None, caught_level=5, trainer_idx=None)

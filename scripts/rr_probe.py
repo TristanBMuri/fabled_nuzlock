@@ -81,35 +81,13 @@ def type_hidden_power(moves: list[str], progress: int, boss: dict | None) -> lis
     return ["hiddenpower" + best.lower() if m == "hiddenpower" else m for m in moves]
 
 
-MOD_ADDED = inject_mod_data()
+inject_mod_data()
 
 FMT = load_game("rr")["about"]["format"]
 FORK = ROOT / load_game("rr")["about"]["showdown"]
 RR = ROOT / "data" / "rr"
 STATS = ("hp", "atk", "def", "spa", "spd", "spe")
-PLUS = {"Lonely": "atk", "Brave": "atk", "Adamant": "atk", "Naughty": "atk", "Bold": "def", "Relaxed": "def", "Impish": "def",
-        "Lax": "def", "Timid": "spe", "Hasty": "spe", "Jolly": "spe", "Naive": "spe", "Modest": "spa", "Mild": "spa",
-        "Quiet": "spa", "Rash": "spa", "Calm": "spd", "Gentle": "spd", "Sassy": "spd", "Careful": "spd"}
 BOX = 10  # catches a run holds by a boss (one per area: ~8 areas by Brock, more later; capped for later bosses too)
-
-
-def boss_evs(nature: str, moves: list[str], md: dict) -> dict:
-    """The docs carry no hardcore spreads; assume a competitive 252/252/4 from the nature:
-    speed nature -> Spe + the attacking stat the set uses; attacking nature -> that + Spe;
-    defensive nature -> that + HP; neutral -> attacking stat + Spe."""
-    cats = [md.get(to_id_str(m), {}).get("category", "Status") for m in moves]
-    atk = "atk" if cats.count("Physical") >= cats.count("Special") else "spa"
-    plus = PLUS.get(nature)
-    ev = dict.fromkeys(STATS, 0)
-    if plus == "spe":
-        ev["spe"], ev[atk], ev["hp"] = 252, 252, 4
-    elif plus in ("atk", "spa"):
-        ev[plus], ev["spe"], ev["hp"] = 252, 252, 4
-    elif plus in ("def", "spd"):
-        ev[plus], ev["hp"], ev[atk] = 252, 252, 4
-    else:
-        ev[atk], ev["spe"], ev["hp"] = 252, 252, 4
-    return ev
 
 
 # first fights in the ROM dump (data/rr/rr41_hardcore_trainers.txt, ids): the docs export

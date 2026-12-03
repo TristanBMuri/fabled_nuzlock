@@ -101,7 +101,6 @@ def base_name(species: str) -> str:
 
 
 STATS = ("hp", "atk", "def", "spa", "spd", "spe")
-_STAT_NAMES = dict(zip(STATS, ("HP", "Atk", "Def", "SpA", "SpD", "Spe")))
 # Player mons: 31 IVs and a flat 85 EVs per stat (the 510 total a trained mon
 # carries, spread evenly). The format has no EV limit, so an omitted spread
 # would be filled with 252 per stat by the validator (README: the EV bug).
