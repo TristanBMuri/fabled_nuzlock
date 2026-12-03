@@ -131,7 +131,7 @@ def _item(p: dict) -> str:
     return "" if _RR_ITEMS.get(it) == "z" else it
 
 
-def _mon(p: dict, issues: list):
+def _mon(p: dict, issues: list, belch_ok: bool = True):
     item = _item(p)
     ability = "none" if p.get("spent") else p["ability"]  # a used Phoenix Down revives no more
     for kind, name in [("species", p["species"]), ("ability", ability)] + \
@@ -151,7 +151,8 @@ def _mon(p: dict, issues: list):
                    # the engine recomputes a mega's stats from these (IVs: always 31 there)
                    **({"nature": p["nature"].lower() or "serious", "evs": tuple(p["evs"][k] for k in ("hp", "atk", "def", "spa", "spd", "spe"))}
                       if p.get("evs") else {}),
-                   mega_evolved=p["species"] in _RR_MEGAS, moves=[pe.Move(id=_move_id(m, p), pp=pp) for m, pp in p["moves"]])
+                   mega_evolved=p["species"] in _RR_MEGAS, moves=[pe.Move(id=_move_id(m, p), pp=pp, disabled=BDSP and m == "belch" and not belch_ok)
+                          for m, pp in p["moves"]])
 
 
 def _volatile(v: str, active: dict, dump: dict, issues: list) -> str:
@@ -160,6 +161,8 @@ def _volatile(v: str, active: dict, dump: dict, issues: list) -> str:
     data = active.get("volatileData", {}).get(v, {})
     if v in ("rollout", "iceball"):
         return f"rollout{data.get('hitCount', 0)}"
+    if v == "curse" and BDSP:  # Showdown's curse volatile is a Ghost's Curse (the BDSP build's own volatile)
+        return "ghostcurse"
     if v == "metronome":  # the item's consecutive-use count (the BDSP build: metronome0-5)
         return f"metronome{min(data.get('numConsecutive', 0), 5)}"
     if v in FIELD_BOOST:
@@ -171,7 +174,10 @@ def _volatile(v: str, active: dict, dump: dict, issues: list) -> str:
 
 
 def _side(d: dict, foe: dict, issues: list, dump: dict):
-    mons = [_mon(p, issues) for p in d["pokemon"]]
+    # BDSP: Belch works only after its user ate a berry (the engine has no such rule): usable
+    # when Showdown offers it to the active mon, else disabled
+    belch_ok = any(c[1] == "belch" for c in d["choices"])
+    mons = [_mon(p, issues, belch_ok and i == 0) for i, p in enumerate(d["pokemon"])]
     active = d["pokemon"][0]
     vols, durations = set(), {}
     for v, left in active["volatiles"].items():
