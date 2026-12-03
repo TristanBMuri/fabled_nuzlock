@@ -8,6 +8,7 @@ faints dies; a loss ends the run. Healed between fights.
 
 Not modelled: doubles fights (played as singles), optional fights, Celadon eggs, in-game trades,
 shops, evolution timing (the probe's cap rule), the player's own catch / route choices (random).
+The run is scripts/run_env.RunEnv over RRGame (below); --out rows are run_env's result row.
 
     uv run python scripts/rr_run.py --runs 4 --workers 4 --seed 1 --out results/rr_runs_s1
 """

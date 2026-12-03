@@ -1,8 +1,9 @@
-"""data/rr/: the Radical Red game folder for the boss probe, from the tracker's
-docs export (encounters, bosses, items) and the RadicalRedShowdown fork's
-gen9rr mod (learnsets, evolutions, species, moves). Minimal: what
-gauntlet.encounter_moves / evolve / the probe need. Not a full gauntlet yet
-(no route trainers in order.json).
+"""data/rr/: the Radical Red game folder, from the tracker's docs export (encounters,
+bosses, items), the ROM dump (trainers) and the RadicalRedShowdown fork's gen9rr mod
+(learnsets, evolutions, species, moves). Writes the files every game folder has
+(gauntlet.load_game: trainers.json = the team of each fight in order.json, encounters.json,
+learnsets / evolutions / species / moves / tms / items) plus RR's own order.json (caps,
+reach, method gates, gifts) and mod_data.json; game.json is written by hand.
 
   uv run python scripts/build_rr.py            # needs pokemon-showdown-rr/ built
 """
