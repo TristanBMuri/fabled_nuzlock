@@ -1,5 +1,5 @@
 {
- "_comment": "What the code needs to know about the game beyond its tables (scripts/gauntlet.py load_game). Gates name the first trainer location from which an evolution needs no more than a level: stone_gate for every stone / held-item / place evolution, evo_gates (by evolved species) and item_gates (by evolution item) before it.",
+ "_comment": "What the code needs to know about the game beyond its tables (scripts/gauntlet.py load_game). Gates name the first trainer location from which an evolution needs no more than a level: stone_gate for every stone / held-item / place evolution, evo_gates (by evolved species) and item_gates (by evolution item) before it. rival: the trainer order holds each rival fight once per starter choice; only the record whose party holds the rival's starter line (starter: ours -> theirs) is fought (nuzlocke_env._skip_other_rivals).",
  "name": "Brilliant Diamond / Shining Pearl",
  "format": "gen8customgamenogimmicks",
  "showdown": "pokemon-showdown",
@@ -7,5 +7,6 @@
  "enemy_ai": "ai_util.bdsp_ai.BDSPAI",
  "stone_gate": "Eterna Gym",
  "evo_gates": {"leafeon": "Eterna Forest", "glaceon": "Route 217", "magnezone": "Route 208", "probopass": "Route 208"},
- "item_gates": {"Razor Claw": "Victory Road", "Razor Fang": "Victory Road"}
+ "item_gates": {"Razor Claw": "Victory Road", "Razor Fang": "Victory Road"},
+ "rival": {"trainer_name": "Pokémon Trainer Cedric", "starter": {"turtwig": "chimchar", "chimchar": "piplup", "piplup": "turtwig"}}
 }
