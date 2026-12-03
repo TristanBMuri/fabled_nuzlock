@@ -123,6 +123,86 @@ has its own volatile `ghostcurse` (the vanilla CURSE mark stays, so the vanilla 
 Reproduce: `uv run python rl/bdsp_ai_diff.py --battles 200 --workers 6` (seconds; `--p1 engine`
 on-policy, `--bosses`, `--partial-info`; `--rescore <log>` re-runs a Rust build on saved states).
 
+## Step 4: BDSP fights on the engine end to end (done)
+
+`poke-engine/src/genx/bdsp_play.rs` + binding `bdsp_play(state, iterations, seed, max_turns=100)`:
+a whole fight on the engine (side one = MCTS against the Gen 4 AI model, `iterations` a decision;
+side two = the Rust Gen 4 AI with its rolls drawn; every turn's outcome drawn from the engine's
+table; the last-used-move tracking on, as MCTS has it; 100 full turns = a loss, as the runner).
+`rl/bdsp_fights.py` plays the same fights both ways, N battles each: Showdown path = what
+plan_gauntlet.py plays (scripts/runner.py SimBattleRunner, calc bot + rollout search 9,8 on
+every fight, the Python Gen 4 AI, the planner's partial information); engine path = `bdsp_play`
+from the fight's turn-1 Showdown dump. Fights: seed 300's run from rl/bdsp_matchups.py (the fast
+chooser's box at the level cap), every boss and every 20th route trainer.
+
+| seed 300, 31 fights x 8 battles a path (`results/bdsp_fights_s300.log`) | Showdown | engine |
+|---|---|---|
+| mean P(win) a fight | 0.988 | 0.988 (mean abs. diff 0.016) |
+| mean deaths a fight | 0.238 | 0.246 (mean abs. diff 0.097) |
+| clean wins (no death) | 0.887 | 0.855 |
+| same majority outcome (win / loss) | | **31 / 31** |
+| compute, summed over workers | 1338 s | **31 s: 43x faster** |
+
+The fights that are not sure wins agree within the noise of 8 battles: Candice deaths 0.62 / 0.88,
+Volkner 0.25 / 0.12, Bertha 0.50 / 1.25, Lucian 1.12 / 0.88, Cynthia wins 0.62 / 0.88 and deaths
+4.12 / 3.88. Flint: the engine lost 2 of 8 with no death: the 100-turn cap (a long stall; the
+Showdown path's searched Flint fight took 393 s for 8 battles). Seed 301, bosses only: see below
+(added when the run finished). Not measured: whether the two paths agree on a run (whole
+gauntlet) rather than fight by fight; the engine path's MCTS is not the Showdown path's searcher
+(different players), so agreement here is of outcomes, not of decisions.
+
+Reproduce: `uv run python rl/bdsp_fights.py --seed 300 --battles 8 --every 20 --workers 6` (~8 min
+wall with another job on the machine).
+
+## Step 5: Luminescent Platinum as data (converter done; engine gaps listed, the cheap ones done)
+
+**Converter.** `scripts/build_luminescent.py` (new file) builds `data/luminescent/` in the shape
+of `data/bdsp/` from TeamLumi/luminescent-team pinned at `0f60f128e28c8c365bdec025cbe18d8d39d9ba06`
+(2026-10-28), `__gamedata/gamedata2.0`. Data and source are **not committed** (AGPL-3.0):
+`.gitignore` keeps only `data/luminescent/README.md` (how to fetch, the choices). Local checkout:
+`~/CodingProjects/lumi-data/luminescent-team` (sparse: gamedata2.0 + gamedataVanilla). Output:
+629 species (forms named by Showdown's formeOrder), 629 learnsets, 260 evolution lines, 567
+moves, 744 trainers, **531 in the story order** (8 gyms in Platinum order, 4 E4, Champion; League
+locked as data/bdsp), 183 encounter areas, 44 TMs, 14 held items. The env walks it:
+`rl/bdsp_matchups.py --game luminescent` (518 matchups a seed).
+
+Decisions taken for the owner: story order = the trainer mapper's zone order (it is in story
+order: Roark, Mars, Gardenia, Jupiter, Fantina, Maylene, ...); singles only; Luminescent's four
+random teams per gym leader / E4 / Champion / late rival: **Team 1 is the one fought**, all four
+in trainers.json; level-100 rematches and the post-game cut; the rival (Barry or Cedric in the
+mapper) renamed `Pokémon Trainer Cedric` so scripts/nuzlocke_env.py's rival rule works unchanged;
+wild areas without trainers open at the first trainer whose top level reaches the area's lowest
+wild level (rough: a few post-game areas open at the start: Resort Area, Lake Verity (After));
+TMs / held items only from the ground items of zones with trainers (no shops, gifts, hidden items;
+175 ground items in zones without trainers not placed).
+
+**What Luminescent changes that the engine does not handle** (`rl/lumi_gaps.py`):
+
+| | count | status |
+|---|---|---|
+| species / moves / abilities unknown to the engine | **0 / 0 / 0** | nothing to do |
+| items unknown to the engine | 2 (Safety Goggles, Terrain Extender; 1 trainer mon each) | open |
+| moves whose numbers differ from Showdown gen 8 | **18** of 564 used: power 18, accuracy 4, type 2 (Cut Grass, Rock Climb Rock), PP 10 | **done** for the engine: `POKE_ENGINE_MOVE_PATCH` |
+| species whose base stats / types / abilities differ from Showdown gen 8 | **472 of 629** (abilities 370, stats 188, types 52; 27 forms not in gen 8) | **done** for the engine via `rl/game_state.py`: the state carries stats, types and abilities |
+| ability / item *effects* changed in Luminescent's code | not visible in the tables | unknown |
+
+- **Move numbers**: a runtime data switch in the bdsp build: `POKE_ENGINE_MOVE_PATCH=<file>`
+  (lines `MOVEID power accuracy TYPE category`) patches the move table when it is built;
+  `rl/lumi_gaps.py --patch data/luminescent/engine_moves.txt` writes the 18 (gitignored). No
+  Luminescent data in either repository. Test: `tests/test_bdsp_patch.rs`. PP is not patched
+  (the state carries it). Not done: the Rust AI's move table (bdsp_ai_data.rs) is poke-env's
+  vanilla view, so the AI still scores those 18 moves at their vanilla numbers.
+- **The starting state without Showdown**: `rl/game_state.py` builds the engine State from two
+  packed teams and a game folder (base stats, IVs, EVs, nature, level; base PP; the slot-0
+  ability when none is given). Checked against Showdown's own turn-1 state on BDSP: **every stat,
+  type, ability, item, move and PP equal on 37,920 mons of 3,160 matchups**. For Luminescent this
+  is the only way in: Showdown's gen 8 data would play vanilla stats, types and moves.
+- `rl/engine_fights.py --game luminescent`: Luminescent fights entirely on the engine (state
+  from the folder, move patch on, `bdsp_play`). There is **no reference simulator** for
+  Luminescent (the Showdown clones are read-only and have no Luminescent mod), so these fights
+  are unverified: the engine's Gen 8 ability effects stand in for Luminescent's, and the AI
+  scores with vanilla move numbers.
+
 ## Cost so far
 
 Steps 1-2: ~35 min wall time (22:20-22:55). Step 3: ~1 h 10 min (to ~00:05). Rust builds are incremental, ~7 s.

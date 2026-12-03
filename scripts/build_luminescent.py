@@ -263,7 +263,8 @@ def main():
     write("learnsets.json", learnsets)
     write("evolutions.json", evolutions)
     write("moves.json", {to_id(moves_n[n]): {"type": type_n[w["type"]], "power": w["power"], "category": cat[w["damageType"]],
-                                             "accuracy": min(w["hitPer"], 100) if w["hitPer"] <= 100 else True}
+                                             "accuracy": min(w["hitPer"], 100) if w["hitPer"] <= 100 else True,
+                                             "pp": w["basePP"]}
                          for n, w in waza.items() if w["isValid"] and to_id(moves_n[n]) in used_moves})
     write("tms.json", tms)
     write("items.json", held)
