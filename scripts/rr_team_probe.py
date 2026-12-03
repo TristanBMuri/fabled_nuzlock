@@ -210,7 +210,6 @@ def setup(args, name: str, announce: bool = True):
     from types import SimpleNamespace
     from ai_util.calc_bot import calc_brain
     from ai_util.evaluate import Searcher
-    from ai_util.rr_ai import RadicalRedAI
     from ai_util.sim import SimBridge, player_brain
     by, known = rp.pools()
     if name not in by:
@@ -234,7 +233,7 @@ def setup(args, name: str, announce: bool = True):
         cap = max(cap, dump_cap)
     md = rp.load_game("rr")["moves"]
     boss_types = {md[mv]["type"] for mon in enemy_packed.split("]") for mv in mon.split("|")[4].split(",") if mv in md}
-    py_enemy = player_brain(RadicalRedAI(battle_format=rp.FMT, start_listening=False, log_level=50))
+    py_enemy = player_brain(rp.gauntlet.enemy_ai())
     enemy = py_enemy
     if getattr(args, "enemy", "python") == "rust":  # phase 1's oracle: the Rust port plays the enemy
         from rl.engine_search import RustEnemy

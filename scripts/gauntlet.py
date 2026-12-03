@@ -34,11 +34,13 @@ def _load_game(name: str) -> dict:
     TM]}), evolutions (species -> [[to, level], ...]), species (id -> name,
     types, ability slots, base stats), tms (move -> {tm, before_trainer, from}:
     scripts/build_tms.py), items (held items -> {before_trainer, from, copies,
-    effect}: scripts/build_items.py). A second game is a second folder with the
-    same files and no code change."""
+    effect}: scripts/build_items.py), about (game.json: the battle format, simulator
+    folder, engine build, enemy AI, evolution gates, rules file). A second game is a
+    second folder with the same files and no code change."""
     d = DATA / name
     j = lambda f: json.load(open(d / f))
-    return {"trainers": {t["trainer_id"]: t for t in j("trainers.json")["trainers"]},
+    return {"about": j("game.json"),
+            "trainers": {t["trainer_id"]: t for t in j("trainers.json")["trainers"]},
             "order": j("order.json")["entries"],
             "encounters": j("encounters.json"),
             "learnsets": j("learnsets.json"),
@@ -47,6 +49,15 @@ def _load_game(name: str) -> dict:
             "moves": j("moves.json"),
             "tms": j("tms.json"),
             "items": j("items.json")}
+
+
+def enemy_ai():
+    """A fresh instance of the game's trainer AI (game.json enemy_ai, a poke-env Player class) in
+    the game's battle format; ai_util.sim.player_brain turns it into a brain."""
+    import importlib
+    about = load_game()["about"]
+    module, cls = about["enemy_ai"].rsplit(".", 1)
+    return getattr(importlib.import_module(module), cls)(battle_format=about["format"], start_listening=False, log_level=50)
 
 
 def load_trainers():
@@ -331,13 +342,9 @@ def load_evolutions() -> dict:
 
 # Evolution methods without an in-game mechanic here, as progression rules:
 FRIENDSHIP_LEVELS = 10   # a friendship evolution fires this many levels after the catch
-# every evolution stone: BDSP's Grand Underground opens in Eterna City; RR's Celadon Dept. Store
-# sells them all (official sheet, Shops tab; RR has no place / held-item gates here: all = stones)
-STONE_GATE = {"bdsp": "Eterna Gym", "rr": "CELADON CITY"}
-EVO_GATES = {"leafeon": "Eterna Forest", "glaceon": "Route 217",            # Moss Rock, Ice Rock
-             "magnezone": "Route 208", "probopass": "Route 208"}            # Mt. Coronet's field
-ITEM_GATES = {"Razor Claw": "Victory Road", "Razor Fang": "Victory Road"}  # Weavile, Gliscor
-# trade evolutions never happen (no trading in a Nuzlocke)
+# stones, held items and places: from the gates in the game's game.json (BDSP's Grand Underground
+# opens in Eterna City; RR's Celadon Dept. Store sells every stone); trade evolutions never happen
+# (no trading in a Nuzlocke)
 
 
 @functools.lru_cache(maxsize=None)
@@ -357,7 +364,8 @@ def _evo_due(species: str, e: dict, level: int, caught_level, trainer_idx) -> bo
     if t == "levelFriendship":
         return caught_level is not None and level >= caught_level + FRIENDSHIP_LEVELS
     if t in ("useItem", "levelHold", "levelExtra"):
-        gate = (EVO_GATES.get(e["to"]) or ITEM_GATES.get(e["item"] or "") if GAME == "bdsp" else None) or STONE_GATE[GAME]
+        about = load_game()["about"]
+        gate = about["evo_gates"].get(e["to"]) or about["item_gates"].get(e["item"] or "") or about["stone_gate"]
         return trainer_idx is not None and trainer_idx >= first_index(gate)
     return False
 

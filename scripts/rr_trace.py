@@ -29,7 +29,6 @@ def main() -> None:
     from gauntlet import pack_team
     from ai_util.calc_bot import calc_brain
     from ai_util.evaluate import Searcher
-    from ai_util.rr_ai import RadicalRedAI
     from ai_util.sim import SimBattle, SimBridge, player_brain
 
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -58,7 +57,7 @@ def main() -> None:
     print("ours: " + "; ".join(f"{m.species} {m.nature}/{m.ability} {m.moves}" for m in party))
     print("theirs: " + "; ".join(f"{x.split('|')[0]} L{x.split('|')[10]} @{x.split('|')[2]} {x.split('|')[3]} [{x.split('|')[4]}]" for x in enemy_packed.split("]")))
     bridge = SimBridge(showdown=str(rp.FORK))
-    enemy = player_brain(RadicalRedAI(battle_format=rp.FMT, start_listening=False, log_level=50))
+    enemy = player_brain(rp.gauntlet.enemy_ai())
     calc = calc_brain()
     searcher = Searcher(enemy, k=9, rollouts=8, rollout=calc, seed=0, death_weight=args.death_weight)
     srng = random.Random(f"{args.boss}-seeds-0")

@@ -56,6 +56,10 @@ console.log(JSON.stringify({learnsets, evos, species, moves}));
 
 
 STATS = ("hp", "atk", "def", "spa", "spd", "spe")
+# every generation's starters: the run draws one at random (user decision 2026-10-11)
+STARTERS = ["bulbasaur", "charmander", "squirtle", "chikorita", "cyndaquil", "totodile", "treecko", "torchic", "mudkip",
+            "turtwig", "chimchar", "piplup", "snivy", "tepig", "oshawott", "chespin", "fennekin", "froakie", "rowlet",
+            "litten", "popplio", "grookey", "scorbunny", "sobble", "sprigatito", "fuecoco", "quaxly"]
 ITEM_ALIASES = {"Charzardite X": "Charizardite X", "Charzardite Y": "Charizardite Y"}  # typos in the dump
 SPECIES_ALIASES = {
     "taurosblaze": "taurospaldeablaze",
@@ -411,6 +415,82 @@ def progression() -> None:
         print("  unmatched item text:", u)
 
 
+def dump_trainer(t: int, sheet: bool = True) -> tuple[dict, int]:
+    """The dump trainer fought at trainer-order entry t, and its max level: the twelve big bosses by
+    dump id (rr_probe.DUMP_ID), every other entry by matching the tracker block's species against
+    dump trainers of that class name (the rival's variant = the one the tracker shows). sheet=True
+    (default since 2026-11-23): every mon the official sheet lists takes the sheet's level, item,
+    ability, nature and moves (the dump reads abilities from slot 0 where the sheet has the hidden
+    one: Brock's Varoom Overcoat vs Filter). KeyError if no dump trainer matches."""
+    import rr_probe as rp  # after mod_data.json exists: rr_probe injects it on import
+    dump = json.load(open(RR / "trainers_hardcore.json"))
+    entry = json.load(open(RR / "order.json"))["entries"][t]
+    block = rp.block_of(entry)
+    want = {to_id_str(p["species"]) for p in block["pokemon"]} if block else set()
+    tr = next(x for x in dump if x["id"] == rp.DUMP_ID[entry["name"]]) if entry["name"] in rp.DUMP_ID else None
+    if tr is not None and max((m["level"] or 0) for m in tr["mons"]) > entry["cap"] + 5:
+        tr = None  # a DUMP_ID team far over the cap is another fight: Giovanni's 0x45 is Cerulean Cave (L80), not #38 / #46
+    if tr is None:
+        last = to_id_str(entry["name"].replace("(REMATCH)", "").split("&")[0].split()[-1])
+        cands = [x for x in dump if want and {to_id_str(m["species"]) for m in x["mons"]} == want] or \
+                [x for x in dump if {"relli": "reli"}.get(last, last) in to_id_str(x["name"])] or \
+                [x for x in dump if len(want & {to_id_str(m["species"]) for m in x["mons"]}) >= max(2, len(want) // 2)]  # "GRUNT 1": no name
+        if not cands:
+            raise KeyError(f"no dump trainer for #{t} {entry['name']}")
+        tr = max(cands, key=lambda x: (len(want & {to_id_str(m["species"]) for m in x["mons"]}), x["relative"]))
+    cap = entry["cap"] if tr["relative"] else max(entry["cap"], tr["cap"] or 0)
+    block = block if sheet else None
+    if block:  # the official sheet is the truth (user, 2026-11-23); the dump keeps IVs, gender, unlisted mons
+        by_sp = {rp.tracker_id(p["species"], "species").removesuffix("mega"): p for p in block["pokemon"]}
+        mons = []
+        for d in tr["mons"]:
+            p = by_sp.get(to_id_str(d["species"]).removesuffix("mega"))
+            if p:
+                d = {**d, "level": rp.tracker_level(p["level"], entry["cap"]), "item": rp.tracker_id(p["item"], "items"),
+                     "ability": rp.tracker_id(p["ability"], "abilities"), "nature": p["nature"],
+                     "moves": [m for m in (rp.tracker_id(x, "moves") for x in p["moves"]) if m]}
+            mons.append(d)
+        tr = {**tr, "mons": mons}
+        cap = max([entry["cap"]] + [d["level"] for d in mons if d["level"] is not None])
+    # a mon with a relative level ("Max Level - n") gets the entry's cap + n; names become the fork's ids
+    party = [{"species": d["species"], "level": d["level"] if d["level"] is not None else (entry["cap"] or 0) + (d.get("offset") or 0),
+              "ability": rp.dump_id(d["ability"], d["species"]), "item": rp.dump_id(d["item"]),
+              "moves": [rp.dump_id(x) for x in d["moves"]], "nature": d["nature"], "gender": d["gender"],
+              "evs": d["evs"], "ivs": d["ivs"]} for d in tr["mons"]]
+    return {"trainer_id": t, "trainer_label": entry["name"], "dump_id": tr["id"], "cap": cap, "party": party}, cap
+
+
+def fights() -> None:
+    """data/rr/trainers.json: the team of every trainer-order entry as fought (dump_trainer), keyed by
+    the entry's index (trainer_id); the shape of data/bdsp/trainers.json plus the fight's max level (cap)."""
+    order = json.load(open(RR / "order.json"))["entries"]
+    out, missing = [], []
+    for t in range(len(order)):
+        try:
+            out.append(dump_trainer(t)[0])
+        except KeyError:
+            missing.append(f"#{t} {order[t]['name']}")
+    (RR / "trainers.json").write_text(json.dumps({"trainers": out}, indent=1))
+    print(f"data/rr/trainers.json: {len(out)} of {len(order)} fights; no dump trainer for {missing}")
+
+
+def encounters() -> None:
+    """data/rr/encounters.json in the shape of data/bdsp/encounters.json: the starters (STARTERS) and the tracker's locations before the post-game, in order, each
+    open from the first trainer whose `reach` (order.json) gets there (no trainer: len(order)), with
+    its encounters (species id, level range, rarity in percent as the weight, method). The method gates
+    (rods, Surf) and the gifts stay in order.json."""
+    enc = json.load(open(RR / "tracker_encounters.json"))
+    order = json.load(open(RR / "order.json"))["entries"]
+    routes = []
+    for i, l in enumerate(x for x in enc["locations"] if not x["postgame"]):
+        opens = next((t for t, e in enumerate(order) if e["reach"] >= i), len(order))
+        routes.append({"name": l["name"], "before_trainer": opens, "encounters": [
+            {"species": to_id_str(x["species"]), "level": [int(v) for v in x["levels"].split("-")],
+             "weight": float(x["rarity"].rstrip("%")) or 1.0, "method": meth} for meth, tb in l["methods"].items() for x in tb]})
+    (RR / "encounters.json").write_text(json.dumps({"starter": STARTERS, "routes": routes}, indent=1))
+    print(f"data/rr/encounters.json: {len(routes)} locations, {sum(len(r['encounters']) for r in routes)} encounters")
+
+
 def main() -> None:
     enc = json.load(open(RR / "tracker_encounters.json"))
     bosses = json.load(open(RR / "tracker_bosses.json"))
@@ -422,11 +502,7 @@ def main() -> None:
     names |= {sp for sps in enc.get("fossils", {}).values() for sp in sps}
     names |= {sp for sps in enc.get("eggVendor", {}).values() for sp in sps}
     names |= {st["species"] for st in enc.get("statics", []) if st.get("species")}
-    # the player's possible starters (every generation) are not wild encounters
-    starters = ["bulbasaur", "charmander", "squirtle", "chikorita", "cyndaquil", "totodile", "treecko", "torchic", "mudkip",
-                "turtwig", "chimchar", "piplup", "snivy", "tepig", "oshawott", "chespin", "fennekin", "froakie", "rowlet",
-                "litten", "popplio", "grookey", "scorbunny", "sobble", "sprigatito", "fuecoco", "quaxly"]
-    ids = sorted({norm_species(n) for n in names} | set(starters))
+    ids = sorted({norm_species(n) for n in names} | set(STARTERS))  # the starters are not wild encounters
     raw = subprocess.run(["node", "-e", NODE, str(FORK), *ids], capture_output=True, text=True, check=True).stdout
     data = json.loads(raw)
     # Fix Burmy cloak evolutions (Showdown Dex shares base Burmy's evos list across all 3 cloaks)
@@ -438,8 +514,6 @@ def main() -> None:
     (RR / "evolutions.json").write_text(json.dumps(data["evos"]))
     (RR / "species.json").write_text(json.dumps(data["species"]))
     (RR / "moves.json").write_text(json.dumps(data["moves"]))
-    (RR / "trainers.json").write_text(json.dumps({"trainers": []}))
-    (RR / "encounters.json").write_text(json.dumps({"starter": [], "routes": []}))
     print(f"data/rr: {len(data['species'])} species, {len(data['moves'])} moves; {len(missing)} ids unknown to the mod: {missing[:30]}")
     parse_dump()
     progression()
@@ -451,6 +525,8 @@ for (const [t, all] of [['moves', d.moves.all()], ['species', d.species.all()], 
 console.log(JSON.stringify(out));""", str(FORK)], capture_output=True, text=True, check=True).stdout
     (RR / "mod_data.json").write_text(dump)
     print("data/rr/mod_data.json: the mod's moves / species / items / abilities")
+    fights()
+    encounters()
 
 
 if __name__ == "__main__":

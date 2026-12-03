@@ -69,7 +69,6 @@ def main() -> None:
     from gauntlet import STATS, Mon, encounter_moves, evolve, pack_team
     from ai_util.calc_bot import calc_brain
     from ai_util.evaluate import Searcher
-    from ai_util.rr_ai import RadicalRedAI
     from ai_util.sim import SimBattle, SimBridge, player_brain
 
     import argparse
@@ -105,8 +104,8 @@ def main() -> None:
     print("team:", [(m.species, m.nature, m.ability, m.moves) for m in party])
     print("enemy:", [(x.split("|")[0], x.split("|")[2], x.split("|")[3], x.split("|")[4]) for x in enemy_packed.split("]")])
     bridge = SimBridge(showdown=str(rp.FORK))
-    enemy = player_brain(RadicalRedAI(battle_format=rp.FMT, start_listening=False, log_level=50))
-    real = RadicalRedAI(battle_format=rp.FMT, start_listening=False, log_level=50)  # p2; the search keeps the base port
+    enemy = player_brain(rp.gauntlet.enemy_ai())
+    real = rp.gauntlet.enemy_ai()  # p2; the search keeps the base port
     real.switching = args.ai != "noswitch"
     real.ko_bonus = round(real.ko_bonus * {"ko+50": 1.5, "ko-50": 0.5}.get(args.ai, 1))
     opponent = player_brain(real) if args.ai in ("noswitch", "ko+50", "ko-50") else enemy
