@@ -3950,3 +3950,242 @@ independent second analyst (logs only), then a paired lever test by Claude.
 
 Also still open: the 20k spot-check of boss labels; `rr_run.py --chooser cover` on the 36 seeds (the performance
 analysis' cheap lever); the Hidden Power paired test.
+
+## 2026-12-03 — Direction: the project aims at a paper; question C on a multi-game benchmark
+
+Not an experiment: a look at what the project is and where it goes (the user's request). No D-number (D25 stays
+reserved for the step after D24).
+
+**Where we stood.** Stated goal "a general Nuzlocke solver"; in fact a simulation-based planner (calc bot + rollout
+search, scripted run layer), every learned part retired by 2026-10-10 and learning only back with D24; generality
+never measured (two games, no held-out); progress lever by lever on a moving environment.
+
+**Options laid out.** A: benchmark paper (safest, engineering, little RL). B: when does learning beat search with an
+exact simulator (our old nulls, confounded, would need a clean re-run). C: how the battle planner should price a
+unit's survival for the run's clear chance (basis: D21 / D22, deaths conserved across walls, Gyarados dying in
+routine fights, RR at 13–14 of 93). D: does a learned team judge carry to unseen bosses / games.
+
+`user call: A first, then C, as two papers (no confidence given)`; more games through the Rust engine as the
+benchmark's size. Purpose: for fun, venue open, publishing would be nice.
+
+**Decided (user, 2026-12-03).** C drives; the benchmark is built as far as C needs (v0), one paper is the target and
+the split is decided at the write-up. The benchmark spans several games (the user wants ~5: Luminescent Platinum,
+Renegade Platinum, Platinum Kaizo, Run & Bun in that order of wish), with games as the unit of generality
+(leave-one-game-out). Two tracks, singles and doubles (the user's idea). The user does not review Rust; the user's
+attention goes to the RL parts only. D24 stays the main thread, the benchmark and the Luminescent test port run
+beside it. Roadmap: `project_overview.md` → "Paper roadmap" (P0–P6).
+
+**Fact check of "these hacks are documented to the last detail"** (web search, shallow: one or two searches a game).
+Luminescent: yes, better than documented. `github.com/TeamLumi/luminescent-team` (AGPL-3.0, pushed 2026-10-28)
+holds the game's own tables for vanilla BDSP, 2.0 and 3.0: `TrainerTable.json`, `FieldEncountTable_*.json`,
+`PersonalTable.json`, `WazaOboeTable.json`, `ItemTable.json`, and the resolved `Mapper_Trainer_Output.json`. Read
+from the 2.0 mapper file: 815 trainer entries (778 ids) in 97 zones; 744 single, 28 double, 43 multi (10 enemy + 33
+partner entries); every gym leader, the Elite Four, Cynthia and Cyrus are singles with four teams each; 2790 mons
+with moves / ability / nature / IVs (25) / EVs (1839 with EVs) and 1455 items; 16 species or forms above id 493,
+all move ids within Gen 8; `AIBit` = 111 on all 6000 rows of the 2.0 trainer table (not decoded). Not in the data:
+story order and mandatory flags (zones only), which doubles are mandatory, a community hardcore ruleset (none
+found). The vanilla folder has per-trainer `AIBit`, which our BDSP data lacks. Renegade Platinum: Drayano's
+documentation files, two community wikis with rosters, a Nuzlocke strategy guide (set detail not checked). Run &
+Bun: a dedicated calc with trainer data (one forum post says it was offline at some point) and a community AI
+document (v1.07; the AI sees the player's team). Platinum Kaizo: a Hall of Fame rules sheet and a calc; the docs
+seem to live in a Discord: the weak one. Unbound: CFRU confirmed, a trainer sheet per difficulty, bosses scale
+with the player's level. Related work: one search, no paper on Nuzlockes (closest: Pokémon Red from the emulator,
+arXiv 2502.19920; competitive battles, arXiv 2504.04395). Not conclusive: P0.
+
+**What it means.** The cost of a new game is mostly data + enemy AI once the benchmark is defined as the simulator;
+the open cost is the user's checking time, which the Luminescent port measures. Doubles, not documentation, is what
+limits the game list.
+
+**P0 leads, same day (search summaries only, no paper opened yet).** How other benchmarks work, at the user's
+request: Procgen (train on 200 / 500 fixed levels, test on the full level distribution, min-max normalised return);
+Agarwal et al. 2021 "statistical precipice" (interquartile mean + stratified bootstrap intervals instead of point
+means); NetHack Learning Environment + the NeurIPS 2021 challenge (permadeath roguelike, symbolic bots beat deep RL
+by a large margin, nobody won the game); PokéAgent Challenge (arXiv 2603.15563: battling on Showdown + Emerald
+speedrun, RL and search beat LLM agents); VGC-Bench (arXiv 2506.10326: single-team agents strong, sharp drop across
+many teams). **Nearest neighbours to question C, to read first:** two Slay the Spire 2 RL papers from November 2026
+(arXiv 2611.31076 "AlphaDefect", 2611.12088 "Zero-Search RL ... Failure-Driven Restarts"): a run with persistent
+resources, credit from the run's end to early decisions, losses in late boss fights the learner seldom reaches.
+
+**Roadmap, second pass (same day, the user's additions).** (1) Radical Red is middle in difficulty among the hacks
+(vs Run & Bun, Emerald Kaizo), so vanilla games join as the easy end: each pairs with a hack on the same map and
+engine (FireRed / Radical Red, BDSP / Luminescent, Platinum / Renegade / Kaizo, Emerald / Run & Bun / Emerald
+Kaizo). (2) A third axis, the user's idea: a **blind** tier where an enemy team is unknown until met, knowledge
+carries across failed attempts, and the score is attempts until the first clear (= `project_overview.md` §2
+"Blind", now with a metric). (3) Unova games, the user's favourites; also a region no other game covers. Held-out
+is by region (four wished games are Sinnoh). Roadmap now P0–P8: games by engine family gated on the Luminescent
+port's cost (P5), the blind axis after the write-up of C (P8). Unchecked: Gen 5 enemy AI source, Run & Bun's and
+Emerald Kaizo's engine families (from memory).
+
+**Unova check (same day).** The user: decide Unova by documentation. Found: `github.com/fuddlesworth/pokebw2`, a
+decompilation of Black 2 / White 2 (GPL-3.0, started 2026-10-04, pushed 2026-11-30, work in progress). Its trainer
+AI is source: 14 scripts, one per AI flag (`include/constants/tr_ai.h`, `res/trainers/ai/`, `docs/scripts.md`),
+written in pokeplatinum's style because "this game's scripts grew out of Gen 4's", so our Gen 4 port (`bdsp_ai.py`)
+is the starting point; one stated difference: the damage commands use the lowest roll where Gen 4 uses the highest.
+Not checked: whether trainer parties are in the repo or need a ROM dump (Project Pokémon's rawdb lists Black and
+Black 2 trainer data). Drayano made both Blaze Black / Volt White and Blaze Black 2 / Volt White 2; the community
+Redux of the second has two wikis (teams with species, levels, items, moves for important trainers; Challenge Mode
+teams; a Nuzlocke page). Docs for the first pair were not found online. A Black 1 decompilation ("aletheia") is
+named in a search summary, not verified. → Unova = Black 2 / White 2 first, Redux as its hack.
+
+**Council review of the roadmap (same day; Opus as a subagent, Gemini Neon as a delegate; both read-only, both told
+to be hard).** They agree on six points. (1) Question C as worded may be a null we can already see: D21's flat price
+cut routine deaths ~20% and moved fights cleared +0.4 ± 0.9, while the chooser moved wins 30 / 62 / 80%; who is
+sent into routine fights is the bigger lever, and D21 was not a clean manipulation (other weights moved with it).
+(2) Reword C around a unit's marginal value, V(box with it) − V(box without it), used by the chooser *and* the
+battle search; a non-learned version first (rollout over future fights, or leave-one-out coverage of future
+bosses). Both name constrained MDPs / Lagrangian shadow prices as the theory a reviewer will cite (recalled, not
+verified). (3) A cheap ceiling test before any model: `rr_run.py --chooser cover` on the 36 seeds (still not run),
+a hindsight "spare the mons Misty needs" oracle, a clean flat-price sweep. (4) Scope: cut doubles, the blind axis,
+Unova and the 11-game table from paper 1; generality from many perturbed gauntlets (Procgen-style), real games as
+test sets; region hold-out has 3–5 folds and is confounded with engine. Smallest paper: BDSP + RR (Opus) or the
+2×2 BDSP / Luminescent / FireRed / RR on the two engines we have (Neon). (5) Benchmark holes: runs are not
+reproducible per seed, the engine is an unpushed fork with a Showdown fallback, 20–36 seeds are underpowered, no
+metric works when no run clears (survival curve needed), licences (AGPL / GPL / Nintendo data: ship loaders, not
+tables), mandatory doubles bosses dropped from the singles track must be stated. (6) Order: P0 (time-boxed, papers
+read in full) and the ceiling test before D24 and before any port. They differ on AlphaDefect: Neon says it couples
+run-level value heads with combat search, Opus says no per-unit value; neither read the full text. Neon also caught
+a wrong sentence in `project_overview.md` §1 (P(clear) *is* an expected return; the myopic per-battle objective is
+what fails): corrected. Decision on what to adopt: pending, the user's.
+
+**Council, round 2 (same day).** The user's objection to the scope finding: "minimal code" is for the RL the user
+works with; games should sit behind one abstraction, so more games cost agent quota, not attention. Both reviewers,
+told not to defer: the objection stands **in part**. Removed: the comprehension argument. Standing: the abstraction
+does not exist (checked: `data/rr/trainers.json` 16 B and `encounters.json` 29 B are stubs, the RR data lives in
+`trainers_hardcore.json` / `tracker_*.json`; `rr_probe.py` sets `gauntlet.GAME = "rr"`; ~4,400 lines of
+`scripts/rr_*.py` beside BDSP's `plan_gauntlet.py` / `nuzlocke_env.py`; one AI file per game plus a Rust copy), and
+the costs that do not go away: fidelity nobody but agents checked, re-baselining every game on every engine or
+eval change, one fold per game without power, compute per baseline row, the rule decisions each port ends in.
+Doubles and blind stay cut as different questions. Game set for paper 1: RR + BDSP + Luminescent as the test of the
+abstraction ("lands with zero changes to `rl/`") + perturbed gauntlets (Opus); the same plus FireRed, and at most
+one third-region test if P2 is cheap (Neon). Conditions for cheap games: one run-level env for all games with no
+game branches, a game = a data folder + AI flags over a shared AI per engine family, one simulator in the loop, an
+automatic conformance gate per engine commit, a measured port cost.
+**Their wordings of the question** converge: a run-level value V(box, fights ahead) learned by approximate policy
+iteration; a mon's price = V with it − V without it; used by the chooser and the battle search; compared with no
+price, the best flat price, a non-learned look-ahead and an oracle. Opus: four arms × two choosers, the oracle arm
+mandatory ("oracle ≈ flat" = a workshop note), title "What Is a Pokémon Worth?". Neon: a factorial of valuation ×
+where it is used (chooser / battle / both), transfer to unseen gauntlets and a held-out game inside the question,
+title "Pricing Irreversible Loss". Wording: the user's decision, pending.
+
+**Direction settled (same day).** `user call: rec` on the wording, accepted with a reservation ("I dont know why I
+dont quite like it"). The user's own view of a Nuzlocke, given with it: a long-horizon plan that overcomes or
+subverts attrition by creative thinking, finding value in pieces that are worth less on paper but come together
+into a complete picture. My reading of the reservation: the council wording is about loss (keep the key mons
+alive); the user's view is about worth that depends on the rest of the box. V(box, fights ahead) already has that
+property (a marginal value is context-dependent), the wording did not say it. Changes made to the roadmap, the
+wording itself still to be confirmed by the user: (1) the question names context and on-paper strength; (2) a
+sixth valuation arm, a price from level and base stats that is the same in every box, the direct test of "worth is
+not strength"; (3) one analysis: where learned worth and on-paper rank disagree most, and whether those mons later
+solve a boss. Not claimed: creativity inside a battle (the battle search's job). Adopted from the council: paper 1
+= singles, full docs, RR + BDSP, generalisation on rerolled gauntlets; Luminescent as a stretch; doubles, blind and
+the other games on a wish list; S0 (the ceiling test) is the first formal step; D24 waits for S0.
+
+**Wording decided (same day, council round 3).** The user found the reworded question too long; Opus and Neon
+agreed (a thesis stated as premise, two questions and the baseline list in one sentence). `user call: Claude's
+combination` = Opus's main sentence + three sub-questions (differs from strength on paper; helps more when the
+battler knows it too, from Neon and the user's team-builder / battler point; holds on unseen gauntlets). The
+user's point 3: "a win is a win, the question is with how little resources the agent still succeeds; the battler is
+constrained by the team builder and the team builder cannot make a plan the battler cannot execute". Both
+reviewers: resources are the metric, not the question (a stronger battler alone improves it); add a starved-box
+evaluation slice (Neon). Coupling is partly covered (V fitted on this battler's runs; worth passed into the
+search), V must be refitted after the battler gets the worth (Opus), `searched` is the reference arm (Opus). Open
+gap, stated as a limit: a price says who to save, not how a combination wins. Design point for P3 (Neon): per-mon
+prices fail under redundancy, scoring battle outcomes by V(surviving box) avoids it.
+
+## 2026-12-03 — S0 part 1: the coverage chooser on whole runs (`results/rr_runs_s0_{cover,greedy}`)
+
+- `rr_run.py --runs 36 --seed 1 --workers 12 --chooser cover`, then the same with `greedy` as a same-session
+  baseline. Default death price (D21 weights). ~1 min per run, both sets in about 5 min.
+- No user bet (asked, not answered). Claude's bet before reading: median 15 with cover, a small gain. Result:
+  the median did not move, the distribution did.
+
+| 36 seeds | median | mean | q25 / q75 | max | runs past 15 / 20 fights | deaths per won fight | ended at Misty |
+|---|---|---|---|---|---|---|---|
+| greedy (rerun) | 14 | 11.9 | 7 / 14 | 24 | 6 / 2 | 0.49 | 15 |
+| cover | 14 | 14.7 | 14 / 19 | 28 | 15 / 8 | 0.52 | 12 |
+
+- Paired cover − greedy: **+2.75 ± 0.86 fights** (16 better, 14 same, 6 worse). Greedy rerun − stored
+  `rr_runs_d21`: +0.28 ± 0.21 with 31 of 36 seeds identical, so runs are close to reproducible across
+  invocations and the engine changes since 2026-11-26 moved little.
+- Meaning: team choice is a real lever on whole runs too, about three times the size of anything the death
+  price showed (D21: +0.4 ± 0.9). Deaths per won fight did not fall (0.52 vs 0.49): cover wins more fights, it does
+  not protect mons. The wall stays: the median is Misty (fight 14) in both, no run gets past 28 of 93. The
+  early runs improve most (q25 7 → 14). `cover` is the baseline from here on; greedy was D19's data setting.
+- Next in S0: the fixed-price sweep (how the price is varied is a decision for the user) and the hindsight oracle.
+
+**Plan-based chooser added to the roadmap (the user's idea, same day).** The user: "a model that fills in the
+team one round at a time, that tries to reverse engineer how to defeat the opponent by figuring out something that
+can kill the majority of the enemy mons, then seeing if it can create a state where that happens with the lowest
+resources consumed"; and: "this would also be a coach: it could identify the win condition in your box and tell you
+which mons are best kept to support it and for how long (Stantler is great, but after the third gym it can be
+sacked since another mon's evolution does the job better)". Concepts: backward chaining from a goal; an
+autoregressive policy (one slot at a time, each conditioned on the earlier ones). Differs from `cover` (one-on-one
+answers per enemy mon, no notion of one mon doing most of the work) and from `searched` (simulates candidate teams,
+finds such plans only by accident and cannot say why). Decided (user): into the roadmap as its own arm, P2,
+hand-written first, a learned version only after; design with the user when P2 starts. It is also the richer
+chooser → battler signal (round 3's stated gap). Open for its design: what counts as a win condition (how many KOs,
+under which conditions), how the plan reaches the battler, evolution timing in `rr_run.py`.
+
+## 2026-12-03 — S0 part 2: fixed-price sweep on Radical Red (`results/rr_runs_s0_p{0,0.5,2,4}`, price 1 = `rr_runs_s0_cover`)
+
+- `user call: rec` → option B: the D21 weights with only `our_alive` / `our_deaths` (±0.3086) scaled by the
+  price (`data/rr/eval_weights_s0_p*.txt`); a dead mon still loses its `our_hp` term, so price 0 is not "free".
+  36 seeds, `--chooser cover`. No user bet. Claude's bet: differences within one fight, price 2 slightly best. Wrong.
+
+| price (× D21) | median | mean | q25 / q75 | runs past 15 / 20 | deaths per won fight | deathless wins | fights won | Misty won / reached | mean vs price 1 |
+|---|---|---|---|---|---|---|---|---|---|
+| 0 | 7.5 | 10.0 | 5 / 14 | 4 / 3 | 0.69 | 59% | 90.9% | 4 / 15 | −4.67 ± 1.14 |
+| 0.5 | 14 | 12.6 | 7 / 14 | 6 / 5 | 0.55 | 65% | 92.6% | 6 / 25 | −2.11 ± 0.97 |
+| **1** | 14 | **14.7** | 14 / 19 | 15 / 8 | 0.52 | 67% | 93.6% | 15 / 27 | |
+| 2 | 13.5 | 11.5 | 7 / 14 | 5 / 3 | 0.32 | 77% | 92.0% | 5 / 18 | −3.19 ± 1.06 |
+| 4 | 13 | 10.1 | 4 / 14 | 3 / 2 | 0.21 | 83% | 91.0% | 3 / 14 | −4.58 ± 1.13 |
+
+- Meaning: (1) the price matters (0 vs 1: −4.7 fights), the D21 "+0.4 ± 0.9" understated it because it compared
+  two nearby prices under greedy. (2) Deaths fall steadily with the price (0.69 → 0.21 per won fight) but fights
+  cleared peak at 1 and fall on both sides: a higher flat price buys survival with lost battles (fights won 93.6 →
+  91.0%, and one loss ends a run). So "fewer deaths" is not "further"; a uniform price cannot tell a mon worth a
+  risk from one that is not. (3) Caveat of option B: price 1 is the price the other weights were fitted with, so
+  part of its lead may be a home advantage; a refit per price (option A) at 0.5 / 1 / 2 would settle that.
+  (4) No price moves the median past Misty.
+
+**S0, the user's side test: price 4 in ordinary fights, price 1 at bosses** (`results/rr_runs_s0_p4boss1`;
+`rr_run.py --boss-weights`, a boss = a fight with a field effect: Brock, Misty, Lt. Surge, Erika in the reached
+part; each boss fight in a fresh process because the engine reads its weights once). 36 seeds, cover.
+
+| price | median | mean | runs past 15 / 20 | deaths per won fight | fights won | Brock | Misty won / reached | alive at Misty |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 14 | 14.7 | 15 / 8 | 0.52 | 93.6% | 31 / 34 | 15 / 27 (56%) | 12.9 |
+| 4 | 13 | 10.1 | 3 / 2 | 0.21 | 91.0% | 25 / 34 | 3 / 14 (21%) | 15.1 |
+| 4, bosses 1 | 14 | 12.9 | 12 / 7 | 0.34 | 92.8% | 29 / 34 | 12 / 19 (63%) | 14.3 |
+
+Mixed − price 4: +2.78 ± 0.98; mixed − price 1: −1.81 ± 1.08. Meaning: the price at the boss decides the boss
+fight (Misty 21% → 63% with the same careful play before her, and a little above price 1's 56% with a fuller
+box, 7 more runs would be needed to call that); what the mixed run still loses, it loses in ordinary fights
+(Grunt, Archer, Brendan) played too carefully. A price that depends on the fight already beats one flat number
+on the dimension it changes; by-fight is the crudest version of "worth depends on the moment".
+
+**S0 on BDSP, penalty 0** (`results/bdsp_s0_lam0`; `plan_gauntlet.py --lam 0`, the penalty sits in the party
+score, 20 episodes seed 300, Gen 4 AI): cleared 404.65, no-death 399.05, deaths 3.70, full clears 65%, Cynthia 56
+deaths / 7 losses. Stored baseline `bdsp_pp` (lam 1): 404.60 / 391.60 / 4.45 / 65% / 62 / 6. No user bet;
+Claude's bet (full clears fall to ~50%) wrong. Meaning: on BDSP the chooser's death penalty changes nothing we
+can measure at 20 episodes; the game is saturated up to the Champion and the remaining losses are one fight.
+lam 2 running; lam 1 / 0.5 only if lam 2 differs.
+
+**S0 on BDSP, penalty 2** (`results/bdsp_s0_lam2`): see the numbers below; with lam 0 and the stored lam 1 the
+three arms agree within noise, so the 0.5 and 1 arms are skipped. BDSP as it stands is saturated up to the
+Champion: it cannot separate methods on fights cleared. For P1 it needs a harder setting or a metric on the League.
+    23:  trainers cleared        404.50
+    24:  cleared without a death 399.35
+    25:  deaths per run          4.50
+    26:  slice clear rate        55%
+
+**Oracle definition (the user's, 2026-12-03 evening).** A mon is "needed" for a fight if having it measurably
+improves the odds to win that fight compared to the box without it. In our terms: win chance of the best team from
+the box with the mon minus the best team from the box without it, above the noise of the measurement. The hindsight
+oracle then protects, in the fights before, the mons that are needed for a later fight. Not built yet.
+
+**Overnight work handed to two agents (the user's request, 2026-12-03 evening), each on its own branch, nothing
+merged or pushed:** (1) engine: BDSP on the Rust engine (the Gen 4 trainer AI in Rust, the planner's battles on
+poke-engine, conformance numbers), then Luminescent Platinum as data on the same build; (2) Python: one run-level
+environment for all games, a game = a data folder, no game branches, behaviour held by regression gates (pytest,
+the 36 `rr_runs_s0_cover` seeds). Their reports are to be read and merged by hand.

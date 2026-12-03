@@ -1,5 +1,19 @@
 # HANDOFF — state of the project as of 2026-10-12
 
+**2026-12-03: direction = a paper; start here** (`project_overview.md` → "Paper roadmap"; NOTEBOOK.md last entry).
+Question (the user's choice): can an agent learn which team members the fights ahead still need, and get further
+by planning around them; sub-questions: differs from strength on paper, helps more when the battler knows it too,
+holds on rerolled gauntlets. Method: a run-level value V(box, fights ahead) learned from the agent's own runs. **First step = S0, the ceiling test** on
+Radical Red, 36 seeds (`results/rr_runs_s0_*`, NOTEBOOK 2026-12-03). Done: `cover` beats greedy by +2.75 ± 0.86
+fights; the fixed price peaks at the current one (0 / 0.5 / 1 / 2 / 4 × → mean 10.0 / 12.6 / 14.7 / 11.5 / 10.1 fights)
+while deaths fall steadily with it; price 4 with price 1 at bosses (`rr_run.py --boss-weights`) wins Misty 63% vs 21%.
+The median stays at Misty in every arm. BDSP (`--lam` 0 / 1 / 2) is saturated up to the Champion and shows nothing.
+Open in S0: the hindsight oracle (needed = measurably improves the odds to win a fight compared to the box without
+the mon; the user's definition). **Overnight 2026-12-03 → 04:** two agents on their own branches (engine: BDSP and
+Luminescent on poke-engine; Python: one run env, a game = a data folder); read their reports before anything else. `cover` is the run baseline now.
+Paper 1 = singles, full docs, Radical Red + BDSP; more games, doubles and blind play are the wish list. **D24 (below)
+waits for S0**; whether it continues or its network becomes the body of V is the user's decision then.
+
 **2026-11-27: D24 = A+ (user call), plan written; start here.** NOTEBOOK.md last entry has the full plan. The team
 judge becomes a small set network (Deep Sets over our six × their mons, moves as features, no species ids) with
 three heads: team win, each of our mons' death chance, who KOs whom. Order: move audit (`rl/move_audit.py`) →

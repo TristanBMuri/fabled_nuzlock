@@ -15,6 +15,8 @@ shops, evolution timing (the probe's cap rule), the player's own catch / route c
 import argparse
 import json
 import multiprocessing as mp
+import os
+from concurrent.futures import ProcessPoolExecutor
 import random
 import sys
 import time
@@ -39,7 +41,45 @@ def probe_args(seed: int, chooser: str) -> argparse.Namespace:
         engine_opp="ai", sets="best4", alt=0, out=None)
 
 
-def run(seed: int, chooser: str, out: str | None, max_fights: int = 0) -> dict:
+def fight(seed: int, chooser: str, t: int, box: list[str]) -> dict:
+    """One mandatory fight with the living box: the chooser's six, one searched battle."""
+    try:
+        ctx = tp.setup(probe_args(seed, chooser), f"#{t}", announce=False)
+    except KeyError as e:  # no team data for this fight: skip it
+        return {"t": t, "name": ORDER[t]["name"], "skipped": str(e)}
+    alive = [sp for sp in box if tp.mon_of(ctx, sp) is not None]
+    team = tp.choose(ctx, alive)
+    party = tp.team_mons(ctx, team)
+    r = tp.one_battle(ctx.bridge, ctx.calc, ctx.enemy, party, ctx.enemy_packed, 0, search=ctx.searcher,
+                      arena=ctx.arena, seeds=ctx.seeds, boss=f"#{t}")
+    won, fainted = r[0], set(r[7])
+    died = [s for s, m in zip(team, party) if to_id_str(m.species) in fainted]
+    row = {"t": t, "name": ORDER[t]["name"], "cap": ctx.cap, "box": len(alive), "team": [m.species for m in party],
+           "won": won, "died": [tp.mon_of(ctx, s).species for s in died], "turn_cap": r[6],
+           "died_keys": [s.split(">")[0] for s in died]}  # a branched key ("eevee>vaporeon") is its caught mon
+    ctx.bridge.close()
+    return row
+
+
+def _child(conn, *a) -> None:
+    conn.send(fight(*a))
+
+
+def fight_with(weights: str, *a) -> dict:
+    """fight() in a fresh process under other evaluation weights (the engine reads them once per process)."""
+    old = os.environ.get("POKE_ENGINE_EVAL_WEIGHTS")
+    os.environ["POKE_ENGINE_EVAL_WEIGHTS"] = weights
+    ctx = mp.get_context("spawn")
+    here, there = ctx.Pipe()
+    p = ctx.Process(target=_child, args=(there, *a))
+    p.start()
+    os.environ.pop("POKE_ENGINE_EVAL_WEIGHTS") if old is None else os.environ.__setitem__("POKE_ENGINE_EVAL_WEIGHTS", old)
+    row = here.recv()
+    p.join()
+    return row
+
+
+def run(seed: int, chooser: str, out: str | None, max_fights: int = 0, boss_weights: str | None = None) -> dict:
     rng = random.Random(f"run-{seed}")
     starter = rng.choice(rp.STARTERS)
     box, seen_where, caught = [starter], {"starter"}, {starter}
@@ -48,7 +88,6 @@ def run(seed: int, chooser: str, out: str | None, max_fights: int = 0) -> dict:
     fights = [t for t in range(len(ORDER)) if f"#{t}" in by and not ORDER[t]["optional"]][:max_fights or None]
     t0 = time.time()
     for t in fights:
-        name = f"#{t}"
         for sp, where in rp.sample_box(random.Random(f"run-{seed}-{t}"), t, known, starter=starter):
             key = where.split(" / ")[0]  # the location (a wild encounter) or the gift
             if key in seen_where:
@@ -57,30 +96,20 @@ def run(seed: int, chooser: str, out: str | None, max_fights: int = 0) -> dict:
             if sp not in caught or sp == "eevee":  # dupes clause (the 2nd Eevee gift is allowed)
                 caught.add(sp)
                 box.append(sp)
-        args = probe_args(seed, chooser)
-        try:
-            ctx = tp.setup(args, name, announce=False)
-        except KeyError as e:  # no team data for this fight: skip it
-            log.append({"t": t, "name": ORDER[t]["name"], "skipped": str(e)})
+        boss = boss_weights and ORDER[t]["effect"]  # a fight with a field effect = a gym leader or story boss
+        row = fight_with(boss_weights, seed, chooser, t, box) if boss else fight(seed, chooser, t, box)
+        if "skipped" in row:
+            log.append(row)
             continue
-        alive = [sp for sp in box if tp.mon_of(ctx, sp) is not None]
-        team = tp.choose(ctx, alive)
-        party = tp.team_mons(ctx, team)
-        r = tp.one_battle(ctx.bridge, ctx.calc, ctx.enemy, party, ctx.enemy_packed, 0, search=ctx.searcher,
-                          arena=ctx.arena, seeds=ctx.seeds, boss=name)
-        won, fainted = r[0], set(r[7])
-        died = [s for s, m in zip(team, party) if to_id_str(m.species) in fainted]
-        for s in died:
-            if s.split(">")[0] in box:  # a branched key ("eevee>vaporeon") is its caught mon
-                box.remove(s.split(">")[0])
-        dead += [tp.mon_of(ctx, s).species for s in died]
-        ctx.bridge.close()
-        row = {"t": t, "name": ORDER[t]["name"], "cap": ctx.cap, "box": len(alive), "team": [m.species for m in party],
-               "won": won, "died": [tp.mon_of(ctx, s).species for s in died], "turn_cap": r[6], "s": round(time.time() - t0)}
+        for k in row.pop("died_keys"):
+            if k in box:
+                box.remove(k)
+        dead += row["died"]
+        row["s"] = round(time.time() - t0)
         log.append(row)
-        print(f"run {seed}: #{t:<3} {ORDER[t]['name']:<20} cap {ctx.cap:>2} box {len(alive):>2} {'WON ' if won else 'LOST'} "
+        print(f"run {seed}: #{t:<3} {ORDER[t]['name']:<20} cap {row['cap']:>2} box {row['box']:>2} {'WON ' if row['won'] else 'LOST'} "
               f"died {row['died'] or '-'}  ({row['s']}s)", flush=True)
-        if not won:
+        if not row["won"]:
             break
         cleared.append(t)
     res = {"seed": seed, "starter": starter, "cleared": len(cleared), "of": len(fights), "last": log[-1] if log else None,
@@ -99,10 +128,12 @@ def main() -> None:
     ap.add_argument("--chooser", choices=("greedy", "safe", "cover"), default="greedy", help="safe (D20): greedy on survivors after a win")
     ap.add_argument("--out", help="append one JSON line per run to <out>.jsonl")
     ap.add_argument("--max-fights", type=int, default=0, help="stop each run after this many fights (smoke test)")
+    ap.add_argument("--boss-weights", help="evaluation weights file for fights with a field effect (gym leaders, story bosses); "
+                    "the other fights use POKE_ENGINE_EVAL_WEIGHTS or the default")
     args = ap.parse_args()
-    jobs = [(s, args.chooser, args.out, args.max_fights) for s in range(args.seed, args.seed + args.runs)]
-    with mp.get_context("spawn").Pool(min(args.workers, args.runs)) as pool:
-        res = pool.starmap(run, jobs)
+    jobs = [(s, args.chooser, args.out, args.max_fights, args.boss_weights) for s in range(args.seed, args.seed + args.runs)]
+    with ProcessPoolExecutor(min(args.workers, args.runs), mp_context=mp.get_context("spawn")) as pool:  # non-daemonic: a worker may spawn
+        res = list(pool.map(run, *zip(*jobs)))
     print(f"\n{len(res)} runs, {res[0]['of']} mandatory fights each")
     for r in sorted(res, key=lambda r: -r["cleared"]):
         last = r["last"] or {}

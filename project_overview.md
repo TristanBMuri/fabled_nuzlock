@@ -25,6 +25,113 @@ history; the roadmap items reflect the decision.
 
 ---
 
+## Paper roadmap (2026-12-03, third pass after the council review; the current plan, everything below is the design history)
+
+**Aim.** Turn the project into a paper, for fun, venue open; it stays the place where the user learns RL.
+One paper is the target. A second one (blind play, more games) is the wish list at the end of this section.
+
+**What a Nuzlocke is, in the user's words (2026-12-03).** A long-horizon plan that overcomes or subverts
+attrition by creative thinking: finding value in pieces that are worth less on paper but come together into
+a complete picture that solves an obstacle conventional play does not solve trivially.
+
+**Working question** (the user's choice, 2026-12-03, after a third council round found the earlier version too
+long). In a permadeath run, can an agent learn which team members the fights ahead still need, and get
+further by planning around them?
+1. Does that need differ from strength on paper, for example weak mons that matter only together?
+2. Does it help more when the battler knows it too, not only the team chooser?
+3. Does it hold on gauntlets the agent was not trained on?
+
+**In RL terms.** A run-level value function V(box, fights ahead) = the expected number of fights the run
+still clears. A mon's worth = V with it − V without it (its marginal value; the "shadow price" of losing
+it). V is learned from the agent's own runs and refitted as the agent improves (approximate policy
+iteration). Because V takes the whole box, the worth of one mon depends on the others: two mons that are
+each weak alone can each be worth a lot together.
+
+**The comparison (P4).** Ways to value a mon × places to use the value.
+
+| Valuation | What it is | Learned |
+|---|---|---|
+| none | every battle is played for its own win chance | no |
+| best fixed price | one number for any death (D21), the best of a sweep | no |
+| strength on paper | a price from level and base stats, the same in every box | no |
+| hand-written look-ahead | "is this mon the only answer to a boss ahead?" from the damage calc | no |
+| plan-based chooser (the user's idea, 2026-12-03) | built backwards from a win condition, see below | no at first |
+| learned value | V(box, fights ahead) | yes |
+| oracle | hindsight: the mons the run later needed are protected | no (upper bound) |
+
+**Plan-based chooser (the user's idea).** Build the team backwards from the goal, one slot at a time:
+(1) find a win condition, one of our mons that can knock out most of the enemy team under a condition (a
+boost, a blocker removed); (2) list what stops it (what outspeeds, walls or kills it); (3) fill each
+further slot with the mon that removes one obstacle; (4) among the plans that work, take the one that risks
+the fewest and least-needed mons. Hand-written first (damage calc + a few simulated turns); a learned
+version (a model that proposes the win condition and the fill order, one slot conditioned on the ones
+before = an autoregressive policy) only if the hand-written one shows the idea works. The team comes with
+its plan (who sweeps, what goes first, who may die), which is the richer chooser → battler signal the
+price per mon lacks. **As a coach:** over the fights ahead it names the win condition per boss, which mons
+are kept to support it and until when ("Stantler is needed through the third gym, then replaceable by
+another mon's evolution"). A mon's need has an end date; V(box, fights ahead) expresses the same thing as
+the fights ahead shrink and the box grows. Needs evolution timing, which `rr_run.py` does not model yet.
+
+Used in: team choice only / team choice and battle search. ("Battle search only" is dropped: D21 was
+roughly that and moved fights cleared by +0.4 ± 0.9.)
+Beside the scoreboard, one analysis for the user's view: the cases where the learned worth and the
+on-paper ranking disagree most, and whether those mons are the ones that later solve a boss.
+Reference arm for the learned value: the `searched` chooser (it already asks the battler by simulating each
+candidate team), ahead of greedy and `cover`. One evaluation slice on starved boxes (few mons available),
+where weak-on-paper mons have to carry weight. V is shown fitted twice: before and after the battle search
+gets the worth, because the battler changes when it does.
+Stated limit of paper 1: the only signal from chooser to battler says who to keep alive, not how an
+unusual combination wins (a role such as "sets up, may then die"). If the battler cannot find that line,
+V only learns that the team fails. "How far with how few resources" is what we measure, not the question.
+
+**Rules that change with a paper.**
+- One question. Work that does not serve it is a side track and says so.
+- A frozen benchmark version (rules, data, engine commit, seed lists, reproducible seeds). A change makes
+  a new version; tables name their version.
+- Exploration on development seeds; test seeds are read once per phase, with the metric stated before.
+- Deaths are reported next to fights cleared, never folded into one score. The search budget per
+  decision is part of the rules (the agent may fork the simulator).
+- The simulator is the benchmark, not the ROM: we report agreement with the reference sim, we do not
+  claim the cartridge. One simulator in the loop. The benchmark ships loaders, not the games' data.
+- Minimal code is the rule for the Python / RL side, the part the user works with. The Rust engine fork
+  may grow; the user does not review it, agents do, against `engine_diff.py`.
+- Generalisation is tested on rerolled gauntlets (changed sets, shuffled order), not on new games.
+
+| Phase | What | Done when |
+|---|---|---|
+| **S0** Ceiling test (the first formal step) | How much room is there at all? On Radical Red: `rr_run.py --chooser cover` on the 36 seeds (never run); a hindsight oracle that protects the mons the run later needed (needed = measurably improves the odds to win a fight compared to the box without it; the user's definition); a clean fixed-price sweep (0, 0.5, 1, 2) | A table: none / best fixed price / oracle. If the oracle is about as good as the fixed price, the question is reconsidered before anything is built |
+| **P0** Related work | Time-boxed, papers read in full: Slay the Spire 2 RL (arXiv 2611.31076, 2611.12088; does it already value single units?), constrained MDPs and shadow prices, approximate dynamic programming, roguelike benchmarks (NetHack), Metamon / PokéChamp | A notebook entry: what is left for us |
+| **P1** Benchmark v0 | Singles, full docs, Radical Red + BDSP. Frozen rules, dev / test seeds, rerolled gauntlets as the held-out set, a survival-curve metric with intervals, baselines greedy / `cover` / `searched` | One command reproduces the baseline table; a git tag |
+| **P2** Non-learned arms | Strength on paper, the hand-written look-ahead, and the plan-based chooser (hand-written; designed with the user) | All in the baseline table; for the plan-based chooser also the coach readout for one run |
+| **P3** Run-level value | V(box, fights ahead), designed with the user one choice at a time (inputs, network, labels, loss, split, gates), then the refit loop | The gates set in the design |
+| **P4** The comparison | The table above on test seeds and on rerolled gauntlets | A measured difference, either sign |
+| **P5** Stretch: a third game | Luminescent Platinum (`TeamLumi/luminescent-team`) as the test of the abstraction: it lands with zero changes to `rl/`. Time-boxed | A baseline row + the port's cost |
+| **P6** Write-up | Draft, venue | A draft the user would show someone |
+
+Order: S0 first. P0 beside it (reading, no compute). P1 → P2 → P3 → P4. One heavy job at a time.
+
+**Open decisions (the user's, each when its phase starts):** the wording above (now); D24 (the team judge
+with win, per-mon death and KO heads, planned 2026-11-27): it waits for S0, then it either continues as
+planned or its set network becomes the body of V (after S0); the metric and how deaths count (P1); what
+V takes as input and what it is fitted to, and whether the battle search scores an outcome by V of the
+whole surviving box or by a price per mon (per-mon prices fail when two mons answer the same boss: each
+looks cheap alone, both may be sacrificed; Neon, round 3) (P3).
+
+**Wish list, not in paper 1** (the user's, kept; a game is added only at the measured cost of the last port).
+Doubles as a second format. A blind track (an enemy team is unknown until met, what a failed attempt saw is
+kept, the score is attempts to the first clear): a different question (exploration), likely the second
+paper. More games by region and engine family:
+
+| Region | Engine family | Vanilla (easy end) | Hacks |
+|---|---|---|---|
+| Kanto | CFRU (have) | FireRed | **Radical Red** (have; the user's estimate: middle of the hacks) |
+| Sinnoh | BDSP, Gen 8 (have) | **BDSP** (have) | Luminescent Platinum |
+| Sinnoh | Gen 4 | Platinum | Renegade Platinum, Platinum Kaizo |
+| Hoenn | Emerald: Gen 3 for Kaizo, expansion for Run & Bun | Emerald | Emerald Kaizo, Run & Bun (the hard end) |
+| Unova | Gen 5 | Black 2 / White 2 (enemy AI source: `fuddlesworth/pokebw2`) | Blaze Black 2 / Volt White 2 Redux |
+
+---
+
 ## 1. What a Nuzlocke is, as a problem
 
 Normal Pokémon is resource-free: losses cost nothing. A Nuzlocke is a game of
@@ -40,8 +147,11 @@ Human view:
 ML view, same facts renamed:
 - **Two timescales.** Hundreds of battles × tens of turns. A death at
   trainer 12 loses the run at trainer 40.
-- **Risk-sensitive objective.** Maximise P(clear), not expected return. An
-  expected-value agent takes 95% lines a hundred times and always dies.
+- **A run-level objective, not a per-battle one.** Maximise P(clear) of the
+  run. That *is* an expected return (reward 1 for a clear, no discount); what
+  fails is the myopic agent that maximises each battle's win chance: it takes
+  95% lines a hundred times and always dies. (Corrected 2026-12-03, council
+  review: the old wording set P(clear) against expected return.)
 - **Partial observability that is stable.** Enemy sets/AI are hidden per
   battle but fixed per gauntlet. That is exploitable memory, not noise.
 - **Combinatorial state.** Species × sets × levels × roster. A policy that
