@@ -89,12 +89,19 @@ workers, ~30 min a run), where Cynthia costs deaths; measured twice before any c
 | RR cover, fights cleared per seed vs `results/rr_runs_s0_cover.jsonl` | 36/36 seeds match (mean 14.67, 485 deaths) | 36/36 match, and all 36 fight logs identical (teams, deaths, order) |
 | RR greedy vs `results/rr_runs_s0_greedy.jsonl` | 36/36 match (mean 11.92, 418 deaths; run on a HEAD export) | 36/36 match, all 36 fight logs identical |
 | BDSP slice 59, 6 eps | 59.00 cleared, 0 deaths, 6/6 clear | (not rerun: saturated) |
-| BDSP slice 405, 6 eps, run 1 | 404.83 cleared, 403.83 without a death, 4.17 deaths/run, 5/6 clear | see below |
+| BDSP slice 405, 6 eps, run 1 | 404.83 cleared, 403.83 without a death, 4.17 deaths/run, 5/6 clear | 404.67 cleared, 402.50 without a death, 4.00 deaths/run, 4/6 clear |
 | BDSP slice 405, 6 eps, run 2 (HEAD export) | 404.33, 403.33, 5.00 deaths/run, 3/6 clear | |
+| `league_test.py`, opener seed300, 1 replay (smoke) | crashed at start (argparse), also at HEAD | block cleared, 4 deaths (baseline's 4 replays of it: 1–6) |
 
 The RR runs are fully reproducible (the stored S0 files match to the fight), so the RR gate is exact. BDSP's
-noise sits entirely in the League: in both before-runs every episode reaches the Elite Four without a death
-(no-death ≥ 402); deaths are at Cynthia (24 / 22), Flint, Lucian.
+noise sits in the League: in both before-runs every episode reaches the Elite Four without a death
+(no-death ≥ 402); deaths are at Cynthia (24 / 22), Flint, Lucian. **BDSP after: within that noise.** Cleared,
+deaths and clears sit between the two before-runs. "Without a death" is lower by one episode: seed 301 lost
+Crobat at #397 (the last rival fight), which no before-episode did. Not a change: the parties a run fields are
+random (the risk queries play random battles), and the after-run agrees with each before-run on the fielded six
+as often as the two before-runs agree with each other (73.4% / 72.4% of fights vs 72.6%); at #397 for seed 301
+all three runs fielded a different six (Clefable / Honchkrow / Abomasnow in the fifth slot). The exact BDSP check
+is the faked-battle trace above, which is identical.
 
 Besides the three gates, every step was checked for **exact** equivalence offline, which the battle gates
 cannot give for BDSP (its battles are reseeded fresh each invocation):
