@@ -18,6 +18,10 @@ import poke_engine
 pe = poke_engine  # the build in use: Gen 8 (poke_engine) or Radical Red (poke_engine_rr), see use_rr()
 RR = False
 BDSP = False  # the BDSP build (use_bdsp): switches by slot, like RR (trainers field two of one species)
+# items whose effects only the BDSP build has (the names are known to every build): elsewhere
+# a position with one stays not convertible, as before the BDSP port
+BDSP_ITEMS = {"quickclaw", "roseincense", "metronome", "bigroot", "zoomlens", "mentalherb", "rockincense",
+              "laggingtail", "persimberry", "safetygoggles", "terrainextender"}
 _RR_ITEMS: dict = {}
 _RR_MEGAS: set = set()  # mega formes: a mon in one has used its side's one mega evolution
 
@@ -26,9 +30,9 @@ def use_rr(on: bool = True) -> None:
     """Convert gen9rr dumps (the RR fork) for the Radical Red build of the engine (on=False:
     back to Gen 8). Z crystals become no item (the RR AI never Z-moves, the player holds none);
     mega stones stay: the RR build mega-evolves a holder on its first move (see _item)."""
-    global pe, RR
+    global pe, RR, BDSP
     import poke_engine_rr
-    pe, RR = (poke_engine_rr, True) if on else (poke_engine, False)
+    pe, RR, BDSP = (poke_engine_rr, True, False) if on else (poke_engine, False, False)
     known.cache_clear()
     _engine_megas_rayquaza.cache_clear()
     _RR_ITEMS.clear()
@@ -134,6 +138,8 @@ def _item(p: dict) -> str:
 def _mon(p: dict, issues: list, belch_ok: bool = True):
     item = _item(p)
     ability = "none" if p.get("spent") else p["ability"]  # a used Phoenix Down revives no more
+    if item in BDSP_ITEMS and not BDSP:
+        issues.append(f"item:{item}")
     for kind, name in [("species", p["species"]), ("ability", ability)] + \
                       ([("item", item)] if item else []) + [("move", _move_id(m, p)) for m, _ in p["moves"]]:
         if not known(kind, name):
