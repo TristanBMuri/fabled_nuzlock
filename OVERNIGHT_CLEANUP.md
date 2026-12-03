@@ -161,6 +161,27 @@ No whole file qualified: every script under `scripts/` and `rl/` is imported som
 NOTEBOOK.md (the rule's "no command in the docs" keeps e.g. `rr_builder_probe.py`, `rr_status.py`,
 `rr_mirror.py`, `rr_hazard_probe.py`, `rr_dupe_scan.py`).
 
+### Found on the way: `league_test.py` and `selector_probe.py` did not start (commit 5d8c555)
+
+Both crashed in argparse before any work (`--out` defined twice) since `plan_gauntlet.parser()` gained `--out`
+on 2026-10-12 (c564f1a), also at HEAD. `league_test.py` is a CLAUDE.md command. The parser now uses
+`conflict_handler="resolve"`, so each script's own `--out` wins.
+
+### Step 5: docs
+
+CLAUDE.md and README.md: no command there was made wrong by these changes (the commands keep their flags; the
+`--out` rows changed shape, which neither file describes), so both are untouched. (CLAUDE.md's "46 tests" was
+already stale before tonight: 61.) Docstrings updated where they described the old wiring (`build_rr.py`,
+`rr_run.py`, `gauntlet.load_game`, `runner.ENEMY`).
+
 ## Line counts
 
-Before: `scripts/` 7,495 lines (`*.py`), `ai_util/` 2,329 (`*.py`) + 258 (`sim_bridge.js`).
+| | before (916ec0e) | after |
+|---|---|---|
+| `scripts/*.py` | 7,495 | 7,651 (+156) |
+| `ai_util/*.py` | 2,329 | 2,329 |
+
+The expected direction was fewer lines; it went up by 156. Where: `run_env.py` +69, `RRGame` + `BdspGame` ≈ +100
+(the run loops they replace were ≈ 75 lines), `build_rr.py` +77 (the trainers / encounters writers; the matcher
+moved there from `rr_probe.py`, −60), dead code −35. Plus two `game.json` files (~10 lines each) and the filled
+`data/rr/trainers.json` / `encounters.json` (data, written by `build_rr.py`).
