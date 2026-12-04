@@ -4464,3 +4464,83 @@ be seed by seed, the script's den catches now go through the same code and rando
 identical). The den draws changed, so the baseline was replayed: `results/rr_runs_base`, 36 seeds, mean 14.75,
 median 14 (against `rr_runs_dens_now` −0.89 ± 0.72: the dens' gain over no dens is +1.03 on these draws, not
 +1.92; seed 18's 40-fight run was one lucky draw). `rr_runs_base` is the baseline from here.
+**Two locations opened far too late (2026-12-04; the user, from the game, via the side chat).** `build_rr.py`
+opens a location when the trainer order reaches its place in the tracker's list. Diglett Cave's first floor
+(level 7-9: Diglett, Nacli, Numel, Geodude, Bronzor ...) is reachable from Route 2 before Pewter but opened
+before fight 27; Route 21A (level 4-6 grass south of Pallet Town) opened before fight 81. Fix: `EARLY` in
+`build_rr.py` (Diglett Cave with Route 2 = fight 1, Route 21A with Pallet Town = fight 0); the lower cave
+floor and Route 21B stay. Claude's choice, confirmed by the user the same day: the Raid Den "Diglett Cave" stays at
+fight 27 (now tied to the lower floor), because the den sheet lists it after Route 11, the Vermilion side.
+The capsule gate is unchanged (trainer 20). Baseline replayed, `results/rr_runs_base`: mean 15.39 (was 14.75;
++0.64 ± 1.19, 13 further / 10 same / 13 less; the draws shift, so this is not a clean pair), median 14, box
+before Falkner 10.4 mons (8.6), runs lost before Misty 5 (12), runs ended by Misty 17 (9). Round zero was
+stopped (old boxes) and restarted on the new data.
+**Round zero and the first model, built (2026-12-04).** `scripts/rr_data.py`: scripted runs, in 30% of fights
+the six is `cover`'s with 1-3 members swapped for other legal candidates (Claude's settings); a gzip line per
+fight with the tables to the next boss, the six, won, died per member, fights cleared from there on. Seeds
+1000-1299 → `logs/rr_round0.jsonl.gz`. `rr_state.table` caches a candidate's row for the run. `rl/run_value.py`:
+19 team summaries + 6 per member, `--hidden 0` linear / `2` network, outputs remaining fights (Huber, /10),
+won and died (cross-entropy), split by seed 80 / 20, the prediction gate against the mean per fight number and
+the table rule (rates by enemy mons without a safe answer in the six: 0, 1, 2, 3+). Bet asked before the data
+run: which of the three outputs beats its baseline. Claude's bet: died 70%, won marginal 50%, remaining fights
+slightly 55%. `user bet:` not answered yet.
+**Round zero and the prediction gate (2026-12-04).** `logs/rr_round0.jsonl.gz`: 300 runs (seeds 1000-1299),
+4,203 fights, 1,232 with a deviated six; mean cleared 13.01, median 14 (the deviations cost: won 90.4% against
+93.9% for the script's six, 1.13 deaths a fight against 0.85). Held out: 60 seeds, 807 fights.
+
+| Output (held-out seeds) | Linear | Network (3 seeds) | Baseline |
+|---|---|---|---|
+| Remaining fights, mean abs error | 4.02 | 4.04-4.08 | 4.12 (mean for that fight number); 5.03 (one mean) |
+| Won, log loss | 0.146 | 0.138-0.141 | 0.187 (table rule); 0.265 (one rate) |
+| Died per team member, log loss | 0.289 | 0.282-0.286 | 0.340 (table rule); 0.422 (one rate) |
+
+Remaining fights cross-validated over all 300 runs (5 folds, every run weighted equally): model 4.85, baseline
+5.32, gain 0.48 ± 0.07. Reading: the gate is passed on all three, clearly on the fight outputs, narrowly on
+the value: an error of 4 fights on runs of 13 is mostly battle luck and how far the run already is. The
+network adds nothing over the linear model on these summaries (and it is fitted on 15% fewer fights for early
+stopping), so the linear model is the first model, as agreed. Largest linear weights on remaining fights (per
+standard deviation): fights to the boss +2.3, boss foes without a safe answer in the box −1.4, fights cleared
+so far −1.4, foes without a safe answer in later fights −1.1. "An only safe answer ahead" carries almost no
+weight (−0.18, −0.17 in the six), so the summaries as built do not show that the run protects such mons. In
+the died output a member with more safe answers dies more often (+0.35): it is the one sent out. `user bet:`
+none placed. Claude's bet: died beats its rule (yes), won only marginally (wrong, 22% lower log loss),
+remaining fights slightly (yes). Next: the ranking gate, which needs save / restore and the branched check set.
+**The check set, built and running (2026-12-04).** `RRGame.clone(salt)` copies a run to branch from; `salt`
+(1-9) gives the fights another battle seed with everything else equal (`fight(..., salt=)`). `rr_data.py
+--check 4 --repeats 4`: per seed one state at a random fight the scripted run reached, the script's six and
+three deviations, each played four times and continued scripted to the end; per six `outs` = [won, deaths in
+the fight, fights cleared from there]. Seeds 3000-3039 → `logs/rr_check0.jsonl.gz`. `rr_probe.pools` now
+includes the den pools showing by then (a test failed once the draws shifted). Seen in a 4-seed trial: from
+one state the fights cleared differ a lot between battle seeds (5 against 12) and hardly between the sixes.
+Bet asked: does the model's first-ranked six do better in real play than the script's six.
+**Ranking gate: not passed (2026-12-04, `logs/rr_check0.jsonl.gz`, 40 states from seeds 3000-3039, 4 sixes
+each, 4 battle seeds each, linear model fitted on all of round zero).**
+- Noise: from the same state with the same six, fights cleared vary with the battle seed by SD 3.14. The
+  means of the four sixes in a state differ by SD 0.88, and on 102 of 160 (state, battle seed) pairs all four
+  sixes end at the same fight.
+- The six the model ranks first by remaining fights: the script's own in 17 of 40 states; against the script's
+  six −0.21 ± 0.18 fights, +0.09 ± 0.08 deaths in the fight. By fewest predicted deaths: −0.29 ± 0.30 fights.
+  By predicted win: the script's six in 37 of 40.
+- Random deviations against the script's six: −0.37 ± 0.33 fights, +0.17 ± 0.12 deaths.
+- Within a state the predictions follow the real outcomes weakly: predicted deaths ~ deaths 0.23, predicted
+  remaining fights ~ fights cleared 0.15.
+`user bet:` none placed. Claude's bet: no real difference (65%); outcome: no real difference.
+Reading: swapping one to three members of `cover`'s six in one fight seldom changes how far the run goes, and
+when it does the change is far below the battle-seed noise. So this check set cannot separate a good value
+model from a bad one, and the value output, whose edge over the fight number was 0.5 fights, has nothing to
+rank with. The play gate is not run. It does not test the research question either: protecting a mon for a
+boss is a choice kept up over several fights, not one swap in one fight.
+**After the failed ranking gate (2026-12-04).** Options: 1 test the idea directly with a hand-written rule;
+2 make the data vary a choice kept up to the boss; 3 cut the noise first. `user call: 3`, selectively (a fight
+that ends without a death is not played out again), and asked how option 1 would do next to a normal run.
+- Option 1, `scripts/rr_arms.py --arm keep` (`results/rr_runs_keep`, the 36 baseline seeds, paired): before a
+  fight that is not the boss, the mons that are the only safe answer to one of the next boss's mons stay out
+  of the six unless the six without them leaves more of this fight's enemy mons without a safe answer. Mons
+  were kept out in 9.1 fights a run. Mean 14.86 against 15.39 (−0.53 ± 0.63; 7 further, 18 same, 11 less),
+  Misty ends 20 runs (17), 11 runs get past her (14), deaths 13.6 (12.5). Reading: keeping the one safe answer
+  alive does not get a run past Misty; a box with a single answer to one of her six is still short, and the
+  route fights played without those mons cost other mons.
+- Option 3, `rr_data.py --check 4 --repeats 8 --cont 8`: the fight is played on 8 battle seeds per six; what
+  follows is played once per box the fight leaves (by who died), as the mean of 8 scripted continuations, and
+  shared by every six that leaves that box. A deathless win is the same box for all four sixes, so their
+  difference there is exactly zero. Running: seeds 3000-3039 → `logs/rr_check1.jsonl.gz`.

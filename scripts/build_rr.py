@@ -477,7 +477,10 @@ def fights() -> None:
     print(f"data/rr/trainers.json: {len(out)} of {len(order)} fights; no dump trainer for {missing}")
 
 
-DEN_PLACES = {"Mt. Moon": "MT MOON 1F", "Rock Tunnel": "ROCK TUNNEL 1F", "Pokemon Mansion": "MANSION 1F",  # den sheet -> location
+EARLY = {"DIGLETT CAVE": "ROUTE 2", "ROUTE 21A": "PALLET TOWN"}  # reachable long before their place in the tracker's list
+# (the user, 2026-12-04: Diglett Cave's first floor from Route 2 before Pewter, the grass south of Pallet Town at the start)
+DEN_PLACES = {"Diglett Cave": "DIGLETT CAVE B1F",  # the den stays on the Vermilion side (the sheet lists it after Route 11)
+              "Mt. Moon": "MT MOON 1F", "Rock Tunnel": "ROCK TUNNEL 1F", "Pokemon Mansion": "MANSION 1F",  # den sheet -> location
               "Safari Zone Far-Western Area": "SAFARI FAR-WEST (ZONE 5)", "Seafoam Islands": "SEAFOAM 1F",
               "Cerulean Cave": "CERULEAN CAVE 1F", "Victory Road": "VICTORY ROAD 1F"}
 
@@ -496,6 +499,9 @@ def encounters() -> None:
         routes.append({"name": l["name"], "before_trainer": opens, "encounters": [
             {"species": to_id_str(x["species"]), "level": [int(v) for v in x["levels"].split("-")],
              "weight": float(x["rarity"].rstrip("%")) or 1.0, "method": meth} for meth, tb in l["methods"].items() for x in tb]})
+    for r in routes:
+        if r["name"] in EARLY:
+            r["before_trainer"] = next(x["before_trainer"] for x in routes if x["name"] == EARLY[r["name"]])
     dens = {}
     for d in enc["raids"]["locations"]:
         place = DEN_PLACES.get(d["location"], d["location"].upper())

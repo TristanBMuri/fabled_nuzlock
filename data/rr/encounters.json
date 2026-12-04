@@ -4315,7 +4315,7 @@
 },
 {
 "name": "DIGLETT CAVE",
-"before_trainer": 27,
+"before_trainer": 1,
 "encounters": [
 {
 "species": "diglett",
@@ -11155,7 +11155,7 @@
 },
 {
 "name": "ROUTE 21A",
-"before_trainer": 81,
+"before_trainer": 0,
 "encounters": [
 {
 "species": "wooper",

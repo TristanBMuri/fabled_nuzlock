@@ -42,24 +42,29 @@ def facts(m, known: dict, moves: dict, mega: tuple | None = None) -> dict:
 
 
 def table(game, t: int) -> dict:
-    """Fight t against the living box; cached on the game while the box stays the same."""
-    cache = game.__dict__.setdefault("tables", {})
-    if cache.get(t, {}).get("box") != tuple(game.box()):
+    """Fight t against the living box. Cached on the game: a candidate's row does not depend on the
+    rest of the box, so only mons caught since the last call are built (one bridge start, 0.5 s)."""
+    cache, box = game.__dict__.setdefault("tables", {}), game.box()
+    c = cache.setdefault(t, {"src": set(), "mons": {}})
+    if new := [s for s in box if s not in c["src"]]:
         ctx = tp.setup(rr.probe_args(game.seed, game.chooser), f"#{t}", announce=False)
-        keys = tp.expand_box(ctx, [s for s in game.box() if tp.mon_of(ctx, s) is not None])
+        keys = tp.expand_box(ctx, [s for s in new if tp.mon_of(ctx, s) is not None])
         rows, moves = tp.matchup_rows(ctx, keys), tp.load_game()["moves"]
-        foes = []
-        for x in ctx.enemy_packed.split("]"):
-            f = x.split("|")
-            sp = ctx.known.get(to_id_str(f[1] or f[0]), {})
-            foes.append({"species": to_id_str(f[1] or f[0]), "level": int(f[10] or 100), "types": sp.get("types"), "base": sp.get("baseStats"),
-                         "ability": f[3], "item": f[2], "nature": f[5], "moves": [{"id": mv, **moves.get(mv, {})} for mv in f[4].split(",")]})
-        mons = {k: {"mon": facts(tp.mon_of(ctx, k), ctx.known, moves, tp.MEGA_FORM.get(tp.stone(ctx, k) or "")),
-                    "vs": [[safe(c), race(c), round(edge(c), 2)] if (c := rows.get(k, {}).get(f["species"])) else None for f in foes]}
-                for k in keys}
+        if "foes" not in c:
+            c["foes"] = []
+            for x in ctx.enemy_packed.split("]"):
+                f = x.split("|")
+                sp = ctx.known.get(to_id_str(f[1] or f[0]), {})
+                c["foes"].append({"species": to_id_str(f[1] or f[0]), "level": int(f[10] or 100), "types": sp.get("types"),
+                                  "base": sp.get("baseStats"), "ability": f[3], "item": f[2], "nature": f[5],
+                                  "moves": [{"id": mv, **moves.get(mv, {})} for mv in f[4].split(",")]})
+            c.update(t=t, name=rr.ORDER[t]["name"], cap=ctx.cap, arena=ctx.arena)
+        for k in keys:
+            c["mons"][k] = {"mon": facts(tp.mon_of(ctx, k), ctx.known, moves, tp.MEGA_FORM.get(tp.stone(ctx, k) or "")),
+                            "vs": [[safe(x), race(x), round(edge(x), 2)] if (x := rows.get(k, {}).get(f["species"])) else None for f in c["foes"]]}
         ctx.bridge.close()
-        cache[t] = {"box": tuple(game.box()), "t": t, "name": rr.ORDER[t]["name"], "cap": ctx.cap, "arena": ctx.arena, "foes": foes, "mons": mons}
-    return {k: v for k, v in cache[t].items() if k != "box"}
+        c["src"] |= set(new)
+    return {**{k: v for k, v in c.items() if k != "src"}, "mons": {k: v for k, v in c["mons"].items() if tp.base_species(k) in box}}
 
 
 def items(game) -> dict:

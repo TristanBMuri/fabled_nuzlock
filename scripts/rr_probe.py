@@ -451,7 +451,8 @@ def open_locations(t: int) -> list[tuple[str, dict]]:
 def pools() -> tuple[dict, dict]:
     """{boss name or "#index": (block, cap, [species ids catchable before it], trainer index)}:
     every encounter at a location open by that fight (open_locations) whose lowest level is at or
-    under the cap, plus the gifts and in-game trades in hand (order.json `gifts`). The starter is
+    under the cap, plus the gifts and in-game trades in hand (order.json `gifts`) and the Raid Den
+    pools its badges show. The starter is
     drawn by the caller (STARTERS); statics, fossils, rarity and the one-encounter-per-route rule
     are not in it."""
     order = json.load(open(RR / "order.json"))
@@ -473,6 +474,8 @@ def pools() -> tuple[dict, dict]:
         for _, methods in open_locations(t):
             for tb in methods.values():
                 pool |= {x["species"] for x in tb if x["level"][0] <= e["cap"]}
+        for _, _, species in den_pools(t):  # the Raid Dens showing by then
+            pool.update(species)
         row = (block, e["cap"], sorted(s for s in pool if s in known and s in dex9), t)
         out.setdefault(e["name"], row)
         out[f"#{t}"] = row

@@ -15,6 +15,7 @@ The run is scripts/run_env.RunEnv over RRGame (below); --out rows are run_env's 
 """
 
 import argparse
+import copy
 import json
 import multiprocessing as mp
 import os
@@ -44,11 +45,11 @@ def probe_args(seed: int, chooser: str) -> argparse.Namespace:
 
 
 def fight(seed: int, chooser: str, t: int, box: list[str], team: tuple | None = None, items: dict | None = None,
-          play: bool = True) -> dict:
+          play: bool = True, salt: int = 0) -> dict:
     """One mandatory fight with the living box: `team` (keys of the box) or the chooser's six, one
     searched battle. items: {team key: held item id or None} instead of the automatic assignment
     (checked against the copies in hand). play=False: only the six and their automatic items ({"t", "keys",
-    "items"}), nothing is played."""
+    "items"}), nothing is played. salt (0-9): another battle seed for the same fight, all else equal."""
     try:
         ctx = tp.setup(probe_args(seed, chooser), f"#{t}", announce=False)
     except KeyError as e:  # no team data for this fight: skip it
@@ -72,7 +73,7 @@ def fight(seed: int, chooser: str, t: int, box: list[str], team: tuple | None = 
     table = {"foes": len(foes), "safe": sum(any(safe(x) for x in cells(e)) for e in foes),
              "race": sum(any(race(x) for x in cells(e)) for e in foes),
              "edge": round(sum(max((edge(x) for x in cells(e)), default=-9.0) for e in foes), 2)}
-    r = tp.one_battle(ctx.bridge, ctx.calc, ctx.enemy, party, ctx.enemy_packed, 0, search=ctx.searcher,
+    r = tp.one_battle(ctx.bridge, ctx.calc, ctx.enemy, party, ctx.enemy_packed, salt, search=ctx.searcher,
                       arena=ctx.arena, seeds=ctx.seeds, boss=f"#{t}")
     won, fainted = r[0], set(r[7])
     died = [s for s, m in zip(team, party) if to_id_str(m.species) in fainted]
@@ -118,7 +119,7 @@ class RRGame:
         self.seed = seed
         self.starter = random.Random(f"run-{seed}").choice(rp.STARTERS)
         self.box_, self.seen_where, self.caught = [self.starter], {"starter"}, {self.starter}
-        self.i, self.won, self.lost, self.team, self.passed = 0, 0, False, None, set()
+        self.i, self.won, self.lost, self.team, self.passed, self.salt = 0, 0, False, None, set(), 0
         self.arrive()
         return self.starter
 
@@ -138,6 +139,13 @@ class RRGame:
                 self.box_.append(sp)
         while "catch" not in self.agent and self.den_rule == "now" and self.open_den():
             self.catch(1)  # the scripted default: every den at the first chance (the same draw an agent's catch gets)
+
+    def clone(self, salt: int = 0) -> "RRGame":
+        """The run as it stands, to branch from (its own box and bookkeeping; the cached fight tables are
+        shared, a candidate's row is the same in every branch). salt: the battle seeds of the fights it plays."""
+        c = copy.copy(self)
+        c.box_, c.seen_where, c.caught, c.passed, c.salt = list(self.box_), set(self.seen_where), set(self.caught), set(self.passed), salt
+        return c
 
     def open_den(self) -> tuple | None:
         """The next open Raid Den not answered before this fight: (den, {stars: [species]})."""
@@ -221,7 +229,7 @@ class RRGame:
             self.i += 1
             self.passed.clear()
             boss = self.boss_weights and ORDER[t]["effect"]  # a fight with a field effect = a gym leader or story boss
-            args = (self.seed, self.chooser, t, self.box_, team, items)
+            args = (self.seed, self.chooser, t, self.box_, team, items, True, self.salt)
             try:
                 row = fight_with(self.boss_weights, *args) if boss else fight(*args)
             except ValueError:  # items not in hand: nothing happened, the loadout step is asked again

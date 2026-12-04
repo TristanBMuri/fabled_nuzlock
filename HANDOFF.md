@@ -1,5 +1,57 @@
 # HANDOFF — state of the project as of 2026-10-12
 
+## Night queue 2026-12-04 → 05 (auto-continue; the owner is asleep; ends 2026-12-05 09:00)
+
+Work the items in order, one heavy job at a time. Tick an item here (`[x]` + one line: result, files) when it is
+done, and commit locally. Everything below stays inside what the owner already decided (NOTEBOOK 2026-12-04:
+the run interface and the seven model-design decisions). **No RL design decision is made at night**: where an
+item reaches one, write the options, the basis for each and your recommendation under "For the morning" and go
+on with the next item. A bet cannot be asked: write your own bet into the notebook entry before reading a result.
+
+- [ ] N1 Ranking gate with the noise cut. `logs/rr_check1.jsonl.gz` (40 states, 4 sixes, 8 battle seeds, the rest
+  of the run shared per box the fight leaves). Fit the linear model on `logs/rr_round0.jsonl.gz`, score the
+  sixes (the analysis of `rr_check0` is in the notebook entry "Ranking gate: not passed"; make it a `--check FILE`
+  option of `rl/run_value.py`). Report: noise now, the model's first-ranked six against the script's, the
+  within-state correlations. Claude's bet, placed 2026-12-04: still no real difference, 70%.
+- [ ] N2 Why Misty is the wall (fight #18 ends 17 of 36 baseline runs). For each of her six mons: which species
+  catchable before her (wild, gifts, dens; `rr_probe.pools`, the level cap) are a safe answer or a race winner
+  (the matchup table over the whole pool as one box), and how many baseline runs had such a mon alive on
+  arrival. Then the ceiling: the best six from the whole pool, 8 battle seeds. A table, no rule change.
+- [ ] N3 Team choice at the wall. For held-out seeds 3100-3129, the state right before Misty (runs that reach
+  her): `cover`'s six and up to 11 other legal sixes (`rr_team_probe.searched_cands` gives candidates), each on 8
+  battle seeds, the fight only. Does any six in the box beat her clearly more often than `cover`'s?
+- [ ] N4 Held-out baseline for later play tests: `rr_run.py --runs 100 --seed 2000 --chooser cover --out
+  results/rr_runs_base_held` (about 12 min).
+- [ ] N5 Play mode shows the model: for the ticked six, the linear model's win chance, death chance per member
+  and remaining fights (fitted on round zero at server start; `ui/play.py` + `ui/play.html`). Check it in the
+  T3 preview, close the tab afterwards.
+- [ ] N6 Related work (P0 in `project_overview.md`): read the named papers in full with the web tools
+  (the Slay the Spire RL papers arXiv 2611.31076 and 2611.12088, constrained MDPs / shadow prices, approximate
+  dynamic programming, NetHack, Metamon, PokéChamp, Go-Explore). A notebook entry "what is left for us": per
+  paper what it does, whether it values single units, what we would cite it for; say for each whether it was
+  read in full, skimmed or not found. No compute.
+- [ ] N7 A read-only viewer for stored runs in the play page (pick a results file and a seed, step through the
+  fights with team, deaths and the table's verdict). Only if N1-N6 are done.
+- [ ] N8 Prepare, do not decide (under "For the morning"): the set model's architecture; what a rerolled gauntlet
+  changes; a data variation that matches the question (a choice kept up to the boss instead of one swap).
+
+**Limits, in full.** Git only through `distrobox-host-exec git`; work on branch `rr/overnight`; commit locally
+after each finished item (results logs without poke-env WARNING lines); never commit on main, never push, never
+touch the engine fork's remote (changes there go into `rl/poke-engine.patch`). One heavy job at a time, at most
+10 workers, check `MemAvailable` first and do not start a job under 12 GB free; `CARGO_BUILD_JOBS=4`. Ports
+8000-8007 are never bound or killed. Kill a job by its process group and never with a pattern that matches your
+own command line. Background jobs: `t3_background_wait` with the task id before ending a turn. Minimal code: no
+new infrastructure, short files. Every finished experiment gets a notebook entry and a Step in the decision log
+(https://claude.ai/artifact/MtNncQqoPMFw3Zjmiz7yMG), in plain language. Nothing irreversible, nothing outward
+facing. At 09:00 on 2026-12-05, or when the queue is done: disable the scheduled task "Auto-continue: night
+queue (nuzlock_rl)" and write the owner a morning summary in the thread (what each item found, what is
+unverified, the decisions waiting under "For the morning").
+
+### For the morning
+
+(empty)
+
+
 **2026-12-03: direction = a paper; start here** (`project_overview.md` → "Paper roadmap"; NOTEBOOK.md last entry).
 Question (the user's choice): can an agent learn which team members the fights ahead still need, and get further
 by planning around them; sub-questions: differs from strength on paper, helps more when the battler knows it too,
@@ -12,7 +64,7 @@ Open in S0: the hindsight oracle (needed = measurably improves the odds to win a
 the mon; the user's definition). **Overnight 2026-12-03 → 04, merged 2026-12-04 on branch `rr/overnight`** (project + engine fork, not
 pushed; NOTEBOOK last entry): BDSP and Luminescent fights play on the Rust engine (`rl/bdsp_fights.py`,
 `rl/engine_fights.py --game luminescent`), a game is a data folder with a `game.json`, runs go through
-`scripts/run_env.py`. Radical Red baseline since 2026-12-04 (Raid Dens caught at the first chance, optional mega, run interface with catch / team / loadout steps): `results/rr_runs_base` (36 seeds, mean 14.75, median 14); before the dens `results/rr_runs_s0b_cover` (13.72). The model design (seven decisions) is at the end of `NOTEBOOK.md`; `ui/play.py` plays a run by hand.
+`scripts/run_env.py`. Radical Red baseline since 2026-12-04 (Raid Dens caught at the first chance, optional mega, run interface with catch / team / loadout steps): `results/rr_runs_base` (36 seeds, mean 15.39, median 14, after Diglett Cave and Route 21A were opened early; 14.75 before that); before the dens `results/rr_runs_s0b_cover` (13.72). The model design (seven decisions) is at the end of `NOTEBOOK.md`; `ui/play.py` plays a run by hand.
 Not done: `plan_gauntlet.py` still plays BDSP on Showdown (the engine is not plugged in); the two games keep
 two mon models (a decision for the user); Luminescent has no reference simulator. `cover` is the run baseline now.
 Paper 1 = singles, full docs, Radical Red + BDSP; more games, doubles and blind play are the wish list. **D24 (below)
