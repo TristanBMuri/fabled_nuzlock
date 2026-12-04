@@ -20,7 +20,7 @@ on with the next item. A bet cannot be asked: write your own bet into the notebo
 - [ ] N3 Team choice at the wall. For held-out seeds 3100-3129, the state right before Misty (runs that reach
   her): `cover`'s six and up to 11 other legal sixes (`rr_team_probe.searched_cands` gives candidates), each on 8
   battle seeds, the fight only. Does any six in the box beat her clearly more often than `cover`'s?
-- [ ] N4 Held-out baseline for later play tests: `rr_run.py --runs 100 --seed 2000 --chooser cover --out
+- [x] N4 (done: `results/rr_runs_base_held`, 100 seeds 2000-2099, mean 13.29 ± 0.72, median 14; Misty ends 34, Brock 23; 65 reach Misty, 31 beat her) Held-out baseline for later play tests: `rr_run.py --runs 100 --seed 2000 --chooser cover --out
   results/rr_runs_base_held` (about 12 min).
 - [ ] N5 Play mode shows the model: for the ticked six, the linear model's win chance, death chance per member
   and remaining fights (fitted on round zero at server start; `ui/play.py` + `ui/play.html`). Check it in the

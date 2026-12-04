@@ -4561,3 +4561,7 @@ there is little to gain: among `cover`'s six and three random variations the bes
 ahead even in hindsight. One-fight variations around `cover` are not where runs are decided. The play gate
 is not run. What is still untested: sixes that are not random (the `searched` candidates), and choices kept
 up over several fights.
+**Held-out baseline (2026-12-04 night, N4).** `results/rr_runs_base_held`: `cover`, seeds 2000-2099. Mean 13.29
+± 0.72 fights (SD 7.2), median 14, 13.2 deaths a run; ended by Misty 34, Brock 23, Lt. Surge 11, Archer 9,
+Brendan 7. 65 runs reach Misty, 31 beat her; 3 runs clear 30 or more, the best 39. The 36 development seeds
+(15.39) sit above this by about one standard error of their own mean (7.2 / 6 = 1.2).
