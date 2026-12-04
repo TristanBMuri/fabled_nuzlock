@@ -87,7 +87,7 @@ class RRGame:
     species keys, every encounter is caught (no offers), a team of None is the chooser's six."""
 
     def __init__(self, chooser: str, max_fights: int = 0, boss_weights: str | None = None, dens: str = "now"):
-        self.chooser, self.boss_weights, self.dens = chooser, boss_weights, dens
+        self.chooser, self.boss_weights, self.den_rule = chooser, boss_weights, dens
         by, self.known = self.by, _ = rp.pools()
         self.fights = [t for t in range(len(ORDER)) if f"#{t}" in by and not ORDER[t]["optional"]][:max_fights or None]
         self.of = len(self.fights)
@@ -106,7 +106,7 @@ class RRGame:
         if self.fight() is None:
             return
         t = self.fights[self.i]
-        for sp, where in rp.sample_box(random.Random(f"run-{self.seed}-{t}"), t, self.known, starter=self.starter, dens=self.dens):
+        for sp, where in rp.sample_box(random.Random(f"run-{self.seed}-{t}"), t, self.known, starter=self.starter, dens=self.den_rule):
             key = where.split(" / ")[0]  # the location (a wild encounter), the gift or the Raid Den
             if key in self.seen_where:
                 continue
@@ -136,6 +136,21 @@ class RRGame:
             now = (form, tp.mega_stone(form, progress))
             if not out or out[-1][1:] != now:
                 out.append((t, *now))
+        return out
+
+    def dens(self) -> dict[str, list[tuple]]:
+        """The open Raid Dens (NOTEBOOK 2026-12-04, interface decision 2): {den: [(fight, {stars:
+        [species]})]}, the pools it can give at the next fight it is open and at every later fight
+        where they change (a badge opens or closes a star level; {} = nothing to catch). Caught dens are gone."""
+        out: dict[str, list[tuple]] = {}
+        for t in self.fights[self.i:]:
+            now: dict[str, dict] = {}
+            for name, stars, species in rp.den_pools(t):
+                if f"den {name}" not in self.seen_where:
+                    now.setdefault(name, {})[stars] = species
+            for name in now.keys() | out.keys():  # {} = no star level it has is showing any more
+                if name not in out or out[name][-1][1] != now.get(name, {}):
+                    out.setdefault(name, []).append((t, now.get(name, {})))
         return out
 
     def cleared(self) -> int:

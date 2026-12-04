@@ -4331,3 +4331,10 @@ only fights pay reward, each step is credited by the change in V (temporal-diffe
 team, then loadout, then catches. `user call: agreed ("sounds good")`, with the requirement that V sees the
 open encounters (a counter or similar), otherwise waiting has no value it can read. Out of scope, stated as
 limits: delayed wild encounters, route order, Repel manipulation, evolution timing.
+**Run interface, decision 2: open encounters in the state (2026-12-04).** Options: a counter; per open den its
+pool; per open den a summary number (needs a fight estimate we do not have). `user call: 2 70%`. Claude's
+recommendation: 2 (same shape as the per-mon timeline, lets V judge a specific catch; a counter cannot tell
+Suicune from Tandemaus). Decided: 2. Built: `RRGame.dens()` = {den: [(fight, {stars: species})]}, the pools at
+the next fight a den is open and wherever a badge changes them; caught dens drop out. The state's four blocks
+so far: the box with each mon's timeline, the fights ahead, the items (in hand and arriving), the open dens.
+Also documented (the user): Illusion's converter limit, `rl/README.md` known limits.

@@ -141,6 +141,12 @@ on poke-engine where it is trusted, and on the Showdown rollout search everywher
   rest agreeing; after the three merges 2% / 92%; after `rr-conformance` **2% not convertible,
   97% agree** (the rest are single cases: Metronome, HP means); after `rr-gaps` **0% not
   convertible, 97% agree**.
+- **Known limits (2026-12-04, after `rr/engine-gaps`: Phoenix Down PP, Illusion boost, Forecast).**
+  Illusion: the engine sets its `ILLUSION` volatile when the mon switches in, but `convert.py` does
+  not pass Showdown's disguise (it lives in `pokemon.illusion`, not in the volatiles), so a mon
+  that is already disguised in a converted position gets no 1.3x until it switches in again; what
+  the disguise looks like to the opponent is not modelled. Rivalry (RR: 1.25x on the same gender)
+  is missing because the state has no gender. Castform's type change under Forecast is not modelled.
 - **Search.** `rl/engine_search.py` `EngineSearcher(fallback, iterations, death=60)`: poke-engine
   MCTS (both sides search, full information) when the position converts and no known gap is on
   either active mon, else the fallback (`ai_util.evaluate.Searcher`). In the probe:
