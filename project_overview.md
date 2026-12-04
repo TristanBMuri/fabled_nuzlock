@@ -96,6 +96,9 @@ V only learns that the team fails. "How far with how few resources" is what we m
 - Minimal code is the rule for the Python / RL side, the part the user works with. The Rust engine fork
   may grow; the user does not review it, agents do, against `engine_diff.py`.
 - Generalisation is tested on rerolled gauntlets (changed sets, shuffled order), not on new games.
+  State 2026-12-04: the first model is split by seed with a branched check set from held-out seeds;
+  Radical Red has one trainer order, so that only tests new boxes against the same trainers. The
+  rerolled gauntlets are still to build and are needed before a generality claim.
 
 | Phase | What | Done when |
 |---|---|---|
@@ -110,6 +113,46 @@ V only learns that the team fails. "How far with how few resources" is what we m
 
 Order: S0 first. P0 beside it (reading, no compute). P1 → P2 → P3 → P4. One heavy job at a time.
 
+**State 2026-12-04.** S0: `cover` on the 36 seeds and the price sweep are done, the hindsight oracle is
+not. P0: not started. P1: the run interface exists on Radical Red (steps catch / team / loadout, the
+state, reward +1 per fight won, no discount), nothing is frozen yet. P3: the design is agreed (seven
+decisions, `NOTEBOOK.md` 2026-12-04), no model code. Baseline: `results/rr_runs_base`, 14.75 fights.
+
+### Feature roadmap (2026-12-04)
+
+By area, in the order to build within each. Tags: **paper** = needed for paper 1, **nice** = helps but
+the paper stands without it, **wish** = not in paper 1.
+
+| Area | Feature | Tag | Done when |
+|---|---|---|---|
+| Agent | Round-zero data: scripted runs with random team changes | paper | A few hundred seeds on disk, every step with its state |
+| Agent | Save / restore of a run | paper | A restored run replays identically |
+| Agent | Branched check set from held-out seeds (several sixes per state, each played several times) | paper | The noise of "remaining fights" from one state is measured |
+| Agent | Summary model: linear, then 2 hidden layers; outputs remaining fights + the next fight (won, who dies) | paper | Prediction gate: beats the matchup-table rule and the mean per fight number |
+| Agent | Ranking and play gates (100 held-out seeds) | paper | The model's six beats `cover`'s on the check set, then in play |
+| Agent | Iteration: the model picks, its runs retrain it; lambda 1 / 0.8 / 0 compared | paper | Two rounds without a gain, or the round cap |
+| Agent | Set model (one vector per mon, no species identity) | paper | Compared with the summary model on the same check set |
+| Agent | Loadout, then catches, as learned decisions | nice | Each beats its scripted default, paired |
+| Agent | Non-learned arms: strength on paper, the look-ahead rule, the plan-based chooser | paper | Rows in the comparison table |
+| Agent | Hindsight oracle | paper | The upper-bound row of S0 |
+| Benchmark | Frozen version: rules, data, engine commit, dev / test seeds, one command for the baseline table | paper | A git tag |
+| Benchmark | Rerolled gauntlets (changed sets, shuffled order) | paper | A held-out row in every table |
+| Benchmark | The interface on BDSP | nice | `state()` and the three steps on `BdspGame` |
+| Benchmark | Luminescent, with one of four boss teams drawn | wish | A baseline row |
+| Fidelity | Evolution timing as a choice (the plan-based chooser's coach needs it) | nice | A mon may stay unevolved |
+| Fidelity | Delayed wild encounters, encounter routing (TODO G0), Repel manipulation (G1) | nice | Routed boxes next to drawn ones |
+| Fidelity | Raid fights played, not free catches | nice | Needs the raid bosses' levels and sets |
+| Fidelity | Engine gaps: Rivalry (gender), Illusion through the converter, Castform | nice | `engine_diff --rr` cases gone |
+| Fidelity | Trades, Celadon eggs, shops and money | wish | |
+| Fidelity | Doubles fights played as doubles | wish | |
+| Insight | Model predictions and per-step credit in play mode | paper | Shown next to each decision |
+| Insight | Read-only viewer for stored runs | nice | A results file opens in the page |
+| Insight | Human baseline from `results/human_runs.jsonl` | nice | The user's runs on the dev seeds in the table |
+| Reading | P0 related work, papers read in full | paper | The notebook entry "what is left for us" |
+
+**Decided 2026-12-04** (the interface and the model design; `NOTEBOOK.md`): deaths count only through the
+state (reward +1 per fight won); V takes the summaries first, then per-mon sets, and is fitted to
+lambda-blended remaining fights with the next fight's outcome as a second output.
 **Open decisions (the user's, each when its phase starts):** the wording above (now); D24 (the team judge
 with win, per-mon death and KO heads, planned 2026-11-27): it waits for S0, then it either continues as
 planned or its set network becomes the body of V (after S0); the metric and how deaths count (P1); what
