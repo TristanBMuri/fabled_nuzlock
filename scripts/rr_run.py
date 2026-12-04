@@ -53,13 +53,19 @@ def fight(seed: int, chooser: str, t: int, box: list[str], team: tuple | None = 
     alive = [sp for sp in box if tp.mon_of(ctx, sp) is not None]
     team = tp.choose(ctx, alive) if team is None else team
     party = tp.team_mons(ctx, team)
+    from ai_util.matchup import edge, race, safe  # what the matchup table says about this six (to validate it)
+    rows, foes = tp.matchup_rows(ctx, team), [to_id_str(x.split("|")[0]) for x in ctx.enemy_packed.split("]")]
+    cells = lambda e: [rows[c][e] for c in rows if e in rows[c]]
+    table = {"foes": len(foes), "safe": sum(any(safe(x) for x in cells(e)) for e in foes),
+             "race": sum(any(race(x) for x in cells(e)) for e in foes),
+             "edge": round(sum(max((edge(x) for x in cells(e)), default=-9.0) for e in foes), 2)}
     r = tp.one_battle(ctx.bridge, ctx.calc, ctx.enemy, party, ctx.enemy_packed, 0, search=ctx.searcher,
                       arena=ctx.arena, seeds=ctx.seeds, boss=f"#{t}")
     won, fainted = r[0], set(r[7])
     died = [s for s, m in zip(team, party) if to_id_str(m.species) in fainted]
     row = {"t": t, "name": ORDER[t]["name"], "cap": ctx.cap, "box": len(alive), "team": [m.species for m in party],
            "won": won, "died": [tp.mon_of(ctx, s).species for s in died], "turn_cap": r[6],
-           "died_keys": [tp.base_species(s) for s in died]}  # a branched key ("eevee>vaporeon") is its caught mon
+           "died_keys": [tp.base_species(s) for s in died], "table": table}  # a branched key ("eevee>vaporeon") is its caught mon
     ctx.bridge.close()
     return row
 

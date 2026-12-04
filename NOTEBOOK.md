@@ -4345,3 +4345,22 @@ work"). Claude's recommendation: 3, with 1 kept as an ablation (raw facts only),
 and the generality claim in one run. Decided: 3. Measured for the next choice: one fight's matchup table for a
 box of 38 mons (48 candidates) costs 0.7 s (0.45 s setup, 0.25 s rows); a (mon, fight) cell does not depend on
 the rest of the box, so it can be cached for the run.
+**Run interface, decision 3b: how far ahead the matchup numbers go (2026-12-04).** Options: 1 next fight only;
+2 up to and including the next boss; 3 all remaining fights (about a minute a run, cells cached). `user call:
+2 70%`, to be widened to 3 once runs get further ("while failing at game 15 it is just bad"); the user's other
+idea: up to the first fight no run has cleared yet. Claude's recommendation: 2; the frontier idea makes the
+input depend on the training history (the same state looks different after a good run), so the widening is
+better done as one logged switch with the models retrained. Decided: 2. Running: the 36 baseline seeds again
+with the table's verdict on the played six in each fight row (`table`: enemy mons, how many have a safe answer,
+how many a race winner, summed best margin), to check the table against what the fights did
+(`results/rr_runs_table`).
+**The matchup table against the fights played (2026-12-04, `results/rr_runs_table`, 36 seeds, 599 fights,
+results identical to `rr_runs_dens_now` 36/36).** Fights where every enemy mon has a safe answer in the six
+(310): won 100%, deathless 85%, 0.21 deaths a fight; fights where at least one has none (289): won 88%,
+deathless 39%, 1.48 deaths. By enemy mons without a safe answer: 0 → 85% deathless, 1 → 51% (n 146), 2 → 41%
+(n 66), 3+ → 13% and 69% won (n 77). Against 5-6 enemy mons the six lacked full cover in 179 of 255 fights
+(25% deathless). `user bet: under 5 points apart` (no confidence given); Claude's bet: 5 to 20 points, 50%.
+Outcome: 46 points; both wrong. Reading: the table is a usable first fight estimate (the trigger the user's
+den rule needs, and a justified model input); it is not evidence the chooser could do better, since the low
+rows are the best cover the box had; fully covered fights still lose a mon 15% of the time, so it is
+optimistic. The user's frontier idea (horizon up to the first never-cleared fight) stays with the blind run.
