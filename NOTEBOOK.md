@@ -4364,3 +4364,10 @@ Outcome: 46 points; both wrong. Reading: the table is a usable first fight estim
 den rule needs, and a justified model input); it is not evidence the chooser could do better, since the low
 rows are the best cover the box had; fully covered fights still lose a mon 15% of the time, so it is
 optimistic. The user's frontier idea (horizon up to the first never-cleared fight) stays with the blind run.
+**Run interface, decision 4: the reward (2026-12-04).** Options: 1 fights cleared (+1 a win); 2 fights cleared
+minus a price per death; 3 fights cleared, deaths only in the state (V sees the box, so a death is a lower
+value at once). `user call: 3 70%`. Claude's recommendation: 3 (no hand-set price; what a mon is worth is what
+V learns, which is the paper's claim; the price sweep showed a set price moves the result). Decided: 3.
+The interface as decided today: steps = catch offer, team, loadout, each with a scripted default; state = box
+with per-mon timelines, fights ahead, items in hand and arriving, open dens with pools; a mon = raw facts plus
+matchup numbers up to the next boss; reward = +1 per fight won. Open: the discount.
