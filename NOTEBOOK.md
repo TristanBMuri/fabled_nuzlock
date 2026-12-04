@@ -4436,3 +4436,9 @@ the targets are computed once from the previous round's finished model (fixed nu
 lambda 1 / 0.8 / 0 are compared on the check set. Decided (the user: "sounds good"): that. Value loss: Huber.
 Fight output: cross-entropy on won and on died per team member. The two outputs start at equal weight on a
 similar scale. A bet to place at round one: the user's lambda 0 against the blend.
+**Model design, decision 6: the split (2026-12-04).** Options: 1 by seed (a run's states never on both sides);
+2 by seed plus the branched check set drawn from held-out seeds only; 3 as 2 plus a held-out game. The user:
+no held-out game yet (Radical Red runs are too weak to carry a transfer claim, BDSP is saturated, Luminescent's
+bosses draw one of four teams at random, which is planning against an unknown team, its own problem).
+Decided: 2. Stated limit: Radical Red has one trainer order, so held-out seeds only test new boxes against the
+same trainers. The held-out game stays open and is taken up again before a generality claim is written.
