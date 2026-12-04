@@ -1,1 +1,13146 @@
-{"starter": [], "routes": []}
+{
+"starter": [
+"bulbasaur",
+"charmander",
+"squirtle",
+"chikorita",
+"cyndaquil",
+"totodile",
+"treecko",
+"torchic",
+"mudkip",
+"turtwig",
+"chimchar",
+"piplup",
+"snivy",
+"tepig",
+"oshawott",
+"chespin",
+"fennekin",
+"froakie",
+"rowlet",
+"litten",
+"popplio",
+"grookey",
+"scorbunny",
+"sobble",
+"sprigatito",
+"fuecoco",
+"quaxly"
+],
+"routes": [
+{
+"name": "PALLET TOWN",
+"before_trainer": 0,
+"encounters": [
+{
+"species": "tentacool",
+"level": [
+2,
+4
+],
+"weight": 70.0,
+"method": "old_rod"
+},
+{
+"species": "binacle",
+"level": [
+2,
+4
+],
+"weight": 30.0,
+"method": "old_rod"
+},
+{
+"species": "barboach",
+"level": [
+27,
+29
+],
+"weight": 60.0,
+"method": "good_rod"
+},
+{
+"species": "carvanha",
+"level": [
+27,
+29
+],
+"weight": 20.0,
+"method": "good_rod"
+},
+{
+"species": "qwilfish",
+"level": [
+27,
+29
+],
+"weight": 20.0,
+"method": "good_rod"
+},
+{
+"species": "luvdisc",
+"level": [
+53,
+55
+],
+"weight": 80.0,
+"method": "super_rod"
+},
+{
+"species": "clamperl",
+"level": [
+53,
+55
+],
+"weight": 15.0,
+"method": "super_rod"
+},
+{
+"species": "whiscash",
+"level": [
+53,
+55
+],
+"weight": 5.0,
+"method": "super_rod"
+},
+{
+"species": "tentacool",
+"level": [
+56,
+58
+],
+"weight": 90.0,
+"method": "surfing"
+},
+{
+"species": "tentacruel",
+"level": [
+56,
+58
+],
+"weight": 10.0,
+"method": "surfing"
+}
+]
+},
+{
+"name": "ROUTE 1",
+"before_trainer": 0,
+"encounters": [
+{
+"species": "bidoof",
+"level": [
+2,
+4
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "zigzagoon",
+"level": [
+2,
+4
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "rattata",
+"level": [
+2,
+4
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "mienfoo",
+"level": [
+2,
+4
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "meowth",
+"level": [
+2,
+4
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "yungoos",
+"level": [
+2,
+4
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "pidgey",
+"level": [
+3,
+5
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "smoliv",
+"level": [
+2,
+4
+],
+"weight": 8.0,
+"method": "grass_day"
+},
+{
+"species": "pansear",
+"level": [
+2,
+4
+],
+"weight": 2.0,
+"method": "grass_day"
+},
+{
+"species": "poochyena",
+"level": [
+2,
+4
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "zigzagoongalar",
+"level": [
+2,
+4
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "rattataalola",
+"level": [
+2,
+4
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "scraggy",
+"level": [
+2,
+4
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "meowthgalar",
+"level": [
+2,
+4
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "hoothoot",
+"level": [
+2,
+4
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "pidgey",
+"level": [
+3,
+5
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "seedot",
+"level": [
+2,
+4
+],
+"weight": 8.0,
+"method": "grass_night"
+},
+{
+"species": "pansear",
+"level": [
+2,
+4
+],
+"weight": 2.0,
+"method": "grass_night"
+}
+]
+},
+{
+"name": "VIRIDIAN CITY",
+"before_trainer": 0,
+"encounters": [
+{
+"species": "shinx",
+"level": [
+3,
+5
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "wooloo",
+"level": [
+3,
+5
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "poochyena",
+"level": [
+3,
+5
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "spearow",
+"level": [
+3,
+5
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "patrat",
+"level": [
+3,
+5
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "cubchoo",
+"level": [
+4,
+6
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "deerlingsummer",
+"level": [
+3,
+5
+],
+"weight": 5.0,
+"method": "grass_day"
+},
+{
+"species": "greavard",
+"level": [
+3,
+5
+],
+"weight": 5.0,
+"method": "grass_day"
+},
+{
+"species": "pikipek",
+"level": [
+3,
+5
+],
+"weight": 8.0,
+"method": "grass_day"
+},
+{
+"species": "snover",
+"level": [
+3,
+5
+],
+"weight": 2.0,
+"method": "grass_day"
+},
+{
+"species": "pawmi",
+"level": [
+3,
+5
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "mareep",
+"level": [
+3,
+5
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "poochyena",
+"level": [
+3,
+5
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "spearow",
+"level": [
+3,
+5
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "patrat",
+"level": [
+3,
+5
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "cubchoo",
+"level": [
+4,
+6
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "deerlingautumn",
+"level": [
+3,
+5
+],
+"weight": 5.0,
+"method": "grass_night"
+},
+{
+"species": "shuppet",
+"level": [
+3,
+5
+],
+"weight": 5.0,
+"method": "grass_night"
+},
+{
+"species": "wattrel",
+"level": [
+3,
+5
+],
+"weight": 8.0,
+"method": "grass_night"
+},
+{
+"species": "swinub",
+"level": [
+3,
+5
+],
+"weight": 2.0,
+"method": "grass_night"
+},
+{
+"species": "marill",
+"level": [
+3,
+4
+],
+"weight": 70.0,
+"method": "old_rod"
+},
+{
+"species": "clamperl",
+"level": [
+3,
+4
+],
+"weight": 30.0,
+"method": "old_rod"
+},
+{
+"species": "clauncher",
+"level": [
+27,
+29
+],
+"weight": 60.0,
+"method": "good_rod"
+},
+{
+"species": "remoraid",
+"level": [
+27,
+29
+],
+"weight": 20.0,
+"method": "good_rod"
+},
+{
+"species": "corsola",
+"level": [
+27,
+29
+],
+"weight": 20.0,
+"method": "good_rod"
+},
+{
+"species": "luvdisc",
+"level": [
+53,
+55
+],
+"weight": 80.0,
+"method": "super_rod"
+},
+{
+"species": "bruxish",
+"level": [
+53,
+55
+],
+"weight": 15.0,
+"method": "super_rod"
+},
+{
+"species": "clawitzer",
+"level": [
+53,
+55
+],
+"weight": 5.0,
+"method": "super_rod"
+},
+{
+"species": "lanturn",
+"level": [
+56,
+58
+],
+"weight": 100.0,
+"method": "surfing"
+}
+]
+},
+{
+"name": "ROUTE 22",
+"before_trainer": 0,
+"encounters": [
+{
+"species": "starly",
+"level": [
+3,
+5
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "budew",
+"level": [
+3,
+5
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "mankey",
+"level": [
+3,
+5
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "morelull",
+"level": [
+3,
+5
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "snubbull",
+"level": [
+3,
+5
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "lillipup",
+"level": [
+3,
+5
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "oddish",
+"level": [
+3,
+5
+],
+"weight": 5.0,
+"method": "grass_day"
+},
+{
+"species": "sandygast",
+"level": [
+3,
+5
+],
+"weight": 5.0,
+"method": "grass_day"
+},
+{
+"species": "bellsprout",
+"level": [
+3,
+5
+],
+"weight": 4.0,
+"method": "grass_day"
+},
+{
+"species": "rockruff",
+"level": [
+3,
+5
+],
+"weight": 4.0,
+"method": "grass_day"
+},
+{
+"species": "panpour",
+"level": [
+3,
+5
+],
+"weight": 2.0,
+"method": "grass_day"
+},
+{
+"species": "starly",
+"level": [
+3,
+5
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "sandshrewalola",
+"level": [
+3,
+5
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "mankey",
+"level": [
+3,
+5
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "morelull",
+"level": [
+3,
+5
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "flab\u00e9b\u00e9",
+"level": [
+3,
+5
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "skwovet",
+"level": [
+3,
+5
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "applin",
+"level": [
+3,
+5
+],
+"weight": 5.0,
+"method": "grass_night"
+},
+{
+"species": "sandygast",
+"level": [
+3,
+5
+],
+"weight": 5.0,
+"method": "grass_night"
+},
+{
+"species": "paras",
+"level": [
+3,
+5
+],
+"weight": 4.0,
+"method": "grass_night"
+},
+{
+"species": "rockruff",
+"level": [
+3,
+5
+],
+"weight": 4.0,
+"method": "grass_night"
+},
+{
+"species": "panpour",
+"level": [
+3,
+5
+],
+"weight": 2.0,
+"method": "grass_night"
+},
+{
+"species": "psyduck",
+"level": [
+2,
+4
+],
+"weight": 70.0,
+"method": "old_rod"
+},
+{
+"species": "corphish",
+"level": [
+2,
+4
+],
+"weight": 30.0,
+"method": "old_rod"
+},
+{
+"species": "clobbopus",
+"level": [
+27,
+29
+],
+"weight": 60.0,
+"method": "good_rod"
+},
+{
+"species": "mantyke",
+"level": [
+27,
+29
+],
+"weight": 20.0,
+"method": "good_rod"
+},
+{
+"species": "mareanie",
+"level": [
+27,
+29
+],
+"weight": 20.0,
+"method": "good_rod"
+},
+{
+"species": "luvdisc",
+"level": [
+53,
+55
+],
+"weight": 80.0,
+"method": "super_rod"
+},
+{
+"species": "basculinbluestriped",
+"level": [
+53,
+55
+],
+"weight": 15.0,
+"method": "super_rod"
+},
+{
+"species": "wailord",
+"level": [
+53,
+55
+],
+"weight": 5.0,
+"method": "super_rod"
+},
+{
+"species": "psyduck",
+"level": [
+56,
+58
+],
+"weight": 90.0,
+"method": "surfing"
+},
+{
+"species": "slowpoke",
+"level": [
+56,
+58
+],
+"weight": 5.0,
+"method": "surfing"
+},
+{
+"species": "poliwhirl",
+"level": [
+56,
+58
+],
+"weight": 5.0,
+"method": "surfing"
+}
+]
+},
+{
+"name": "ROUTE 2",
+"before_trainer": 1,
+"encounters": [
+{
+"species": "bidoof",
+"level": [
+3,
+5
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "sentret",
+"level": [
+3,
+5
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "ponyta",
+"level": [
+3,
+5
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "phanpy",
+"level": [
+3,
+5
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "meditite",
+"level": [
+3,
+5
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "shinx",
+"level": [
+3,
+5
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "mareep",
+"level": [
+3,
+5
+],
+"weight": 5.0,
+"method": "grass_day"
+},
+{
+"species": "litleo",
+"level": [
+4,
+6
+],
+"weight": 5.0,
+"method": "grass_day"
+},
+{
+"species": "zigzagoon",
+"level": [
+3,
+5
+],
+"weight": 4.0,
+"method": "grass_day"
+},
+{
+"species": "abra",
+"level": [
+3,
+5
+],
+"weight": 4.0,
+"method": "grass_day"
+},
+{
+"species": "pansage",
+"level": [
+3,
+5
+],
+"weight": 2.0,
+"method": "grass_day"
+},
+{
+"species": "poochyena",
+"level": [
+3,
+5
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "sentret",
+"level": [
+3,
+5
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "ponytagalar",
+"level": [
+3,
+5
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "phanpy",
+"level": [
+3,
+5
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "meditite",
+"level": [
+3,
+5
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "shinx",
+"level": [
+3,
+5
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "mareep",
+"level": [
+3,
+5
+],
+"weight": 5.0,
+"method": "grass_night"
+},
+{
+"species": "houndour",
+"level": [
+4,
+6
+],
+"weight": 5.0,
+"method": "grass_night"
+},
+{
+"species": "zigzagoongalar",
+"level": [
+3,
+5
+],
+"weight": 4.0,
+"method": "grass_night"
+},
+{
+"species": "abra",
+"level": [
+3,
+5
+],
+"weight": 4.0,
+"method": "grass_night"
+},
+{
+"species": "pansage",
+"level": [
+3,
+5
+],
+"weight": 2.0,
+"method": "grass_night"
+}
+]
+},
+{
+"name": "VIRIDIAN FOREST",
+"before_trainer": 1,
+"encounters": [
+{
+"species": "caterpie",
+"level": [
+4,
+6
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "weedle",
+"level": [
+4,
+6
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "pikachu",
+"level": [
+4,
+6
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "burmysandy",
+"level": [
+4,
+6
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "sewaddle",
+"level": [
+4,
+6
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "scatterbug",
+"level": [
+4,
+6
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "ledyba",
+"level": [
+4,
+6
+],
+"weight": 5.0,
+"method": "grass_day"
+},
+{
+"species": "surskit",
+"level": [
+4,
+6
+],
+"weight": 5.0,
+"method": "grass_day"
+},
+{
+"species": "shroomish",
+"level": [
+4,
+6
+],
+"weight": 8.0,
+"method": "grass_day"
+},
+{
+"species": "joltik",
+"level": [
+5,
+7
+],
+"weight": 1.0,
+"method": "grass_day"
+},
+{
+"species": "joltik",
+"level": [
+4,
+6
+],
+"weight": 1.0,
+"method": "grass_day"
+},
+{
+"species": "spinarak",
+"level": [
+4,
+6
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "wurmple",
+"level": [
+4,
+6
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "pikachu",
+"level": [
+4,
+6
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "burmytrash",
+"level": [
+4,
+6
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "nincada",
+"level": [
+4,
+6
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "kricketot",
+"level": [
+4,
+6
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "ledyba",
+"level": [
+4,
+6
+],
+"weight": 5.0,
+"method": "grass_night"
+},
+{
+"species": "rellor",
+"level": [
+4,
+6
+],
+"weight": 5.0,
+"method": "grass_night"
+},
+{
+"species": "toedscool",
+"level": [
+4,
+6
+],
+"weight": 8.0,
+"method": "grass_night"
+},
+{
+"species": "snom",
+"level": [
+4,
+6
+],
+"weight": 2.0,
+"method": "grass_night"
+}
+]
+},
+{
+"name": "FOREST EXPANSION",
+"before_trainer": 5,
+"encounters": [
+{
+"species": "caterpie",
+"level": [
+4,
+6
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "weedle",
+"level": [
+4,
+6
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "natu",
+"level": [
+4,
+6
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "burmy",
+"level": [
+4,
+6
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "combee",
+"level": [
+4,
+6
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "kricketot",
+"level": [
+4,
+6
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "slakoth",
+"level": [
+4,
+6
+],
+"weight": 5.0,
+"method": "grass_day"
+},
+{
+"species": "grubbin",
+"level": [
+4,
+6
+],
+"weight": 5.0,
+"method": "grass_day"
+},
+{
+"species": "bramblin",
+"level": [
+4,
+6
+],
+"weight": 4.0,
+"method": "grass_day"
+},
+{
+"species": "pumpkaboosu",
+"level": [
+4,
+6
+],
+"weight": 4.0,
+"method": "grass_day"
+},
+{
+"species": "nymble",
+"level": [
+5,
+7
+],
+"weight": 1.0,
+"method": "grass_day"
+},
+{
+"species": "nymble",
+"level": [
+4,
+6
+],
+"weight": 1.0,
+"method": "grass_day"
+},
+{
+"species": "tarountula",
+"level": [
+4,
+6
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "blipbug",
+"level": [
+4,
+6
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "chingling",
+"level": [
+4,
+6
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "burmytrash",
+"level": [
+4,
+6
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "nincada",
+"level": [
+4,
+6
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "kricketot",
+"level": [
+4,
+6
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "slakoth",
+"level": [
+4,
+6
+],
+"weight": 5.0,
+"method": "grass_night"
+},
+{
+"species": "rellor",
+"level": [
+4,
+6
+],
+"weight": 5.0,
+"method": "grass_night"
+},
+{
+"species": "bramblin",
+"level": [
+4,
+6
+],
+"weight": 4.0,
+"method": "grass_night"
+},
+{
+"species": "phantump",
+"level": [
+4,
+6
+],
+"weight": 4.0,
+"method": "grass_night"
+},
+{
+"species": "nymble",
+"level": [
+4,
+6
+],
+"weight": 2.0,
+"method": "grass_night"
+}
+]
+},
+{
+"name": "PEWTER CITY",
+"before_trainer": 5,
+"encounters": [
+{
+"species": "grimer",
+"level": [
+7,
+9
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "starly",
+"level": [
+7,
+9
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "exeggcute",
+"level": [
+7,
+9
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "spoink",
+"level": [
+7,
+9
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "hoppip",
+"level": [
+7,
+9
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "numel",
+"level": [
+7,
+9
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "cutiefly",
+"level": [
+7,
+9
+],
+"weight": 5.0,
+"method": "grass_day"
+},
+{
+"species": "sinistea",
+"level": [
+7,
+9
+],
+"weight": 5.0,
+"method": "grass_day"
+},
+{
+"species": "ekans",
+"level": [
+7,
+9
+],
+"weight": 4.0,
+"method": "grass_day"
+},
+{
+"species": "phanpy",
+"level": [
+7,
+9
+],
+"weight": 4.0,
+"method": "grass_day"
+},
+{
+"species": "axew",
+"level": [
+7,
+9
+],
+"weight": 1.0,
+"method": "grass_day"
+},
+{
+"species": "bonsly",
+"level": [
+7,
+9
+],
+"weight": 1.0,
+"method": "grass_day"
+},
+{
+"species": "grimeralola",
+"level": [
+7,
+9
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "starly",
+"level": [
+7,
+9
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "exeggcute",
+"level": [
+7,
+9
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "espurr",
+"level": [
+7,
+9
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "skiddo",
+"level": [
+7,
+9
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "numel",
+"level": [
+7,
+9
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "gastly",
+"level": [
+7,
+9
+],
+"weight": 5.0,
+"method": "grass_night"
+},
+{
+"species": "poltchageist",
+"level": [
+7,
+9
+],
+"weight": 5.0,
+"method": "grass_night"
+},
+{
+"species": "ekans",
+"level": [
+7,
+9
+],
+"weight": 4.0,
+"method": "grass_night"
+},
+{
+"species": "phanpy",
+"level": [
+7,
+9
+],
+"weight": 4.0,
+"method": "grass_night"
+},
+{
+"species": "axew",
+"level": [
+7,
+9
+],
+"weight": 1.0,
+"method": "grass_night"
+},
+{
+"species": "bonsly",
+"level": [
+7,
+9
+],
+"weight": 1.0,
+"method": "grass_night"
+}
+]
+},
+{
+"name": "ROUTE 3",
+"before_trainer": 7,
+"encounters": [
+{
+"species": "fletchling",
+"level": [
+10,
+12
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "ekans",
+"level": [
+10,
+12
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "spearow",
+"level": [
+10,
+12
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "nidoranm",
+"level": [
+10,
+12
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "nickit",
+"level": [
+10,
+12
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "shroomish",
+"level": [
+10,
+12
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "buneary",
+"level": [
+10,
+12
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "litleo",
+"level": [
+10,
+12
+],
+"weight": 4.0,
+"method": "grass_day"
+},
+{
+"species": "stunky",
+"level": [
+10,
+12
+],
+"weight": 4.0,
+"method": "grass_day"
+},
+{
+"species": "jigglypuff",
+"level": [
+10,
+12
+],
+"weight": 1.0,
+"method": "grass_day"
+},
+{
+"species": "meowthalola",
+"level": [
+10,
+12
+],
+"weight": 1.0,
+"method": "grass_day"
+},
+{
+"species": "fletchling",
+"level": [
+10,
+12
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "ekans",
+"level": [
+10,
+12
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "spearow",
+"level": [
+10,
+12
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "nidoranf",
+"level": [
+10,
+12
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "nickit",
+"level": [
+10,
+12
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "skiddo",
+"level": [
+10,
+12
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "shroodle",
+"level": [
+10,
+12
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "litleo",
+"level": [
+10,
+12
+],
+"weight": 4.0,
+"method": "grass_night"
+},
+{
+"species": "glameow",
+"level": [
+10,
+12
+],
+"weight": 4.0,
+"method": "grass_night"
+},
+{
+"species": "jigglypuff",
+"level": [
+10,
+12
+],
+"weight": 1.0,
+"method": "grass_night"
+},
+{
+"species": "meowthalola",
+"level": [
+10,
+12
+],
+"weight": 1.0,
+"method": "grass_night"
+}
+]
+},
+{
+"name": "MT MOON 1F",
+"before_trainer": 8,
+"encounters": [
+{
+"species": "geodude",
+"level": [
+12,
+14
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "zubat",
+"level": [
+12,
+14
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "rockruff",
+"level": [
+12,
+14
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "timburr",
+"level": [
+12,
+14
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "woobat",
+"level": [
+12,
+14
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "chewtle",
+"level": [
+12,
+14
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "makuhita",
+"level": [
+12,
+14
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "tyrogue",
+"level": [
+12,
+14
+],
+"weight": 4.0,
+"method": "grass_day"
+},
+{
+"species": "clefairy",
+"level": [
+12,
+14
+],
+"weight": 4.0,
+"method": "grass_day"
+},
+{
+"species": "elgyem",
+"level": [
+12,
+14
+],
+"weight": 1.0,
+"method": "grass_day"
+},
+{
+"species": "throh",
+"level": [
+12,
+14
+],
+"weight": 1.0,
+"method": "grass_day"
+},
+{
+"species": "geodudealola",
+"level": [
+12,
+14
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "zubat",
+"level": [
+12,
+14
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "rockruff",
+"level": [
+12,
+14
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "machop",
+"level": [
+12,
+14
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "noibat",
+"level": [
+10,
+11
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "tympole",
+"level": [
+12,
+14
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "dunsparce",
+"level": [
+12,
+14
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "tyrogue",
+"level": [
+12,
+14
+],
+"weight": 4.0,
+"method": "grass_night"
+},
+{
+"species": "clefairy",
+"level": [
+12,
+14
+],
+"weight": 4.0,
+"method": "grass_night"
+},
+{
+"species": "elgyem",
+"level": [
+12,
+14
+],
+"weight": 1.0,
+"method": "grass_night"
+},
+{
+"species": "sawk",
+"level": [
+12,
+14
+],
+"weight": 1.0,
+"method": "grass_night"
+}
+]
+},
+{
+"name": "MT MOON B1F",
+"before_trainer": 10,
+"encounters": [
+{
+"species": "paras",
+"level": [
+12,
+14
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "nacli",
+"level": [
+12,
+14
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "rolycoly",
+"level": [
+12,
+14
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "slugma",
+"level": [
+12,
+14
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "torkoal",
+"level": [
+12,
+14
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "teddiursa",
+"level": [
+12,
+14
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "tinkatink",
+"level": [
+12,
+14
+],
+"weight": 6.0,
+"method": "grass_day"
+},
+{
+"species": "baltoy",
+"level": [
+12,
+14
+],
+"weight": 5.0,
+"method": "grass_day"
+},
+{
+"species": "shuppet",
+"level": [
+12,
+14
+],
+"weight": 8.0,
+"method": "grass_day"
+},
+{
+"species": "riolu",
+"level": [
+12,
+14
+],
+"weight": 1.0,
+"method": "grass_day"
+},
+{
+"species": "paras",
+"level": [
+12,
+14
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "nacli",
+"level": [
+12,
+14
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "roggenrola",
+"level": [
+12,
+14
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "slugma",
+"level": [
+12,
+14
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "torkoal",
+"level": [
+12,
+14
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "teddiursa",
+"level": [
+12,
+14
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "tinkatink",
+"level": [
+12,
+14
+],
+"weight": 6.0,
+"method": "grass_night"
+},
+{
+"species": "sandile",
+"level": [
+12,
+14
+],
+"weight": 5.0,
+"method": "grass_night"
+},
+{
+"species": "misdreavus",
+"level": [
+12,
+14
+],
+"weight": 8.0,
+"method": "grass_night"
+},
+{
+"species": "riolu",
+"level": [
+12,
+14
+],
+"weight": 1.0,
+"method": "grass_night"
+}
+]
+},
+{
+"name": "MT MOON B2F",
+"before_trainer": 10,
+"encounters": [
+{
+"species": "varoom",
+"level": [
+12,
+14
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "zubat",
+"level": [
+12,
+14
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "pawniard",
+"level": [
+12,
+14
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "numel",
+"level": [
+12,
+14
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "cranidos",
+"level": [
+12,
+14
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "drilbur",
+"level": [
+12,
+14
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "mudbray",
+"level": [
+12,
+14
+],
+"weight": 5.0,
+"method": "grass_day"
+},
+{
+"species": "smoochum",
+"level": [
+12,
+14
+],
+"weight": 9.0,
+"method": "grass_day"
+},
+{
+"species": "solrock",
+"level": [
+12,
+14
+],
+"weight": 4.0,
+"method": "grass_day"
+},
+{
+"species": "onix",
+"level": [
+12,
+14
+],
+"weight": 2.0,
+"method": "grass_day"
+},
+{
+"species": "mawile",
+"level": [
+12,
+14
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "zubat",
+"level": [
+12,
+14
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "pawniard",
+"level": [
+12,
+14
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "rolycoly",
+"level": [
+12,
+14
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "shieldon",
+"level": [
+12,
+14
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "drilbur",
+"level": [
+12,
+14
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "mudbray",
+"level": [
+12,
+14
+],
+"weight": 5.0,
+"method": "grass_night"
+},
+{
+"species": "munna",
+"level": [
+12,
+14
+],
+"weight": 9.0,
+"method": "grass_night"
+},
+{
+"species": "lunatone",
+"level": [
+12,
+14
+],
+"weight": 4.0,
+"method": "grass_night"
+},
+{
+"species": "onix",
+"level": [
+12,
+14
+],
+"weight": 2.0,
+"method": "grass_night"
+}
+]
+},
+{
+"name": "ROUTE 4",
+"before_trainer": 10,
+"encounters": [
+{
+"species": "pidove",
+"level": [
+13,
+15
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "bellsprout",
+"level": [
+13,
+15
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "shinx",
+"level": [
+13,
+15
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "pachirisu",
+"level": [
+13,
+15
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "glameow",
+"level": [
+13,
+15
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "tandemaus",
+"level": [
+13,
+15
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "pumpkaboo",
+"level": [
+13,
+15
+],
+"weight": 5.0,
+"method": "grass_day"
+},
+{
+"species": "flab\u00e9b\u00e9",
+"level": [
+13,
+15
+],
+"weight": 5.0,
+"method": "grass_day"
+},
+{
+"species": "pumpkaboosm",
+"level": [
+13,
+15
+],
+"weight": 8.0,
+"method": "grass_day"
+},
+{
+"species": "yanma",
+"level": [
+13,
+15
+],
+"weight": 1.0,
+"method": "grass_day"
+},
+{
+"species": "rookidee",
+"level": [
+13,
+15
+],
+"weight": 1.0,
+"method": "grass_day"
+},
+{
+"species": "pidove",
+"level": [
+13,
+15
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "oddish",
+"level": [
+13,
+15
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "mareep",
+"level": [
+13,
+15
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "pachirisu",
+"level": [
+13,
+15
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "stunky",
+"level": [
+13,
+15
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "tandemaus",
+"level": [
+13,
+15
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "phantump",
+"level": [
+13,
+15
+],
+"weight": 5.0,
+"method": "grass_night"
+},
+{
+"species": "flab\u00e9b\u00e9",
+"level": [
+13,
+15
+],
+"weight": 5.0,
+"method": "grass_night"
+},
+{
+"species": "pumpkaboola",
+"level": [
+13,
+15
+],
+"weight": 8.0,
+"method": "grass_night"
+},
+{
+"species": "yanma",
+"level": [
+13,
+15
+],
+"weight": 1.0,
+"method": "grass_night"
+},
+{
+"species": "rookidee",
+"level": [
+13,
+15
+],
+"weight": 1.0,
+"method": "grass_night"
+}
+]
+},
+{
+"name": "CERULEAN CITY",
+"before_trainer": 10,
+"encounters": [
+{
+"species": "chewtle",
+"level": [
+2,
+4
+],
+"weight": 70.0,
+"method": "old_rod"
+},
+{
+"species": "clauncher",
+"level": [
+2,
+4
+],
+"weight": 30.0,
+"method": "old_rod"
+},
+{
+"species": "wishiwashi",
+"level": [
+27,
+29
+],
+"weight": 60.0,
+"method": "good_rod"
+},
+{
+"species": "tatsugiri",
+"level": [
+27,
+29
+],
+"weight": 20.0,
+"method": "good_rod"
+},
+{
+"species": "remoraid",
+"level": [
+27,
+29
+],
+"weight": 20.0,
+"method": "good_rod"
+},
+{
+"species": "luvdisc",
+"level": [
+53,
+55
+],
+"weight": 80.0,
+"method": "super_rod"
+},
+{
+"species": "sharpedo",
+"level": [
+53,
+55
+],
+"weight": 15.0,
+"method": "super_rod"
+},
+{
+"species": "octillery",
+"level": [
+53,
+55
+],
+"weight": 5.0,
+"method": "super_rod"
+},
+{
+"species": "golduck",
+"level": [
+56,
+58
+],
+"weight": 95.0,
+"method": "surfing"
+},
+{
+"species": "dondozo",
+"level": [
+56,
+58
+],
+"weight": 5.0,
+"method": "surfing"
+}
+]
+},
+{
+"name": "ROUTE 24",
+"before_trainer": 17,
+"encounters": [
+{
+"species": "snubbull",
+"level": [
+14,
+16
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "petilil",
+"level": [
+14,
+16
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "yamper",
+"level": [
+14,
+16
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "charcadet",
+"level": [
+14,
+16
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "elekid",
+"level": [
+14,
+16
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "volbeat",
+"level": [
+14,
+16
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "marill",
+"level": [
+14,
+16
+],
+"weight": 5.0,
+"method": "grass_day"
+},
+{
+"species": "farfetchd",
+"level": [
+14,
+16
+],
+"weight": 5.0,
+"method": "grass_day"
+},
+{
+"species": "ralts",
+"level": [
+14,
+16
+],
+"weight": 4.0,
+"method": "grass_day"
+},
+{
+"species": "abra",
+"level": [
+14,
+16
+],
+"weight": 4.0,
+"method": "grass_day"
+},
+{
+"species": "klawf",
+"level": [
+14,
+16
+],
+"weight": 2.0,
+"method": "grass_day"
+},
+{
+"species": "snubbull",
+"level": [
+14,
+16
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "cottonee",
+"level": [
+14,
+16
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "yamper",
+"level": [
+14,
+16
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "charcadet",
+"level": [
+14,
+16
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "magby",
+"level": [
+14,
+16
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "illumise",
+"level": [
+14,
+16
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "buizel",
+"level": [
+14,
+16
+],
+"weight": 5.0,
+"method": "grass_night"
+},
+{
+"species": "murkrow",
+"level": [
+14,
+16
+],
+"weight": 5.0,
+"method": "grass_night"
+},
+{
+"species": "ralts",
+"level": [
+14,
+16
+],
+"weight": 4.0,
+"method": "grass_night"
+},
+{
+"species": "abra",
+"level": [
+14,
+16
+],
+"weight": 4.0,
+"method": "grass_night"
+},
+{
+"species": "klawf",
+"level": [
+14,
+16
+],
+"weight": 2.0,
+"method": "grass_night"
+},
+{
+"species": "carvanha",
+"level": [
+2,
+4
+],
+"weight": 70.0,
+"method": "old_rod"
+},
+{
+"species": "lotad",
+"level": [
+2,
+4
+],
+"weight": 30.0,
+"method": "old_rod"
+},
+{
+"species": "wailmer",
+"level": [
+27,
+29
+],
+"weight": 60.0,
+"method": "good_rod"
+},
+{
+"species": "wishiwashi",
+"level": [
+27,
+29
+],
+"weight": 20.0,
+"method": "good_rod"
+},
+{
+"species": "clobbopus",
+"level": [
+27,
+29
+],
+"weight": 20.0,
+"method": "good_rod"
+},
+{
+"species": "luvdisc",
+"level": [
+53,
+55
+],
+"weight": 80.0,
+"method": "super_rod"
+},
+{
+"species": "sharpedo",
+"level": [
+53,
+55
+],
+"weight": 15.0,
+"method": "super_rod"
+},
+{
+"species": "octillery",
+"level": [
+53,
+55
+],
+"weight": 5.0,
+"method": "super_rod"
+},
+{
+"species": "golduck",
+"level": [
+56,
+58
+],
+"weight": 100.0,
+"method": "surfing"
+}
+]
+},
+{
+"name": "ROUTE 25",
+"before_trainer": 17,
+"encounters": [
+{
+"species": "swablu",
+"level": [
+16,
+18
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "taillow",
+"level": [
+16,
+18
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "pineco",
+"level": [
+16,
+18
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "tadbulb",
+"level": [
+16,
+18
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "karrablast",
+"level": [
+16,
+18
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "doduo",
+"level": [
+16,
+18
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "aipom",
+"level": [
+16,
+18
+],
+"weight": 5.0,
+"method": "grass_day"
+},
+{
+"species": "whismur",
+"level": [
+16,
+18
+],
+"weight": 5.0,
+"method": "grass_day"
+},
+{
+"species": "squawkabillyg",
+"level": [
+16,
+18
+],
+"weight": 4.0,
+"method": "grass_day"
+},
+{
+"species": "audino",
+"level": [
+16,
+18
+],
+"weight": 4.0,
+"method": "grass_day"
+},
+{
+"species": "zangoose",
+"level": [
+16,
+18
+],
+"weight": 2.0,
+"method": "grass_day"
+},
+{
+"species": "swablu",
+"level": [
+16,
+18
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "taillow",
+"level": [
+16,
+18
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "venonat",
+"level": [
+16,
+18
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "tadbulb",
+"level": [
+16,
+18
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "karrablast",
+"level": [
+16,
+18
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "doduo",
+"level": [
+16,
+18
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "aipom",
+"level": [
+16,
+18
+],
+"weight": 5.0,
+"method": "grass_night"
+},
+{
+"species": "purrloin",
+"level": [
+16,
+18
+],
+"weight": 5.0,
+"method": "grass_night"
+},
+{
+"species": "squawkabillyw",
+"level": [
+16,
+18
+],
+"weight": 4.0,
+"method": "grass_night"
+},
+{
+"species": "audino",
+"level": [
+16,
+18
+],
+"weight": 4.0,
+"method": "grass_night"
+},
+{
+"species": "seviper",
+"level": [
+16,
+18
+],
+"weight": 2.0,
+"method": "grass_night"
+},
+{
+"species": "magikarp",
+"level": [
+2,
+4
+],
+"weight": 70.0,
+"method": "old_rod"
+},
+{
+"species": "chinchou",
+"level": [
+2,
+4
+],
+"weight": 30.0,
+"method": "old_rod"
+},
+{
+"species": "dewpider",
+"level": [
+27,
+29
+],
+"weight": 60.0,
+"method": "good_rod"
+},
+{
+"species": "mantyke",
+"level": [
+27,
+29
+],
+"weight": 20.0,
+"method": "good_rod"
+},
+{
+"species": "goldeen",
+"level": [
+27,
+29
+],
+"weight": 20.0,
+"method": "good_rod"
+},
+{
+"species": "poliwag",
+"level": [
+53,
+55
+],
+"weight": 40.0,
+"method": "super_rod"
+},
+{
+"species": "poliwhirl",
+"level": [
+53,
+55
+],
+"weight": 40.0,
+"method": "super_rod"
+},
+{
+"species": "gyarados",
+"level": [
+53,
+55
+],
+"weight": 15.0,
+"method": "super_rod"
+},
+{
+"species": "psyduck",
+"level": [
+53,
+55
+],
+"weight": 5.0,
+"method": "super_rod"
+},
+{
+"species": "psyduck",
+"level": [
+56,
+58
+],
+"weight": 100.0,
+"method": "surfing"
+}
+]
+},
+{
+"name": "ROUTE 5",
+"before_trainer": 20,
+"encounters": [
+{
+"species": "meowth",
+"level": [
+18,
+20
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "hatenna",
+"level": [
+18,
+20
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "solosis",
+"level": [
+18,
+20
+],
+"weight": 15.0,
+"method": "grass_day"
+},
+{
+"species": "growlithe",
+"level": [
+18,
+20
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "swirlix",
+"level": [
+18,
+20
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "morelull",
+"level": [
+18,
+20
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "vulpix",
+"level": [
+18,
+20
+],
+"weight": 5.0,
+"method": "grass_day"
+},
+{
+"species": "grimer",
+"level": [
+18,
+20
+],
+"weight": 8.0,
+"method": "grass_day"
+},
+{
+"species": "drifloon",
+"level": [
+18,
+20
+],
+"weight": 2.0,
+"method": "grass_day"
+},
+{
+"species": "meowthgalar",
+"level": [
+18,
+20
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "hatenna",
+"level": [
+18,
+20
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "gothita",
+"level": [
+18,
+20
+],
+"weight": 15.0,
+"method": "grass_night"
+},
+{
+"species": "vulpixalola",
+"level": [
+18,
+20
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "spritzee",
+"level": [
+18,
+20
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "morelull",
+"level": [
+18,
+20
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "growlithehisui",
+"level": [
+18,
+20
+],
+"weight": 5.0,
+"method": "grass_night"
+},
+{
+"species": "grimeralola",
+"level": [
+18,
+20
+],
+"weight": 8.0,
+"method": "grass_night"
+},
+{
+"species": "drifloon",
+"level": [
+18,
+20
+],
+"weight": 2.0,
+"method": "grass_night"
+}
+]
+},
+{
+"name": "ROUTE 6",
+"before_trainer": 20,
+"encounters": [
+{
+"species": "sunkern",
+"level": [
+16,
+18
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "cherubi",
+"level": [
+16,
+18
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "gulpin",
+"level": [
+16,
+18
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "furfrou",
+"level": [
+16,
+18
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "sizzlipede",
+"level": [
+16,
+18
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "dedenne",
+"level": [
+16,
+18
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "lickitung",
+"level": [
+16,
+18
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "flittle",
+"level": [
+16,
+18
+],
+"weight": 8.0,
+"method": "grass_day"
+},
+{
+"species": "togepi",
+"level": [
+16,
+18
+],
+"weight": 2.0,
+"method": "grass_day"
+},
+{
+"species": "bounsweet",
+"level": [
+16,
+18
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "gossifleur",
+"level": [
+16,
+18
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "trubbish",
+"level": [
+16,
+18
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "furfrou",
+"level": [
+16,
+18
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "sizzlipede",
+"level": [
+16,
+18
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "dedenne",
+"level": [
+16,
+18
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "komala",
+"level": [
+16,
+18
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "meditite",
+"level": [
+16,
+18
+],
+"weight": 8.0,
+"method": "grass_night"
+},
+{
+"species": "togepi",
+"level": [
+16,
+18
+],
+"weight": 2.0,
+"method": "grass_night"
+},
+{
+"species": "chinchou",
+"level": [
+2,
+4
+],
+"weight": 70.0,
+"method": "old_rod"
+},
+{
+"species": "shellder",
+"level": [
+2,
+4
+],
+"weight": 30.0,
+"method": "old_rod"
+},
+{
+"species": "slowpokegalar",
+"level": [
+27,
+29
+],
+"weight": 60.0,
+"method": "good_rod"
+},
+{
+"species": "skrelp",
+"level": [
+27,
+29
+],
+"weight": 20.0,
+"method": "good_rod"
+},
+{
+"species": "basculin",
+"level": [
+27,
+29
+],
+"weight": 20.0,
+"method": "good_rod"
+},
+{
+"species": "slowbrogalar",
+"level": [
+53,
+55
+],
+"weight": 40.0,
+"method": "super_rod"
+},
+{
+"species": "lanturn",
+"level": [
+53,
+55
+],
+"weight": 40.0,
+"method": "super_rod"
+},
+{
+"species": "gyarados",
+"level": [
+53,
+55
+],
+"weight": 15.0,
+"method": "super_rod"
+},
+{
+"species": "psyduck",
+"level": [
+53,
+55
+],
+"weight": 4.0,
+"method": "super_rod"
+},
+{
+"species": "golduck",
+"level": [
+53,
+55
+],
+"weight": 1.0,
+"method": "super_rod"
+},
+{
+"species": "psyduck",
+"level": [
+56,
+58
+],
+"weight": 100.0,
+"method": "surfing"
+}
+]
+},
+{
+"name": "VERMILLION CITY",
+"before_trainer": 21,
+"encounters": [
+{
+"species": "arrokuda",
+"level": [
+2,
+4
+],
+"weight": 70.0,
+"method": "old_rod"
+},
+{
+"species": "finneon",
+"level": [
+2,
+4
+],
+"weight": 30.0,
+"method": "old_rod"
+},
+{
+"species": "frillish",
+"level": [
+27,
+29
+],
+"weight": 60.0,
+"method": "good_rod"
+},
+{
+"species": "staryu",
+"level": [
+27,
+29
+],
+"weight": 20.0,
+"method": "good_rod"
+},
+{
+"species": "wimpod",
+"level": [
+27,
+29
+],
+"weight": 20.0,
+"method": "good_rod"
+},
+{
+"species": "luvdisc",
+"level": [
+53,
+55
+],
+"weight": 80.0,
+"method": "super_rod"
+},
+{
+"species": "alomomola",
+"level": [
+53,
+55
+],
+"weight": 15.0,
+"method": "super_rod"
+},
+{
+"species": "seadra",
+"level": [
+53,
+55
+],
+"weight": 4.0,
+"method": "super_rod"
+},
+{
+"species": "gyarados",
+"level": [
+53,
+55
+],
+"weight": 1.0,
+"method": "super_rod"
+},
+{
+"species": "tentacool",
+"level": [
+56,
+58
+],
+"weight": 60.0,
+"method": "surfing"
+},
+{
+"species": "pelipper",
+"level": [
+56,
+58
+],
+"weight": 30.0,
+"method": "surfing"
+},
+{
+"species": "cramorant",
+"level": [
+56,
+58
+],
+"weight": 10.0,
+"method": "surfing"
+}
+]
+},
+{
+"name": "S.S. ANNE",
+"before_trainer": 21,
+"encounters": [
+{
+"species": "wimpod",
+"level": [
+2,
+4
+],
+"weight": 70.0,
+"method": "old_rod"
+},
+{
+"species": "finneon",
+"level": [
+2,
+4
+],
+"weight": 30.0,
+"method": "old_rod"
+},
+{
+"species": "veluza",
+"level": [
+27,
+29
+],
+"weight": 60.0,
+"method": "good_rod"
+},
+{
+"species": "staryu",
+"level": [
+27,
+29
+],
+"weight": 20.0,
+"method": "good_rod"
+},
+{
+"species": "krabby",
+"level": [
+27,
+29
+],
+"weight": 20.0,
+"method": "good_rod"
+},
+{
+"species": "luvdisc",
+"level": [
+53,
+55
+],
+"weight": 80.0,
+"method": "super_rod"
+},
+{
+"species": "alomomola",
+"level": [
+53,
+55
+],
+"weight": 15.0,
+"method": "super_rod"
+},
+{
+"species": "seadra",
+"level": [
+53,
+55
+],
+"weight": 4.0,
+"method": "super_rod"
+},
+{
+"species": "gyarados",
+"level": [
+53,
+55
+],
+"weight": 1.0,
+"method": "super_rod"
+},
+{
+"species": "tentacool",
+"level": [
+56,
+58
+],
+"weight": 90.0,
+"method": "surfing"
+},
+{
+"species": "tentacruel",
+"level": [
+56,
+58
+],
+"weight": 5.0,
+"method": "surfing"
+},
+{
+"species": "barraskewda",
+"level": [
+56,
+58
+],
+"weight": 5.0,
+"method": "surfing"
+}
+]
+},
+{
+"name": "ROUTE 11",
+"before_trainer": 24,
+"encounters": [
+{
+"species": "stufful",
+"level": [
+23,
+25
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "ducklett",
+"level": [
+23,
+25
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "drowzee",
+"level": [
+23,
+25
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "baltoy",
+"level": [
+23,
+25
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "maractus",
+"level": [
+23,
+25
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "bunnelby",
+"level": [
+23,
+25
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "crabrawler",
+"level": [
+23,
+25
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "flamigo",
+"level": [
+23,
+25
+],
+"weight": 8.0,
+"method": "grass_day"
+},
+{
+"species": "sigilyph",
+"level": [
+23,
+25
+],
+"weight": 2.0,
+"method": "grass_day"
+},
+{
+"species": "pancham",
+"level": [
+23,
+25
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "ducklett",
+"level": [
+23,
+25
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "drowzee",
+"level": [
+23,
+25
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "baltoy",
+"level": [
+23,
+25
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "cacnea",
+"level": [
+23,
+25
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "bunnelby",
+"level": [
+23,
+25
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "scraggy",
+"level": [
+23,
+25
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "bombirdier",
+"level": [
+23,
+25
+],
+"weight": 8.0,
+"method": "grass_night"
+},
+{
+"species": "sigilyph",
+"level": [
+23,
+25
+],
+"weight": 2.0,
+"method": "grass_night"
+},
+{
+"species": "krabby",
+"level": [
+2,
+4
+],
+"weight": 70.0,
+"method": "old_rod"
+},
+{
+"species": "horsea",
+"level": [
+2,
+4
+],
+"weight": 30.0,
+"method": "old_rod"
+},
+{
+"species": "bruxish",
+"level": [
+27,
+29
+],
+"weight": 60.0,
+"method": "good_rod"
+},
+{
+"species": "frillish",
+"level": [
+27,
+29
+],
+"weight": 20.0,
+"method": "good_rod"
+},
+{
+"species": "relicanth",
+"level": [
+27,
+29
+],
+"weight": 20.0,
+"method": "good_rod"
+},
+{
+"species": "luvdisc",
+"level": [
+53,
+55
+],
+"weight": 80.0,
+"method": "super_rod"
+},
+{
+"species": "alomomola",
+"level": [
+53,
+55
+],
+"weight": 15.0,
+"method": "super_rod"
+},
+{
+"species": "seadra",
+"level": [
+53,
+55
+],
+"weight": 4.0,
+"method": "super_rod"
+},
+{
+"species": "gyarados",
+"level": [
+53,
+55
+],
+"weight": 1.0,
+"method": "super_rod"
+},
+{
+"species": "tentacool",
+"level": [
+5,
+10
+],
+"weight": 60.0,
+"method": "surfing"
+},
+{
+"species": "tentacool",
+"level": [
+10,
+20
+],
+"weight": 30.0,
+"method": "surfing"
+},
+{
+"species": "tentacool",
+"level": [
+20,
+30
+],
+"weight": 5.0,
+"method": "surfing"
+},
+{
+"species": "tentacool",
+"level": [
+30,
+35
+],
+"weight": 4.0,
+"method": "surfing"
+},
+{
+"species": "tentacool",
+"level": [
+35,
+40
+],
+"weight": 1.0,
+"method": "surfing"
+}
+]
+},
+{
+"name": "DIGLETT CAVE",
+"before_trainer": 27,
+"encounters": [
+{
+"species": "diglett",
+"level": [
+7,
+9
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "nacli",
+"level": [
+7,
+9
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "numel",
+"level": [
+7,
+9
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "yamask",
+"level": [
+7,
+9
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "sandshrew",
+"level": [
+7,
+9
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "geodude",
+"level": [
+7,
+9
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "trapinch",
+"level": [
+7,
+9
+],
+"weight": 5.0,
+"method": "grass_day"
+},
+{
+"species": "silicobra",
+"level": [
+7,
+9
+],
+"weight": 5.0,
+"method": "grass_day"
+},
+{
+"species": "bronzor",
+"level": [
+7,
+9
+],
+"weight": 4.0,
+"method": "grass_day"
+},
+{
+"species": "machop",
+"level": [
+7,
+9
+],
+"weight": 4.0,
+"method": "grass_day"
+},
+{
+"species": "noibat",
+"level": [
+7,
+9
+],
+"weight": 2.0,
+"method": "grass_day"
+},
+{
+"species": "diglettalola",
+"level": [
+7,
+9
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "nacli",
+"level": [
+7,
+9
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "numel",
+"level": [
+7,
+9
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "yamaskgalar",
+"level": [
+7,
+9
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "sandshrew",
+"level": [
+7,
+9
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "geodudealola",
+"level": [
+7,
+9
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "trapinch",
+"level": [
+7,
+9
+],
+"weight": 5.0,
+"method": "grass_night"
+},
+{
+"species": "sandile",
+"level": [
+7,
+9
+],
+"weight": 5.0,
+"method": "grass_night"
+},
+{
+"species": "bronzor",
+"level": [
+7,
+9
+],
+"weight": 4.0,
+"method": "grass_night"
+},
+{
+"species": "pancham",
+"level": [
+7,
+9
+],
+"weight": 4.0,
+"method": "grass_night"
+},
+{
+"species": "noibat",
+"level": [
+7,
+9
+],
+"weight": 2.0,
+"method": "grass_night"
+}
+]
+},
+{
+"name": "DIGLETT CAVE B1F",
+"before_trainer": 27,
+"encounters": [
+{
+"species": "diglett",
+"level": [
+23,
+25
+],
+"weight": 40.0,
+"method": "grass_day"
+},
+{
+"species": "stunfisk",
+"level": [
+23,
+25
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "silicobra",
+"level": [
+23,
+25
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "golett",
+"level": [
+23,
+25
+],
+"weight": 14.0,
+"method": "grass_day"
+},
+{
+"species": "sandile",
+"level": [
+23,
+25
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "drilbur",
+"level": [
+23,
+25
+],
+"weight": 5.0,
+"method": "grass_day"
+},
+{
+"species": "gligar",
+"level": [
+23,
+25
+],
+"weight": 5.0,
+"method": "grass_day"
+},
+{
+"species": "dugtrio",
+"level": [
+23,
+25
+],
+"weight": 4.0,
+"method": "grass_day"
+},
+{
+"species": "hippopotas",
+"level": [
+23,
+25
+],
+"weight": 2.0,
+"method": "grass_day"
+},
+{
+"species": "diglettalola",
+"level": [
+23,
+25
+],
+"weight": 40.0,
+"method": "grass_night"
+},
+{
+"species": "stunfiskgalar",
+"level": [
+23,
+25
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "silicobra",
+"level": [
+23,
+25
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "shellos",
+"level": [
+23,
+25
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "sandile",
+"level": [
+23,
+25
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "drilbur",
+"level": [
+23,
+25
+],
+"weight": 5.0,
+"method": "grass_night"
+},
+{
+"species": "gligar",
+"level": [
+23,
+25
+],
+"weight": 5.0,
+"method": "grass_night"
+},
+{
+"species": "sandygast",
+"level": [
+23,
+25
+],
+"weight": 4.0,
+"method": "grass_night"
+},
+{
+"species": "dugtrioalola",
+"level": [
+23,
+25
+],
+"weight": 4.0,
+"method": "grass_night"
+},
+{
+"species": "hippopotas",
+"level": [
+23,
+25
+],
+"weight": 2.0,
+"method": "grass_night"
+}
+]
+},
+{
+"name": "ROUTE 9",
+"before_trainer": 27,
+"encounters": [
+{
+"species": "shelmet",
+"level": [
+25,
+27
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "exeggcute",
+"level": [
+25,
+27
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "darumaka",
+"level": [
+25,
+27
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "dewpider",
+"level": [
+25,
+27
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "indeedee",
+"level": [
+25,
+27
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "rufflet",
+"level": [
+25,
+27
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "mimejr",
+"level": [
+25,
+27
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "tropius",
+"level": [
+25,
+27
+],
+"weight": 8.0,
+"method": "grass_day"
+},
+{
+"species": "skorupi",
+"level": [
+25,
+27
+],
+"weight": 2.0,
+"method": "grass_day"
+},
+{
+"species": "shelmet",
+"level": [
+25,
+27
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "exeggcute",
+"level": [
+25,
+27
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "salandit",
+"level": [
+25,
+27
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "dewpider",
+"level": [
+25,
+27
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "indeedeef",
+"level": [
+25,
+27
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "rufflet",
+"level": [
+25,
+27
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "espurr",
+"level": [
+25,
+27
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "tropius",
+"level": [
+25,
+27
+],
+"weight": 8.0,
+"method": "grass_night"
+},
+{
+"species": "skorupi",
+"level": [
+25,
+27
+],
+"weight": 2.0,
+"method": "grass_night"
+}
+]
+},
+{
+"name": "ROUTE 10",
+"before_trainer": 29,
+"encounters": [
+{
+"species": "voltorb",
+"level": [
+27,
+29
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "helioptile",
+"level": [
+27,
+29
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "blitzle",
+"level": [
+27,
+29
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "pincurchin",
+"level": [
+27,
+29
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "plusle",
+"level": [
+27,
+29
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "skitty",
+"level": [
+27,
+29
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "tadbulb",
+"level": [
+27,
+29
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "magnemite",
+"level": [
+27,
+29
+],
+"weight": 8.0,
+"method": "grass_day"
+},
+{
+"species": "sneaselhisui",
+"level": [
+27,
+29
+],
+"weight": 2.0,
+"method": "grass_day"
+},
+{
+"species": "voltorbhisui",
+"level": [
+27,
+29
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "electrike",
+"level": [
+27,
+29
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "blitzle",
+"level": [
+27,
+29
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "pincurchin",
+"level": [
+27,
+29
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "minun",
+"level": [
+27,
+29
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "skitty",
+"level": [
+27,
+29
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "emolga",
+"level": [
+27,
+29
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "magnemite",
+"level": [
+27,
+29
+],
+"weight": 8.0,
+"method": "grass_night"
+},
+{
+"species": "croagunk",
+"level": [
+27,
+29
+],
+"weight": 2.0,
+"method": "grass_night"
+},
+{
+"species": "wooper",
+"level": [
+2,
+4
+],
+"weight": 70.0,
+"method": "old_rod"
+},
+{
+"species": "tynamo",
+"level": [
+2,
+4
+],
+"weight": 30.0,
+"method": "old_rod"
+},
+{
+"species": "barboach",
+"level": [
+27,
+29
+],
+"weight": 60.0,
+"method": "good_rod"
+},
+{
+"species": "shelloseast",
+"level": [
+27,
+29
+],
+"weight": 20.0,
+"method": "good_rod"
+},
+{
+"species": "corsolagalar",
+"level": [
+27,
+29
+],
+"weight": 20.0,
+"method": "good_rod"
+},
+{
+"species": "whiscash",
+"level": [
+53,
+55
+],
+"weight": 80.0,
+"method": "super_rod"
+},
+{
+"species": "basculinbluestriped",
+"level": [
+53,
+55
+],
+"weight": 15.0,
+"method": "super_rod"
+},
+{
+"species": "seadra",
+"level": [
+53,
+55
+],
+"weight": 5.0,
+"method": "super_rod"
+},
+{
+"species": "tentacool",
+"level": [
+56,
+58
+],
+"weight": 95.0,
+"method": "surfing"
+},
+{
+"species": "wingull",
+"level": [
+56,
+58
+],
+"weight": 5.0,
+"method": "surfing"
+}
+]
+},
+{
+"name": "ROCK TUNNEL 1F",
+"before_trainer": 29,
+"encounters": [
+{
+"species": "graveler",
+"level": [
+29,
+31
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "aron",
+"level": [
+29,
+31
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "shuckle",
+"level": [
+29,
+31
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "solrock",
+"level": [
+29,
+31
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "carkol",
+"level": [
+29,
+31
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "carbink",
+"level": [
+29,
+31
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "minior",
+"level": [
+29,
+31
+],
+"weight": 5.0,
+"method": "grass_day"
+},
+{
+"species": "ferroseed",
+"level": [
+29,
+31
+],
+"weight": 5.0,
+"method": "grass_day"
+},
+{
+"species": "stonjourner",
+"level": [
+29,
+31
+],
+"weight": 4.0,
+"method": "grass_day"
+},
+{
+"species": "heatmor",
+"level": [
+29,
+31
+],
+"weight": 4.0,
+"method": "grass_day"
+},
+{
+"species": "durant",
+"level": [
+29,
+31
+],
+"weight": 2.0,
+"method": "grass_day"
+},
+{
+"species": "graveleralola",
+"level": [
+29,
+31
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "aron",
+"level": [
+29,
+31
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "dwebble",
+"level": [
+29,
+31
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "lunatone",
+"level": [
+29,
+31
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "onix",
+"level": [
+29,
+31
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "carbink",
+"level": [
+29,
+31
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "minior",
+"level": [
+29,
+31
+],
+"weight": 5.0,
+"method": "grass_night"
+},
+{
+"species": "ferroseed",
+"level": [
+29,
+31
+],
+"weight": 5.0,
+"method": "grass_night"
+},
+{
+"species": "stonjourner",
+"level": [
+29,
+31
+],
+"weight": 4.0,
+"method": "grass_night"
+},
+{
+"species": "heatmor",
+"level": [
+29,
+31
+],
+"weight": 4.0,
+"method": "grass_night"
+},
+{
+"species": "durant",
+"level": [
+29,
+31
+],
+"weight": 2.0,
+"method": "grass_night"
+}
+]
+},
+{
+"name": "ROCK TUNNEL B1F",
+"before_trainer": 31,
+"encounters": [
+{
+"species": "sandslash",
+"level": [
+30,
+32
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "boldore",
+"level": [
+30,
+32
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "swinub",
+"level": [
+30,
+32
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "snorunt",
+"level": [
+30,
+32
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "bronzor",
+"level": [
+30,
+32
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "bonsly",
+"level": [
+30,
+32
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "cetoddle",
+"level": [
+30,
+32
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "cubchoo",
+"level": [
+30,
+32
+],
+"weight": 8.0,
+"method": "grass_day"
+},
+{
+"species": "glimmet",
+"level": [
+30,
+32
+],
+"weight": 2.0,
+"method": "grass_day"
+},
+{
+"species": "bergmite",
+"level": [
+30,
+32
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "rhyhorn",
+"level": [
+30,
+32
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "swinub",
+"level": [
+30,
+32
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "cubone",
+"level": [
+30,
+32
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "nosepass",
+"level": [
+30,
+32
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "cryogonal",
+"level": [
+30,
+32
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "cetoddle",
+"level": [
+30,
+32
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "sneasel",
+"level": [
+30,
+32
+],
+"weight": 8.0,
+"method": "grass_night"
+},
+{
+"species": "glimmet",
+"level": [
+30,
+32
+],
+"weight": 2.0,
+"method": "grass_night"
+}
+]
+},
+{
+"name": "ROUTE 8",
+"before_trainer": 32,
+"encounters": [
+{
+"species": "fomantis",
+"level": [
+33,
+35
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "minccino",
+"level": [
+33,
+35
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "vanillite",
+"level": [
+33,
+35
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "bouffalant",
+"level": [
+33,
+35
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "venipede",
+"level": [
+33,
+35
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "comfey",
+"level": [
+33,
+35
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "girafarig",
+"level": [
+33,
+35
+],
+"weight": 8.0,
+"method": "grass_day"
+},
+{
+"species": "miltank",
+"level": [
+33,
+35
+],
+"weight": 2.0,
+"method": "grass_day"
+},
+{
+"species": "foongus",
+"level": [
+33,
+35
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "minccino",
+"level": [
+33,
+35
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "vanillite",
+"level": [
+33,
+35
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "absol",
+"level": [
+33,
+35
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "venipede",
+"level": [
+33,
+35
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "morgrem",
+"level": [
+33,
+35
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "stantler",
+"level": [
+33,
+35
+],
+"weight": 8.0,
+"method": "grass_night"
+},
+{
+"species": "drampa",
+"level": [
+33,
+35
+],
+"weight": 2.0,
+"method": "grass_night"
+}
+]
+},
+{
+"name": "ROUTE 7",
+"before_trainer": 33,
+"encounters": [
+{
+"species": "deerling",
+"level": [
+36,
+38
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "inkay",
+"level": [
+36,
+38
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "rufflet",
+"level": [
+36,
+38
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "cutiefly",
+"level": [
+36,
+38
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "applin",
+"level": [
+36,
+38
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "passimian",
+"level": [
+36,
+38
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "mienfoo",
+"level": [
+36,
+38
+],
+"weight": 8.0,
+"method": "grass_day"
+},
+{
+"species": "porygon",
+"level": [
+36,
+38
+],
+"weight": 2.0,
+"method": "grass_day"
+},
+{
+"species": "deerlingwinter",
+"level": [
+36,
+38
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "inkay",
+"level": [
+36,
+38
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "vullaby",
+"level": [
+36,
+38
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "cutiefly",
+"level": [
+36,
+38
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "applin",
+"level": [
+36,
+38
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "oranguru",
+"level": [
+36,
+38
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "mienfoo",
+"level": [
+36,
+38
+],
+"weight": 8.0,
+"method": "grass_night"
+},
+{
+"species": "porygon",
+"level": [
+36,
+38
+],
+"weight": 2.0,
+"method": "grass_night"
+}
+]
+},
+{
+"name": "CELADON CITY",
+"before_trainer": 33,
+"encounters": [
+{
+"species": "magikarp",
+"level": [
+2,
+4
+],
+"weight": 70.0,
+"method": "old_rod"
+},
+{
+"species": "arrokuda",
+"level": [
+2,
+4
+],
+"weight": 30.0,
+"method": "old_rod"
+},
+{
+"species": "poliwag",
+"level": [
+27,
+29
+],
+"weight": 60.0,
+"method": "good_rod"
+},
+{
+"species": "slowpokegalar",
+"level": [
+27,
+29
+],
+"weight": 20.0,
+"method": "good_rod"
+},
+{
+"species": "slowpoke",
+"level": [
+27,
+29
+],
+"weight": 20.0,
+"method": "good_rod"
+},
+{
+"species": "psyduck",
+"level": [
+53,
+55
+],
+"weight": 40.0,
+"method": "super_rod"
+},
+{
+"species": "mareanie",
+"level": [
+53,
+55
+],
+"weight": 55.0,
+"method": "super_rod"
+},
+{
+"species": "muk",
+"level": [
+53,
+55
+],
+"weight": 4.0,
+"method": "super_rod"
+},
+{
+"species": "mukalola",
+"level": [
+53,
+55
+],
+"weight": 1.0,
+"method": "super_rod"
+},
+{
+"species": "poliwhirl",
+"level": [
+56,
+58
+],
+"weight": 100.0,
+"method": "surfing"
+}
+]
+},
+{
+"name": "PKMN TOWER 3&5F",
+"before_trainer": 36,
+"encounters": [
+{
+"species": "haunter",
+"level": [
+45,
+47
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "cofagrigus",
+"level": [
+45,
+47
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "dusclops",
+"level": [
+45,
+47
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "mismagius",
+"level": [
+45,
+47
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "cubone",
+"level": [
+45,
+47
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "spiritomb",
+"level": [
+45,
+47
+],
+"weight": 5.0,
+"method": "grass_day"
+},
+{
+"species": "sableye",
+"level": [
+45,
+47
+],
+"weight": 5.0,
+"method": "grass_day"
+},
+{
+"species": "polteageist",
+"level": [
+45,
+47
+],
+"weight": 8.0,
+"method": "grass_day"
+},
+{
+"species": "lampent",
+"level": [
+45,
+47
+],
+"weight": 2.0,
+"method": "grass_day"
+},
+{
+"species": "haunter",
+"level": [
+45,
+47
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "runerigus",
+"level": [
+45,
+47
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "dusclops",
+"level": [
+45,
+47
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "mismagius",
+"level": [
+45,
+47
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "cubone",
+"level": [
+45,
+47
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "spiritomb",
+"level": [
+45,
+47
+],
+"weight": 5.0,
+"method": "grass_night"
+},
+{
+"species": "sableye",
+"level": [
+45,
+47
+],
+"weight": 5.0,
+"method": "grass_night"
+},
+{
+"species": "polteageist",
+"level": [
+45,
+47
+],
+"weight": 8.0,
+"method": "grass_night"
+},
+{
+"species": "lampent",
+"level": [
+45,
+47
+],
+"weight": 2.0,
+"method": "grass_night"
+}
+]
+},
+{
+"name": "PKMN TOWER 4F",
+"before_trainer": 44,
+"encounters": [
+{
+"species": "haunter",
+"level": [
+45,
+47
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "cofagrigus",
+"level": [
+45,
+47
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "dusclops",
+"level": [
+45,
+47
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "mismagius",
+"level": [
+45,
+47
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "cubone",
+"level": [
+45,
+47
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "spiritomb",
+"level": [
+45,
+47
+],
+"weight": 5.0,
+"method": "grass_day"
+},
+{
+"species": "sableye",
+"level": [
+45,
+47
+],
+"weight": 5.0,
+"method": "grass_day"
+},
+{
+"species": "houndstone",
+"level": [
+45,
+47
+],
+"weight": 8.0,
+"method": "grass_day"
+},
+{
+"species": "lampent",
+"level": [
+45,
+47
+],
+"weight": 2.0,
+"method": "grass_day"
+},
+{
+"species": "haunter",
+"level": [
+45,
+47
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "runerigus",
+"level": [
+45,
+47
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "dusclops",
+"level": [
+45,
+47
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "mismagius",
+"level": [
+45,
+47
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "cubone",
+"level": [
+45,
+47
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "spiritomb",
+"level": [
+45,
+47
+],
+"weight": 5.0,
+"method": "grass_night"
+},
+{
+"species": "sableye",
+"level": [
+45,
+47
+],
+"weight": 5.0,
+"method": "grass_night"
+},
+{
+"species": "houndstone",
+"level": [
+45,
+47
+],
+"weight": 8.0,
+"method": "grass_night"
+},
+{
+"species": "lampent",
+"level": [
+45,
+47
+],
+"weight": 2.0,
+"method": "grass_night"
+}
+]
+},
+{
+"name": "PKMN TOWER 6F",
+"before_trainer": 44,
+"encounters": [
+{
+"species": "haunter",
+"level": [
+45,
+47
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "cofagrigus",
+"level": [
+45,
+47
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "dusclops",
+"level": [
+45,
+47
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "annihilape",
+"level": [
+45,
+47
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "cubone",
+"level": [
+45,
+47
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "spiritomb",
+"level": [
+45,
+47
+],
+"weight": 5.0,
+"method": "grass_day"
+},
+{
+"species": "sableye",
+"level": [
+45,
+47
+],
+"weight": 5.0,
+"method": "grass_day"
+},
+{
+"species": "polteageist",
+"level": [
+45,
+47
+],
+"weight": 8.0,
+"method": "grass_day"
+},
+{
+"species": "lampent",
+"level": [
+45,
+47
+],
+"weight": 2.0,
+"method": "grass_day"
+},
+{
+"species": "haunter",
+"level": [
+45,
+47
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "runerigus",
+"level": [
+45,
+47
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "dusclops",
+"level": [
+45,
+47
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "annihilape",
+"level": [
+45,
+47
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "cubone",
+"level": [
+45,
+47
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "spiritomb",
+"level": [
+45,
+47
+],
+"weight": 5.0,
+"method": "grass_night"
+},
+{
+"species": "sableye",
+"level": [
+45,
+47
+],
+"weight": 5.0,
+"method": "grass_night"
+},
+{
+"species": "polteageist",
+"level": [
+45,
+47
+],
+"weight": 8.0,
+"method": "grass_night"
+},
+{
+"species": "lampent",
+"level": [
+45,
+47
+],
+"weight": 2.0,
+"method": "grass_night"
+}
+]
+},
+{
+"name": "PKMN TOWER 7F",
+"before_trainer": 44,
+"encounters": [
+{
+"species": "haunter",
+"level": [
+45,
+47
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "cofagrigus",
+"level": [
+45,
+47
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "dusclops",
+"level": [
+45,
+47
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "mismagius",
+"level": [
+45,
+47
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "cubone",
+"level": [
+45,
+47
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "spiritomb",
+"level": [
+45,
+47
+],
+"weight": 5.0,
+"method": "grass_day"
+},
+{
+"species": "sableye",
+"level": [
+45,
+47
+],
+"weight": 5.0,
+"method": "grass_day"
+},
+{
+"species": "polteageist",
+"level": [
+45,
+47
+],
+"weight": 8.0,
+"method": "grass_day"
+},
+{
+"species": "rotom",
+"level": [
+45,
+47
+],
+"weight": 2.0,
+"method": "grass_day"
+},
+{
+"species": "haunter",
+"level": [
+45,
+47
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "runerigus",
+"level": [
+45,
+47
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "dusclops",
+"level": [
+45,
+47
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "mismagius",
+"level": [
+45,
+47
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "cubone",
+"level": [
+45,
+47
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "spiritomb",
+"level": [
+45,
+47
+],
+"weight": 5.0,
+"method": "grass_night"
+},
+{
+"species": "sableye",
+"level": [
+45,
+47
+],
+"weight": 5.0,
+"method": "grass_night"
+},
+{
+"species": "polteageist",
+"level": [
+45,
+47
+],
+"weight": 8.0,
+"method": "grass_night"
+},
+{
+"species": "rotom",
+"level": [
+45,
+47
+],
+"weight": 2.0,
+"method": "grass_night"
+}
+]
+},
+{
+"name": "ROUTE 16",
+"before_trainer": 53,
+"encounters": [
+{
+"species": "heracross",
+"level": [
+36,
+38
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "yanma",
+"level": [
+36,
+38
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "rhyhorn",
+"level": [
+36,
+38
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "skorupi",
+"level": [
+36,
+38
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "cufant",
+"level": [
+36,
+38
+],
+"weight": 11.0,
+"method": "grass_day"
+},
+{
+"species": "durant",
+"level": [
+36,
+38
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "togedemaru",
+"level": [
+36,
+38
+],
+"weight": 5.0,
+"method": "grass_day"
+},
+{
+"species": "skarmory",
+"level": [
+36,
+38
+],
+"weight": 5.0,
+"method": "grass_day"
+},
+{
+"species": "orthworm",
+"level": [
+36,
+38
+],
+"weight": 8.0,
+"method": "grass_day"
+},
+{
+"species": "escavalier",
+"level": [
+36,
+38
+],
+"weight": 1.0,
+"method": "grass_day"
+},
+{
+"species": "scyther",
+"level": [
+36,
+38
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "forretress",
+"level": [
+36,
+38
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "rhyhorn",
+"level": [
+36,
+38
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "falinks",
+"level": [
+36,
+38
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "cufant",
+"level": [
+36,
+38
+],
+"weight": 11.0,
+"method": "grass_night"
+},
+{
+"species": "durant",
+"level": [
+36,
+38
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "togedemaru",
+"level": [
+36,
+38
+],
+"weight": 5.0,
+"method": "grass_night"
+},
+{
+"species": "skarmory",
+"level": [
+36,
+38
+],
+"weight": 5.0,
+"method": "grass_night"
+},
+{
+"species": "orthworm",
+"level": [
+36,
+38
+],
+"weight": 8.0,
+"method": "grass_night"
+},
+{
+"species": "escavalier",
+"level": [
+36,
+38
+],
+"weight": 1.0,
+"method": "grass_night"
+}
+]
+},
+{
+"name": "ROUTE 17",
+"before_trainer": 53,
+"encounters": [
+{
+"species": "weezing",
+"level": [
+46,
+48
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "cyclizar",
+"level": [
+46,
+48
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "muk",
+"level": [
+46,
+48
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "zebstrika",
+"level": [
+46,
+48
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "grumpig",
+"level": [
+46,
+48
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "torkoal",
+"level": [
+46,
+48
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "skarmory",
+"level": [
+46,
+48
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "drampa",
+"level": [
+46,
+48
+],
+"weight": 8.0,
+"method": "grass_day"
+},
+{
+"species": "dracozolt",
+"level": [
+46,
+48
+],
+"weight": 2.0,
+"method": "grass_day"
+},
+{
+"species": "weezinggalar",
+"level": [
+46,
+48
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "cyclizar",
+"level": [
+46,
+48
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "mukalola",
+"level": [
+46,
+48
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "zebstrika",
+"level": [
+46,
+48
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "grumpig",
+"level": [
+46,
+48
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "torkoal",
+"level": [
+46,
+48
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "skarmory",
+"level": [
+46,
+48
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "turtonator",
+"level": [
+46,
+48
+],
+"weight": 8.0,
+"method": "grass_night"
+},
+{
+"species": "dracozolt",
+"level": [
+46,
+48
+],
+"weight": 2.0,
+"method": "grass_night"
+}
+]
+},
+{
+"name": "ROUTE 18",
+"before_trainer": 53,
+"encounters": [
+{
+"species": "xatu",
+"level": [
+49,
+51
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "vikavolt",
+"level": [
+49,
+51
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "poliwrath",
+"level": [
+49,
+51
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "abomasnow",
+"level": [
+49,
+51
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "altaria",
+"level": [
+49,
+51
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "parasect",
+"level": [
+49,
+51
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "toxicroak",
+"level": [
+49,
+51
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "kabutops",
+"level": [
+49,
+51
+],
+"weight": 8.0,
+"method": "grass_day"
+},
+{
+"species": "arctovish",
+"level": [
+49,
+51
+],
+"weight": 1.0,
+"method": "grass_day"
+},
+{
+"species": "dracovish",
+"level": [
+49,
+51
+],
+"weight": 1.0,
+"method": "grass_day"
+},
+{
+"species": "xatu",
+"level": [
+49,
+51
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "vikavolt",
+"level": [
+49,
+51
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "politoed",
+"level": [
+49,
+51
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "abomasnow",
+"level": [
+49,
+51
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "altaria",
+"level": [
+49,
+51
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "jynx",
+"level": [
+49,
+51
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "heliolisk",
+"level": [
+49,
+51
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "omastar",
+"level": [
+49,
+51
+],
+"weight": 8.0,
+"method": "grass_night"
+},
+{
+"species": "arctovish",
+"level": [
+49,
+51
+],
+"weight": 1.0,
+"method": "grass_night"
+},
+{
+"species": "dracovish",
+"level": [
+49,
+51
+],
+"weight": 1.0,
+"method": "grass_night"
+}
+]
+},
+{
+"name": "ROUTE 12",
+"before_trainer": 53,
+"encounters": [
+{
+"species": "sneasel",
+"level": [
+50,
+52
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "dewgong",
+"level": [
+50,
+52
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "walrein",
+"level": [
+50,
+52
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "glalie",
+"level": [
+50,
+52
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "throh",
+"level": [
+50,
+52
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "cetitan",
+"level": [
+50,
+52
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "avalugg",
+"level": [
+50,
+52
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "mrmimegalar",
+"level": [
+50,
+52
+],
+"weight": 8.0,
+"method": "grass_day"
+},
+{
+"species": "arctovish",
+"level": [
+50,
+52
+],
+"weight": 1.0,
+"method": "grass_day"
+},
+{
+"species": "arctozolt",
+"level": [
+50,
+52
+],
+"weight": 1.0,
+"method": "grass_day"
+},
+{
+"species": "sneasel",
+"level": [
+50,
+52
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "dewgong",
+"level": [
+50,
+52
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "walrein",
+"level": [
+50,
+52
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "froslass",
+"level": [
+50,
+52
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "sawk",
+"level": [
+50,
+52
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "cetitan",
+"level": [
+50,
+52
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "avalugghisui",
+"level": [
+50,
+52
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "mrmimegalar",
+"level": [
+50,
+52
+],
+"weight": 8.0,
+"method": "grass_night"
+},
+{
+"species": "arctovish",
+"level": [
+50,
+52
+],
+"weight": 1.0,
+"method": "grass_night"
+},
+{
+"species": "arctozolt",
+"level": [
+50,
+52
+],
+"weight": 1.0,
+"method": "grass_night"
+},
+{
+"species": "spheal",
+"level": [
+2,
+4
+],
+"weight": 70.0,
+"method": "old_rod"
+},
+{
+"species": "seel",
+"level": [
+2,
+4
+],
+"weight": 30.0,
+"method": "old_rod"
+},
+{
+"species": "shellder",
+"level": [
+27,
+29
+],
+"weight": 60.0,
+"method": "good_rod"
+},
+{
+"species": "sealeo",
+"level": [
+27,
+29
+],
+"weight": 20.0,
+"method": "good_rod"
+},
+{
+"species": "veluza",
+"level": [
+27,
+29
+],
+"weight": 20.0,
+"method": "good_rod"
+},
+{
+"species": "dondozo",
+"level": [
+53,
+55
+],
+"weight": 80.0,
+"method": "super_rod"
+},
+{
+"species": "dewgong",
+"level": [
+53,
+55
+],
+"weight": 15.0,
+"method": "super_rod"
+},
+{
+"species": "bruxish",
+"level": [
+53,
+55
+],
+"weight": 4.0,
+"method": "super_rod"
+},
+{
+"species": "drednaw",
+"level": [
+53,
+55
+],
+"weight": 1.0,
+"method": "super_rod"
+},
+{
+"species": "tentacool",
+"level": [
+56,
+58
+],
+"weight": 90.0,
+"method": "surfing"
+},
+{
+"species": "tentacruel",
+"level": [
+56,
+58
+],
+"weight": 5.0,
+"method": "surfing"
+},
+{
+"species": "finneon",
+"level": [
+56,
+58
+],
+"weight": 5.0,
+"method": "surfing"
+}
+]
+},
+{
+"name": "ROUTE 13",
+"before_trainer": 56,
+"encounters": [
+{
+"species": "tangrowth",
+"level": [
+48,
+50
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "exeggutor",
+"level": [
+48,
+50
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "roselia",
+"level": [
+48,
+50
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "lurantis",
+"level": [
+48,
+50
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "simisage",
+"level": [
+48,
+50
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "jumpluff",
+"level": [
+48,
+50
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "bulbasaur",
+"level": [
+48,
+50
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "exeggutoralola",
+"level": [
+48,
+50
+],
+"weight": 4.0,
+"method": "grass_day"
+},
+{
+"species": "duraludon",
+"level": [
+48,
+50
+],
+"weight": 4.0,
+"method": "grass_day"
+},
+{
+"species": "charmander",
+"level": [
+48,
+50
+],
+"weight": 2.0,
+"method": "grass_day"
+},
+{
+"species": "talonflame",
+"level": [
+48,
+50
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "pyroar",
+"level": [
+48,
+50
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "arcanine",
+"level": [
+48,
+50
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "magmar",
+"level": [
+48,
+50
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "simisear",
+"level": [
+48,
+50
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "oricorio",
+"level": [
+48,
+50
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "charmander",
+"level": [
+48,
+50
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "turtonator",
+"level": [
+48,
+50
+],
+"weight": 4.0,
+"method": "grass_night"
+},
+{
+"species": "duraludon",
+"level": [
+48,
+50
+],
+"weight": 4.0,
+"method": "grass_night"
+},
+{
+"species": "centiskorch",
+"level": [
+48,
+50
+],
+"weight": 2.0,
+"method": "grass_night"
+},
+{
+"species": "skrelp",
+"level": [
+2,
+4
+],
+"weight": 70.0,
+"method": "old_rod"
+},
+{
+"species": "tatsugiri",
+"level": [
+2,
+4
+],
+"weight": 30.0,
+"method": "old_rod"
+},
+{
+"species": "qwilfishhisui",
+"level": [
+27,
+29
+],
+"weight": 60.0,
+"method": "good_rod"
+},
+{
+"species": "dewpider",
+"level": [
+27,
+29
+],
+"weight": 20.0,
+"method": "good_rod"
+},
+{
+"species": "skrelp",
+"level": [
+27,
+29
+],
+"weight": 20.0,
+"method": "good_rod"
+},
+{
+"species": "dragalge",
+"level": [
+53,
+55
+],
+"weight": 40.0,
+"method": "super_rod"
+},
+{
+"species": "veluza",
+"level": [
+53,
+55
+],
+"weight": 40.0,
+"method": "super_rod"
+},
+{
+"species": "toxapex",
+"level": [
+53,
+55
+],
+"weight": 15.0,
+"method": "super_rod"
+},
+{
+"species": "mantine",
+"level": [
+53,
+55
+],
+"weight": 5.0,
+"method": "super_rod"
+},
+{
+"species": "tentacool",
+"level": [
+56,
+58
+],
+"weight": 90.0,
+"method": "surfing"
+},
+{
+"species": "buizel",
+"level": [
+56,
+58
+],
+"weight": 10.0,
+"method": "surfing"
+}
+]
+},
+{
+"name": "ROUTE 14",
+"before_trainer": 63,
+"encounters": [
+{
+"species": "pelipper",
+"level": [
+48,
+50
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "swadloon",
+"level": [
+48,
+50
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "torkoal",
+"level": [
+48,
+50
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "whirlipede",
+"level": [
+48,
+50
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "charjabug",
+"level": [
+48,
+50
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "durant",
+"level": [
+48,
+50
+],
+"weight": 8.0,
+"method": "grass_day"
+},
+{
+"species": "golisopod",
+"level": [
+48,
+50
+],
+"weight": 2.0,
+"method": "grass_day"
+},
+{
+"species": "pelipper",
+"level": [
+48,
+50
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "swadloon",
+"level": [
+48,
+50
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "torkoal",
+"level": [
+48,
+50
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "palossand",
+"level": [
+48,
+50
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "charjabug",
+"level": [
+48,
+50
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "durant",
+"level": [
+48,
+50
+],
+"weight": 8.0,
+"method": "grass_night"
+},
+{
+"species": "golisopod",
+"level": [
+48,
+50
+],
+"weight": 2.0,
+"method": "grass_night"
+}
+]
+},
+{
+"name": "ROUTE 15",
+"before_trainer": 63,
+"encounters": [
+{
+"species": "amoonguss",
+"level": [
+49,
+51
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "ambipom",
+"level": [
+49,
+51
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "tsareena",
+"level": [
+49,
+51
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "galvantula",
+"level": [
+49,
+51
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "simipour",
+"level": [
+49,
+51
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "oricorio",
+"level": [
+49,
+51
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "sigilyph",
+"level": [
+49,
+51
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "ferrothorn",
+"level": [
+49,
+51
+],
+"weight": 8.0,
+"method": "grass_day"
+},
+{
+"species": "ditto",
+"level": [
+49,
+51
+],
+"weight": 2.0,
+"method": "grass_day"
+},
+{
+"species": "amoonguss",
+"level": [
+49,
+51
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "ambipom",
+"level": [
+49,
+51
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "tsareena",
+"level": [
+49,
+51
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "galvantula",
+"level": [
+49,
+51
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "simipour",
+"level": [
+49,
+51
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "oricorio",
+"level": [
+49,
+51
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "sigilyph",
+"level": [
+49,
+51
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "ferrothorn",
+"level": [
+49,
+51
+],
+"weight": 8.0,
+"method": "grass_night"
+},
+{
+"species": "ditto",
+"level": [
+49,
+51
+],
+"weight": 2.0,
+"method": "grass_night"
+}
+]
+},
+{
+"name": "FUCHSIA CITY",
+"before_trainer": 74,
+"encounters": [
+{
+"species": "magikarp",
+"level": [
+2,
+4
+],
+"weight": 100.0,
+"method": "old_rod"
+},
+{
+"species": "goldeen",
+"level": [
+27,
+29
+],
+"weight": 80.0,
+"method": "good_rod"
+},
+{
+"species": "poliwag",
+"level": [
+27,
+29
+],
+"weight": 20.0,
+"method": "good_rod"
+},
+{
+"species": "goldeen",
+"level": [
+53,
+55
+],
+"weight": 40.0,
+"method": "super_rod"
+},
+{
+"species": "seaking",
+"level": [
+53,
+55
+],
+"weight": 40.0,
+"method": "super_rod"
+},
+{
+"species": "gyarados",
+"level": [
+53,
+55
+],
+"weight": 15.0,
+"method": "super_rod"
+},
+{
+"species": "psyduck",
+"level": [
+53,
+55
+],
+"weight": 5.0,
+"method": "super_rod"
+},
+{
+"species": "psyduck",
+"level": [
+56,
+58
+],
+"weight": 100.0,
+"method": "surfing"
+}
+]
+},
+{
+"name": "SAFARI CENTER (ZONE 1)",
+"before_trainer": 74,
+"encounters": [
+{
+"species": "kecleon",
+"level": [
+50,
+52
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "spinda",
+"level": [
+50,
+52
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "ironhands",
+"level": [
+50,
+52
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "meltan",
+"level": [
+50,
+52
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "porygon",
+"level": [
+50,
+52
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "scyther",
+"level": [
+50,
+52
+],
+"weight": 8.0,
+"method": "grass_day"
+},
+{
+"species": "chansey",
+"level": [
+50,
+52
+],
+"weight": 2.0,
+"method": "grass_day"
+},
+{
+"species": "kecleon",
+"level": [
+50,
+52
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "spinda",
+"level": [
+50,
+52
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "ironmoth",
+"level": [
+50,
+52
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "meltan",
+"level": [
+50,
+52
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "porygon",
+"level": [
+50,
+52
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "heracross",
+"level": [
+50,
+52
+],
+"weight": 8.0,
+"method": "grass_night"
+},
+{
+"species": "chansey",
+"level": [
+50,
+52
+],
+"weight": 2.0,
+"method": "grass_night"
+},
+{
+"species": "magikarp",
+"level": [
+2,
+4
+],
+"weight": 70.0,
+"method": "old_rod"
+},
+{
+"species": "krabby",
+"level": [
+2,
+4
+],
+"weight": 30.0,
+"method": "old_rod"
+},
+{
+"species": "qwilfish",
+"level": [
+27,
+29
+],
+"weight": 60.0,
+"method": "good_rod"
+},
+{
+"species": "mareanie",
+"level": [
+27,
+29
+],
+"weight": 20.0,
+"method": "good_rod"
+},
+{
+"species": "mantyke",
+"level": [
+27,
+29
+],
+"weight": 20.0,
+"method": "good_rod"
+},
+{
+"species": "alomomola",
+"level": [
+53,
+55
+],
+"weight": 40.0,
+"method": "super_rod"
+},
+{
+"species": "basculin",
+"level": [
+53,
+55
+],
+"weight": 40.0,
+"method": "super_rod"
+},
+{
+"species": "sharpedo",
+"level": [
+53,
+55
+],
+"weight": 15.0,
+"method": "super_rod"
+},
+{
+"species": "feebas",
+"level": [
+53,
+55
+],
+"weight": 5.0,
+"method": "super_rod"
+},
+{
+"species": "frillish",
+"level": [
+56,
+58
+],
+"weight": 60.0,
+"method": "surfing"
+},
+{
+"species": "golduck",
+"level": [
+56,
+58
+],
+"weight": 35.0,
+"method": "surfing"
+},
+{
+"species": "jellicent",
+"level": [
+56,
+58
+],
+"weight": 5.0,
+"method": "surfing"
+}
+]
+},
+{
+"name": "SAFARI EAST (ZONE 2)",
+"before_trainer": 81,
+"encounters": [
+{
+"species": "hawlucha",
+"level": [
+50,
+52
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "castform",
+"level": [
+50,
+52
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "tauros",
+"level": [
+50,
+52
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "tauroscombat",
+"level": [
+50,
+52
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "wobbuffet",
+"level": [
+50,
+52
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "zorua",
+"level": [
+50,
+52
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "pinsir",
+"level": [
+50,
+52
+],
+"weight": 8.0,
+"method": "grass_day"
+},
+{
+"species": "kangaskhan",
+"level": [
+50,
+52
+],
+"weight": 2.0,
+"method": "grass_day"
+},
+{
+"species": "hawlucha",
+"level": [
+50,
+52
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "castform",
+"level": [
+50,
+52
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "taurosblaze",
+"level": [
+50,
+52
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "taurosaqua",
+"level": [
+50,
+52
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "wobbuffet",
+"level": [
+50,
+52
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "zoruahisui",
+"level": [
+50,
+52
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "pinsir",
+"level": [
+50,
+52
+],
+"weight": 8.0,
+"method": "grass_night"
+},
+{
+"species": "kangaskhan",
+"level": [
+50,
+52
+],
+"weight": 2.0,
+"method": "grass_night"
+},
+{
+"species": "magikarp",
+"level": [
+2,
+4
+],
+"weight": 70.0,
+"method": "old_rod"
+},
+{
+"species": "arrokuda",
+"level": [
+2,
+4
+],
+"weight": 30.0,
+"method": "old_rod"
+},
+{
+"species": "corsola",
+"level": [
+27,
+29
+],
+"weight": 60.0,
+"method": "good_rod"
+},
+{
+"species": "seadra",
+"level": [
+27,
+29
+],
+"weight": 20.0,
+"method": "good_rod"
+},
+{
+"species": "remoraid",
+"level": [
+27,
+29
+],
+"weight": 20.0,
+"method": "good_rod"
+},
+{
+"species": "gorebyss",
+"level": [
+53,
+55
+],
+"weight": 40.0,
+"method": "super_rod"
+},
+{
+"species": "huntail",
+"level": [
+53,
+55
+],
+"weight": 40.0,
+"method": "super_rod"
+},
+{
+"species": "starmie",
+"level": [
+53,
+55
+],
+"weight": 15.0,
+"method": "super_rod"
+},
+{
+"species": "dhelmise",
+"level": [
+53,
+55
+],
+"weight": 5.0,
+"method": "super_rod"
+},
+{
+"species": "wimpod",
+"level": [
+56,
+58
+],
+"weight": 60.0,
+"method": "surfing"
+},
+{
+"species": "lanturn",
+"level": [
+56,
+58
+],
+"weight": 30.0,
+"method": "surfing"
+},
+{
+"species": "araquanid",
+"level": [
+56,
+58
+],
+"weight": 5.0,
+"method": "surfing"
+},
+{
+"species": "seismitoad",
+"level": [
+56,
+58
+],
+"weight": 5.0,
+"method": "surfing"
+}
+]
+},
+{
+"name": "SAFARI NORTH (ZONE 3)",
+"before_trainer": 81,
+"encounters": [
+{
+"species": "klefki",
+"level": [
+50,
+52
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "sandyshocks",
+"level": [
+50,
+52
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "screamtail",
+"level": [
+50,
+52
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "bisharp",
+"level": [
+50,
+52
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "skarmory",
+"level": [
+50,
+52
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "gimmighoul",
+"level": [
+50,
+52
+],
+"weight": 8.0,
+"method": "grass_day"
+},
+{
+"species": "axew",
+"level": [
+50,
+52
+],
+"weight": 2.0,
+"method": "grass_day"
+},
+{
+"species": "klefki",
+"level": [
+50,
+52
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "sandyshocks",
+"level": [
+50,
+52
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "brutebonnet",
+"level": [
+50,
+52
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "bisharp",
+"level": [
+50,
+52
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "corviknight",
+"level": [
+50,
+52
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "gimmighoul",
+"level": [
+50,
+52
+],
+"weight": 8.0,
+"method": "grass_night"
+},
+{
+"species": "axew",
+"level": [
+50,
+52
+],
+"weight": 2.0,
+"method": "grass_night"
+},
+{
+"species": "magikarp",
+"level": [
+2,
+4
+],
+"weight": 70.0,
+"method": "old_rod"
+},
+{
+"species": "poliwag",
+"level": [
+2,
+4
+],
+"weight": 30.0,
+"method": "old_rod"
+},
+{
+"species": "pyukumuku",
+"level": [
+27,
+29
+],
+"weight": 60.0,
+"method": "good_rod"
+},
+{
+"species": "krabby",
+"level": [
+27,
+29
+],
+"weight": 20.0,
+"method": "good_rod"
+},
+{
+"species": "wailmer",
+"level": [
+27,
+29
+],
+"weight": 20.0,
+"method": "good_rod"
+},
+{
+"species": "kingler",
+"level": [
+53,
+55
+],
+"weight": 40.0,
+"method": "super_rod"
+},
+{
+"species": "bruxish",
+"level": [
+53,
+55
+],
+"weight": 40.0,
+"method": "super_rod"
+},
+{
+"species": "tatsugiri",
+"level": [
+53,
+55
+],
+"weight": 15.0,
+"method": "super_rod"
+},
+{
+"species": "skrelp",
+"level": [
+53,
+55
+],
+"weight": 5.0,
+"method": "super_rod"
+},
+{
+"species": "dewpider",
+"level": [
+56,
+58
+],
+"weight": 60.0,
+"method": "surfing"
+},
+{
+"species": "toxapex",
+"level": [
+56,
+58
+],
+"weight": 30.0,
+"method": "surfing"
+},
+{
+"species": "golisopod",
+"level": [
+56,
+58
+],
+"weight": 10.0,
+"method": "surfing"
+}
+]
+},
+{
+"name": "SAFARI WEST (ZONE 4)",
+"before_trainer": 81,
+"encounters": [
+{
+"species": "druddigon",
+"level": [
+50,
+52
+],
+"weight": 40.0,
+"method": "grass_day"
+},
+{
+"species": "ironthorns",
+"level": [
+50,
+52
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "hippowdon",
+"level": [
+50,
+52
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "slitherwing",
+"level": [
+50,
+52
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "crabominable",
+"level": [
+50,
+52
+],
+"weight": 8.0,
+"method": "grass_day"
+},
+{
+"species": "smeargle",
+"level": [
+50,
+52
+],
+"weight": 2.0,
+"method": "grass_day"
+},
+{
+"species": "druddigon",
+"level": [
+50,
+52
+],
+"weight": 40.0,
+"method": "grass_night"
+},
+{
+"species": "ironjugulis",
+"level": [
+50,
+52
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "hippowdon",
+"level": [
+50,
+52
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "slitherwing",
+"level": [
+50,
+52
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "crabominable",
+"level": [
+50,
+52
+],
+"weight": 8.0,
+"method": "grass_night"
+},
+{
+"species": "smeargle",
+"level": [
+50,
+52
+],
+"weight": 2.0,
+"method": "grass_night"
+},
+{
+"species": "magikarp",
+"level": [
+2,
+4
+],
+"weight": 70.0,
+"method": "old_rod"
+},
+{
+"species": "horsea",
+"level": [
+2,
+4
+],
+"weight": 30.0,
+"method": "old_rod"
+},
+{
+"species": "qwilfish",
+"level": [
+27,
+29
+],
+"weight": 60.0,
+"method": "good_rod"
+},
+{
+"species": "seadra",
+"level": [
+27,
+29
+],
+"weight": 20.0,
+"method": "good_rod"
+},
+{
+"species": "wailmer",
+"level": [
+27,
+29
+],
+"weight": 20.0,
+"method": "good_rod"
+},
+{
+"species": "crawdaunt",
+"level": [
+53,
+55
+],
+"weight": 40.0,
+"method": "super_rod"
+},
+{
+"species": "seaking",
+"level": [
+53,
+55
+],
+"weight": 40.0,
+"method": "super_rod"
+},
+{
+"species": "basculin",
+"level": [
+53,
+55
+],
+"weight": 15.0,
+"method": "super_rod"
+},
+{
+"species": "relicanth",
+"level": [
+53,
+55
+],
+"weight": 5.0,
+"method": "super_rod"
+},
+{
+"species": "lumineon",
+"level": [
+56,
+58
+],
+"weight": 60.0,
+"method": "surfing"
+},
+{
+"species": "floatzel",
+"level": [
+56,
+58
+],
+"weight": 30.0,
+"method": "surfing"
+},
+{
+"species": "relicanth",
+"level": [
+56,
+58
+],
+"weight": 5.0,
+"method": "surfing"
+},
+{
+"species": "golduck",
+"level": [
+56,
+58
+],
+"weight": 4.0,
+"method": "surfing"
+},
+{
+"species": "milotic",
+"level": [
+56,
+58
+],
+"weight": 1.0,
+"method": "surfing"
+}
+]
+},
+{
+"name": "SAFARI FAR-WEST (ZONE 5)",
+"before_trainer": 81,
+"encounters": [
+{
+"species": "hydrapple",
+"level": [
+50,
+52
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "carnivine",
+"level": [
+50,
+52
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "chatot",
+"level": [
+50,
+52
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "munchlax",
+"level": [
+50,
+52
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "eiscue",
+"level": [
+50,
+52
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "sirfetchd",
+"level": [
+50,
+52
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "eevee",
+"level": [
+50,
+52
+],
+"weight": 8.0,
+"method": "grass_day"
+},
+{
+"species": "floetteeternal",
+"level": [
+50,
+52
+],
+"weight": 2.0,
+"method": "grass_day"
+},
+{
+"species": "hydrapple",
+"level": [
+50,
+52
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "carnivine",
+"level": [
+50,
+52
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "chatot",
+"level": [
+50,
+52
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "munchlax",
+"level": [
+50,
+52
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "eiscue",
+"level": [
+50,
+52
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "sirfetchd",
+"level": [
+50,
+52
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "eevee",
+"level": [
+50,
+52
+],
+"weight": 8.0,
+"method": "grass_night"
+},
+{
+"species": "floetteeternal",
+"level": [
+50,
+52
+],
+"weight": 2.0,
+"method": "grass_night"
+},
+{
+"species": "magikarp",
+"level": [
+2,
+4
+],
+"weight": 70.0,
+"method": "old_rod"
+},
+{
+"species": "horsea",
+"level": [
+2,
+4
+],
+"weight": 30.0,
+"method": "old_rod"
+},
+{
+"species": "qwilfish",
+"level": [
+27,
+29
+],
+"weight": 60.0,
+"method": "good_rod"
+},
+{
+"species": "seadra",
+"level": [
+27,
+29
+],
+"weight": 20.0,
+"method": "good_rod"
+},
+{
+"species": "wailmer",
+"level": [
+27,
+29
+],
+"weight": 20.0,
+"method": "good_rod"
+},
+{
+"species": "crawdaunt",
+"level": [
+53,
+55
+],
+"weight": 40.0,
+"method": "super_rod"
+},
+{
+"species": "seaking",
+"level": [
+53,
+55
+],
+"weight": 40.0,
+"method": "super_rod"
+},
+{
+"species": "basculin",
+"level": [
+53,
+55
+],
+"weight": 15.0,
+"method": "super_rod"
+},
+{
+"species": "relicanth",
+"level": [
+53,
+55
+],
+"weight": 5.0,
+"method": "super_rod"
+},
+{
+"species": "lapras",
+"level": [
+56,
+58
+],
+"weight": 60.0,
+"method": "surfing"
+},
+{
+"species": "floatzel",
+"level": [
+56,
+58
+],
+"weight": 30.0,
+"method": "surfing"
+},
+{
+"species": "relicanth",
+"level": [
+56,
+58
+],
+"weight": 5.0,
+"method": "surfing"
+},
+{
+"species": "golduck",
+"level": [
+56,
+58
+],
+"weight": 4.0,
+"method": "surfing"
+},
+{
+"species": "milotic",
+"level": [
+56,
+58
+],
+"weight": 1.0,
+"method": "surfing"
+}
+]
+},
+{
+"name": "ROUTE 19",
+"before_trainer": 81,
+"encounters": [
+{
+"species": "clamperl",
+"level": [
+2,
+4
+],
+"weight": 70.0,
+"method": "old_rod"
+},
+{
+"species": "horsea",
+"level": [
+2,
+4
+],
+"weight": 30.0,
+"method": "old_rod"
+},
+{
+"species": "shellder",
+"level": [
+27,
+29
+],
+"weight": 60.0,
+"method": "good_rod"
+},
+{
+"species": "slowpoke",
+"level": [
+27,
+29
+],
+"weight": 40.0,
+"method": "good_rod"
+},
+{
+"species": "seadra",
+"level": [
+53,
+55
+],
+"weight": 40.0,
+"method": "super_rod"
+},
+{
+"species": "huntail",
+"level": [
+53,
+55
+],
+"weight": 40.0,
+"method": "super_rod"
+},
+{
+"species": "gorebyss",
+"level": [
+53,
+55
+],
+"weight": 15.0,
+"method": "super_rod"
+},
+{
+"species": "mantine",
+"level": [
+53,
+55
+],
+"weight": 5.0,
+"method": "super_rod"
+},
+{
+"species": "lumineon",
+"level": [
+56,
+58
+],
+"weight": 60.0,
+"method": "surfing"
+},
+{
+"species": "jellicent",
+"level": [
+56,
+58
+],
+"weight": 30.0,
+"method": "surfing"
+},
+{
+"species": "basculinbluestriped",
+"level": [
+56,
+58
+],
+"weight": 5.0,
+"method": "surfing"
+},
+{
+"species": "clawitzer",
+"level": [
+56,
+58
+],
+"weight": 5.0,
+"method": "surfing"
+}
+]
+},
+{
+"name": "ROUTE 20",
+"before_trainer": 81,
+"encounters": [
+{
+"species": "magikarp",
+"level": [
+2,
+4
+],
+"weight": 70.0,
+"method": "old_rod"
+},
+{
+"species": "chinchou",
+"level": [
+2,
+4
+],
+"weight": 30.0,
+"method": "old_rod"
+},
+{
+"species": "wailmer",
+"level": [
+27,
+29
+],
+"weight": 60.0,
+"method": "good_rod"
+},
+{
+"species": "clauncher",
+"level": [
+27,
+29
+],
+"weight": 20.0,
+"method": "good_rod"
+},
+{
+"species": "corsolagalar",
+"level": [
+27,
+29
+],
+"weight": 20.0,
+"method": "good_rod"
+},
+{
+"species": "seadra",
+"level": [
+53,
+55
+],
+"weight": 40.0,
+"method": "super_rod"
+},
+{
+"species": "basculinbluestriped",
+"level": [
+53,
+55
+],
+"weight": 40.0,
+"method": "super_rod"
+},
+{
+"species": "clawitzer",
+"level": [
+53,
+55
+],
+"weight": 15.0,
+"method": "super_rod"
+},
+{
+"species": "bruxish",
+"level": [
+53,
+55
+],
+"weight": 5.0,
+"method": "super_rod"
+},
+{
+"species": "tentacruel",
+"level": [
+56,
+58
+],
+"weight": 60.0,
+"method": "surfing"
+},
+{
+"species": "sharpedo",
+"level": [
+56,
+58
+],
+"weight": 30.0,
+"method": "surfing"
+},
+{
+"species": "wailord",
+"level": [
+56,
+58
+],
+"weight": 5.0,
+"method": "surfing"
+},
+{
+"species": "lanturn",
+"level": [
+56,
+58
+],
+"weight": 5.0,
+"method": "surfing"
+}
+]
+},
+{
+"name": "SEAFOAM 1F",
+"before_trainer": 81,
+"encounters": [
+{
+"species": "piloswine",
+"level": [
+62,
+64
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "snorunt",
+"level": [
+62,
+64
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "beartic",
+"level": [
+62,
+64
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "slowbro",
+"level": [
+62,
+64
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "golbat",
+"level": [
+62,
+64
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "avalugg",
+"level": [
+62,
+64
+],
+"weight": 8.0,
+"method": "grass_day"
+},
+{
+"species": "jynx",
+"level": [
+62,
+64
+],
+"weight": 2.0,
+"method": "grass_day"
+},
+{
+"species": "sandslashalola",
+"level": [
+62,
+64
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "snorunt",
+"level": [
+62,
+64
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "beartic",
+"level": [
+62,
+64
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "walrein",
+"level": [
+62,
+64
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "golbat",
+"level": [
+62,
+64
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "avalugg",
+"level": [
+62,
+64
+],
+"weight": 8.0,
+"method": "grass_night"
+},
+{
+"species": "jynx",
+"level": [
+62,
+64
+],
+"weight": 2.0,
+"method": "grass_night"
+}
+]
+},
+{
+"name": "SEAFOAM B1F",
+"before_trainer": 81,
+"encounters": [
+{
+"species": "piloswine",
+"level": [
+62,
+64
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "darmanitangalar",
+"level": [
+62,
+64
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "vanilluxe",
+"level": [
+62,
+64
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "slowking",
+"level": [
+62,
+64
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "golbat",
+"level": [
+62,
+64
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "cryogonal",
+"level": [
+62,
+64
+],
+"weight": 8.0,
+"method": "grass_day"
+},
+{
+"species": "delibird",
+"level": [
+62,
+64
+],
+"weight": 2.0,
+"method": "grass_day"
+},
+{
+"species": "sandslashalola",
+"level": [
+62,
+64
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "darmanitangalar",
+"level": [
+62,
+64
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "vanilluxe",
+"level": [
+62,
+64
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "golduck",
+"level": [
+62,
+64
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "golbat",
+"level": [
+62,
+64
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "cryogonal",
+"level": [
+62,
+64
+],
+"weight": 8.0,
+"method": "grass_night"
+},
+{
+"species": "delibird",
+"level": [
+62,
+64
+],
+"weight": 2.0,
+"method": "grass_night"
+}
+]
+},
+{
+"name": "SEAFOAM B2F",
+"before_trainer": 81,
+"encounters": [
+{
+"species": "abomasnow",
+"level": [
+62,
+64
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "snover",
+"level": [
+62,
+64
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "ninetalesalola",
+"level": [
+62,
+64
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "crawdaunt",
+"level": [
+62,
+64
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "golbat",
+"level": [
+62,
+64
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "sneasel",
+"level": [
+62,
+64
+],
+"weight": 8.0,
+"method": "grass_day"
+},
+{
+"species": "delibird",
+"level": [
+62,
+64
+],
+"weight": 2.0,
+"method": "grass_day"
+},
+{
+"species": "abomasnow",
+"level": [
+62,
+64
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "snorunt",
+"level": [
+62,
+64
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "ninetalesalola",
+"level": [
+62,
+64
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "kingler",
+"level": [
+62,
+64
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "golbat",
+"level": [
+62,
+64
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "sneasel",
+"level": [
+62,
+64
+],
+"weight": 8.0,
+"method": "grass_night"
+},
+{
+"species": "delibird",
+"level": [
+62,
+64
+],
+"weight": 2.0,
+"method": "grass_night"
+},
+{
+"species": "magikarp",
+"level": [
+2,
+4
+],
+"weight": 70.0,
+"method": "old_rod"
+},
+{
+"species": "goldeen",
+"level": [
+2,
+4
+],
+"weight": 30.0,
+"method": "old_rod"
+},
+{
+"species": "spheal",
+"level": [
+27,
+29
+],
+"weight": 60.0,
+"method": "good_rod"
+},
+{
+"species": "mareanie",
+"level": [
+27,
+29
+],
+"weight": 20.0,
+"method": "good_rod"
+},
+{
+"species": "krabby",
+"level": [
+27,
+29
+],
+"weight": 20.0,
+"method": "good_rod"
+},
+{
+"species": "seadra",
+"level": [
+53,
+55
+],
+"weight": 80.0,
+"method": "super_rod"
+},
+{
+"species": "gyarados",
+"level": [
+53,
+55
+],
+"weight": 15.0,
+"method": "super_rod"
+},
+{
+"species": "crawdaunt",
+"level": [
+53,
+55
+],
+"weight": 5.0,
+"method": "super_rod"
+},
+{
+"species": "dewgong",
+"level": [
+56,
+58
+],
+"weight": 60.0,
+"method": "surfing"
+},
+{
+"species": "walrein",
+"level": [
+56,
+58
+],
+"weight": 30.0,
+"method": "surfing"
+},
+{
+"species": "crawdaunt",
+"level": [
+56,
+58
+],
+"weight": 10.0,
+"method": "surfing"
+}
+]
+},
+{
+"name": "SEAFOAM B3F",
+"before_trainer": 81,
+"encounters": [
+{
+"species": "piloswine",
+"level": [
+62,
+64
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "darmanitangalar",
+"level": [
+62,
+64
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "ninetalesalola",
+"level": [
+62,
+64
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "dewgong",
+"level": [
+62,
+64
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "golbat",
+"level": [
+62,
+64
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "frosmoth",
+"level": [
+62,
+64
+],
+"weight": 8.0,
+"method": "grass_day"
+},
+{
+"species": "jynx",
+"level": [
+62,
+64
+],
+"weight": 2.0,
+"method": "grass_day"
+},
+{
+"species": "sandslashalola",
+"level": [
+62,
+64
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "darmanitangalar",
+"level": [
+62,
+64
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "ninetalesalola",
+"level": [
+62,
+64
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "golduck",
+"level": [
+62,
+64
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "golbat",
+"level": [
+62,
+64
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "frosmoth",
+"level": [
+62,
+64
+],
+"weight": 8.0,
+"method": "grass_night"
+},
+{
+"species": "jynx",
+"level": [
+62,
+64
+],
+"weight": 2.0,
+"method": "grass_night"
+}
+]
+},
+{
+"name": "SEAFOAM B4F",
+"before_trainer": 81,
+"encounters": [
+{
+"species": "piloswine",
+"level": [
+62,
+64
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "abomasnow",
+"level": [
+62,
+64
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "ninetalesalola",
+"level": [
+62,
+64
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "dewgong",
+"level": [
+62,
+64
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "crawdaunt",
+"level": [
+62,
+64
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "golbat",
+"level": [
+62,
+64
+],
+"weight": 8.0,
+"method": "grass_day"
+},
+{
+"species": "jynx",
+"level": [
+62,
+64
+],
+"weight": 2.0,
+"method": "grass_day"
+},
+{
+"species": "piloswine",
+"level": [
+62,
+64
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "abomasnow",
+"level": [
+62,
+64
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "ninetalesalola",
+"level": [
+62,
+64
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "dewgong",
+"level": [
+62,
+64
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "crawdaunt",
+"level": [
+62,
+64
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "golbat",
+"level": [
+62,
+64
+],
+"weight": 8.0,
+"method": "grass_night"
+},
+{
+"species": "jynx",
+"level": [
+62,
+64
+],
+"weight": 2.0,
+"method": "grass_night"
+}
+]
+},
+{
+"name": "SEAFOAM B3F-B4F",
+"before_trainer": 81,
+"encounters": [
+{
+"species": "magikarp",
+"level": [
+2,
+4
+],
+"weight": 70.0,
+"method": "old_rod"
+},
+{
+"species": "remoraid",
+"level": [
+2,
+4
+],
+"weight": 30.0,
+"method": "old_rod"
+},
+{
+"species": "spheal",
+"level": [
+27,
+29
+],
+"weight": 60.0,
+"method": "good_rod"
+},
+{
+"species": "shellder",
+"level": [
+27,
+29
+],
+"weight": 20.0,
+"method": "good_rod"
+},
+{
+"species": "carvanha",
+"level": [
+27,
+29
+],
+"weight": 20.0,
+"method": "good_rod"
+},
+{
+"species": "seadra",
+"level": [
+53,
+55
+],
+"weight": 80.0,
+"method": "super_rod"
+},
+{
+"species": "gyarados",
+"level": [
+53,
+55
+],
+"weight": 15.0,
+"method": "super_rod"
+},
+{
+"species": "grapploct",
+"level": [
+53,
+55
+],
+"weight": 5.0,
+"method": "super_rod"
+},
+{
+"species": "golduck",
+"level": [
+56,
+58
+],
+"weight": 60.0,
+"method": "surfing"
+},
+{
+"species": "slowbro",
+"level": [
+56,
+58
+],
+"weight": 30.0,
+"method": "surfing"
+},
+{
+"species": "sharpedo",
+"level": [
+56,
+58
+],
+"weight": 10.0,
+"method": "surfing"
+}
+]
+},
+{
+"name": "CINNABAR ISLAND",
+"before_trainer": 81,
+"encounters": [
+{
+"species": "magikarp",
+"level": [
+2,
+4
+],
+"weight": 70.0,
+"method": "old_rod"
+},
+{
+"species": "corsola",
+"level": [
+2,
+4
+],
+"weight": 30.0,
+"method": "old_rod"
+},
+{
+"species": "krabby",
+"level": [
+27,
+29
+],
+"weight": 60.0,
+"method": "good_rod"
+},
+{
+"species": "qwilfish",
+"level": [
+27,
+29
+],
+"weight": 20.0,
+"method": "good_rod"
+},
+{
+"species": "feebas",
+"level": [
+27,
+29
+],
+"weight": 20.0,
+"method": "good_rod"
+},
+{
+"species": "octillery",
+"level": [
+53,
+55
+],
+"weight": 40.0,
+"method": "super_rod"
+},
+{
+"species": "lumineon",
+"level": [
+53,
+55
+],
+"weight": 40.0,
+"method": "super_rod"
+},
+{
+"species": "sharpedo",
+"level": [
+53,
+55
+],
+"weight": 15.0,
+"method": "super_rod"
+},
+{
+"species": "dhelmise",
+"level": [
+53,
+55
+],
+"weight": 5.0,
+"method": "super_rod"
+},
+{
+"species": "tentacruel",
+"level": [
+56,
+58
+],
+"weight": 60.0,
+"method": "surfing"
+},
+{
+"species": "mantine",
+"level": [
+56,
+58
+],
+"weight": 35.0,
+"method": "surfing"
+},
+{
+"species": "cramorant",
+"level": [
+56,
+58
+],
+"weight": 5.0,
+"method": "surfing"
+}
+]
+},
+{
+"name": "MANSION 1F",
+"before_trainer": 81,
+"encounters": [
+{
+"species": "raticate",
+"level": [
+63,
+65
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "audino",
+"level": [
+63,
+65
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "muk",
+"level": [
+63,
+65
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "weezing",
+"level": [
+63,
+65
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "liepard",
+"level": [
+63,
+65
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "arcanine",
+"level": [
+63,
+65
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "sableye",
+"level": [
+63,
+65
+],
+"weight": 8.0,
+"method": "grass_day"
+},
+{
+"species": "chimecho",
+"level": [
+63,
+65
+],
+"weight": 2.0,
+"method": "grass_day"
+},
+{
+"species": "raticatealola",
+"level": [
+63,
+65
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "audino",
+"level": [
+63,
+65
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "mukalola",
+"level": [
+63,
+65
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "weezinggalar",
+"level": [
+63,
+65
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "liepard",
+"level": [
+63,
+65
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "ninetales",
+"level": [
+63,
+65
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "sableye",
+"level": [
+63,
+65
+],
+"weight": 8.0,
+"method": "grass_night"
+},
+{
+"species": "chimecho",
+"level": [
+63,
+65
+],
+"weight": 2.0,
+"method": "grass_night"
+}
+]
+},
+{
+"name": "MANSION 2F",
+"before_trainer": 81,
+"encounters": [
+{
+"species": "gumshoos",
+"level": [
+63,
+65
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "garbodor",
+"level": [
+63,
+65
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "weezing",
+"level": [
+63,
+65
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "swalot",
+"level": [
+63,
+65
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "heatmor",
+"level": [
+63,
+65
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "salazzle",
+"level": [
+63,
+65
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "houndoom",
+"level": [
+63,
+65
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "banette",
+"level": [
+63,
+65
+],
+"weight": 8.0,
+"method": "grass_day"
+},
+{
+"species": "chimecho",
+"level": [
+63,
+65
+],
+"weight": 2.0,
+"method": "grass_day"
+},
+{
+"species": "obstagoon",
+"level": [
+63,
+65
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "garbodor",
+"level": [
+63,
+65
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "weezinggalar",
+"level": [
+63,
+65
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "swalot",
+"level": [
+63,
+65
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "heatmor",
+"level": [
+63,
+65
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "salazzle",
+"level": [
+63,
+65
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "ninetales",
+"level": [
+63,
+65
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "banette",
+"level": [
+63,
+65
+],
+"weight": 8.0,
+"method": "grass_night"
+},
+{
+"species": "chimecho",
+"level": [
+63,
+65
+],
+"weight": 2.0,
+"method": "grass_night"
+}
+]
+},
+{
+"name": "MANSION 3F",
+"before_trainer": 81,
+"encounters": [
+{
+"species": "bewear",
+"level": [
+63,
+65
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "seviper",
+"level": [
+63,
+65
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "ariados",
+"level": [
+63,
+65
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "rapidash",
+"level": [
+63,
+65
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "skuntank",
+"level": [
+63,
+65
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "armarouge",
+"level": [
+63,
+65
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "krookodile",
+"level": [
+63,
+65
+],
+"weight": 8.0,
+"method": "grass_day"
+},
+{
+"species": "chimecho",
+"level": [
+63,
+65
+],
+"weight": 2.0,
+"method": "grass_day"
+},
+{
+"species": "komala",
+"level": [
+63,
+65
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "seviper",
+"level": [
+63,
+65
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "ariados",
+"level": [
+63,
+65
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "rapidashgalar",
+"level": [
+63,
+65
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "skuntank",
+"level": [
+63,
+65
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "ceruledge",
+"level": [
+63,
+65
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "krookodile",
+"level": [
+63,
+65
+],
+"weight": 8.0,
+"method": "grass_night"
+},
+{
+"species": "chimecho",
+"level": [
+63,
+65
+],
+"weight": 2.0,
+"method": "grass_night"
+}
+]
+},
+{
+"name": "MANSION B1F",
+"before_trainer": 81,
+"encounters": [
+{
+"species": "raticate",
+"level": [
+63,
+65
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "garbodor",
+"level": [
+63,
+65
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "ariados",
+"level": [
+63,
+65
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "magmar",
+"level": [
+63,
+65
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "mightyena",
+"level": [
+63,
+65
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "arcanine",
+"level": [
+63,
+65
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "banette",
+"level": [
+63,
+65
+],
+"weight": 8.0,
+"method": "grass_day"
+},
+{
+"species": "chimecho",
+"level": [
+63,
+65
+],
+"weight": 2.0,
+"method": "grass_day"
+},
+{
+"species": "raticatealola",
+"level": [
+63,
+65
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "garbodor",
+"level": [
+63,
+65
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "ariados",
+"level": [
+63,
+65
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "magmar",
+"level": [
+63,
+65
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "mightyena",
+"level": [
+63,
+65
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "ninetales",
+"level": [
+63,
+65
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "banette",
+"level": [
+63,
+65
+],
+"weight": 8.0,
+"method": "grass_night"
+},
+{
+"species": "chimecho",
+"level": [
+63,
+65
+],
+"weight": 2.0,
+"method": "grass_night"
+}
+]
+},
+{
+"name": "ROUTE 21A",
+"before_trainer": 81,
+"encounters": [
+{
+"species": "wooper",
+"level": [
+4,
+6
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "lechonk",
+"level": [
+4,
+6
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "wiglett",
+"level": [
+4,
+6
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "dwebble",
+"level": [
+4,
+6
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "snubbull",
+"level": [
+4,
+6
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "wingull",
+"level": [
+4,
+6
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "fidough",
+"level": [
+4,
+6
+],
+"weight": 8.0,
+"method": "grass_day"
+},
+{
+"species": "capsakid",
+"level": [
+4,
+6
+],
+"weight": 2.0,
+"method": "grass_day"
+},
+{
+"species": "wooperpaldea",
+"level": [
+4,
+6
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "lechonk",
+"level": [
+4,
+6
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "wiglett",
+"level": [
+4,
+6
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "dwebble",
+"level": [
+4,
+6
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "snubbull",
+"level": [
+4,
+6
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "wingull",
+"level": [
+4,
+6
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "maschiff",
+"level": [
+4,
+6
+],
+"weight": 8.0,
+"method": "grass_night"
+},
+{
+"species": "lotad",
+"level": [
+4,
+6
+],
+"weight": 2.0,
+"method": "grass_night"
+},
+{
+"species": "magikarp",
+"level": [
+2,
+4
+],
+"weight": 70.0,
+"method": "old_rod"
+},
+{
+"species": "shellder",
+"level": [
+2,
+4
+],
+"weight": 30.0,
+"method": "old_rod"
+},
+{
+"species": "krabby",
+"level": [
+27,
+29
+],
+"weight": 60.0,
+"method": "good_rod"
+},
+{
+"species": "qwilfish",
+"level": [
+27,
+29
+],
+"weight": 20.0,
+"method": "good_rod"
+},
+{
+"species": "corsolagalar",
+"level": [
+27,
+29
+],
+"weight": 20.0,
+"method": "good_rod"
+},
+{
+"species": "octillery",
+"level": [
+53,
+55
+],
+"weight": 40.0,
+"method": "super_rod"
+},
+{
+"species": "lumineon",
+"level": [
+53,
+55
+],
+"weight": 40.0,
+"method": "super_rod"
+},
+{
+"species": "kingler",
+"level": [
+53,
+55
+],
+"weight": 15.0,
+"method": "super_rod"
+},
+{
+"species": "relicanth",
+"level": [
+53,
+55
+],
+"weight": 5.0,
+"method": "super_rod"
+},
+{
+"species": "tentacruel",
+"level": [
+56,
+58
+],
+"weight": 60.0,
+"method": "surfing"
+},
+{
+"species": "barraskewda",
+"level": [
+56,
+58
+],
+"weight": 30.0,
+"method": "surfing"
+},
+{
+"species": "lumineon",
+"level": [
+56,
+58
+],
+"weight": 5.0,
+"method": "surfing"
+},
+{
+"species": "cramorant",
+"level": [
+56,
+58
+],
+"weight": 5.0,
+"method": "surfing"
+}
+]
+},
+{
+"name": "ROUTE 21B",
+"before_trainer": 81,
+"encounters": [
+{
+"species": "magikarp",
+"level": [
+2,
+4
+],
+"weight": 70.0,
+"method": "old_rod"
+},
+{
+"species": "shellder",
+"level": [
+2,
+4
+],
+"weight": 30.0,
+"method": "old_rod"
+},
+{
+"species": "krabby",
+"level": [
+27,
+29
+],
+"weight": 60.0,
+"method": "good_rod"
+},
+{
+"species": "qwilfish",
+"level": [
+27,
+29
+],
+"weight": 20.0,
+"method": "good_rod"
+},
+{
+"species": "corsola",
+"level": [
+27,
+29
+],
+"weight": 20.0,
+"method": "good_rod"
+},
+{
+"species": "octillery",
+"level": [
+53,
+55
+],
+"weight": 40.0,
+"method": "super_rod"
+},
+{
+"species": "lumineon",
+"level": [
+53,
+55
+],
+"weight": 40.0,
+"method": "super_rod"
+},
+{
+"species": "sharpedo",
+"level": [
+53,
+55
+],
+"weight": 15.0,
+"method": "super_rod"
+},
+{
+"species": "relicanth",
+"level": [
+53,
+55
+],
+"weight": 5.0,
+"method": "super_rod"
+},
+{
+"species": "tentacruel",
+"level": [
+56,
+58
+],
+"weight": 60.0,
+"method": "surfing"
+},
+{
+"species": "mantine",
+"level": [
+56,
+58
+],
+"weight": 35.0,
+"method": "surfing"
+},
+{
+"species": "jellicent",
+"level": [
+56,
+58
+],
+"weight": 5.0,
+"method": "surfing"
+}
+]
+},
+{
+"name": "POWER PLANT",
+"before_trainer": 81,
+"encounters": [
+{
+"species": "magneton",
+"level": [
+63,
+65
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "electrode",
+"level": [
+63,
+65
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "zebstrika",
+"level": [
+63,
+65
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "eelektross",
+"level": [
+63,
+65
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "ampharos",
+"level": [
+63,
+65
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "dedenne",
+"level": [
+63,
+65
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "electabuzz",
+"level": [
+63,
+65
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "magneton",
+"level": [
+63,
+65
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "electrode",
+"level": [
+63,
+65
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "manectric",
+"level": [
+63,
+65
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "vikavolt",
+"level": [
+63,
+65
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "ampharos",
+"level": [
+63,
+65
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "togedemaru",
+"level": [
+63,
+65
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "electabuzz",
+"level": [
+63,
+65
+],
+"weight": 10.0,
+"method": "grass_night"
+}
+]
+},
+{
+"name": "ROUTE 23",
+"before_trainer": 91,
+"encounters": [
+{
+"species": "primeape",
+"level": [
+33,
+35
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "fearow",
+"level": [
+33,
+35
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "simisage",
+"level": [
+33,
+35
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "simisear",
+"level": [
+33,
+35
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "simipour",
+"level": [
+33,
+35
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "seviper",
+"level": [
+33,
+35
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "golbat",
+"level": [
+33,
+35
+],
+"weight": 8.0,
+"method": "grass_day"
+},
+{
+"species": "staraptor",
+"level": [
+33,
+35
+],
+"weight": 2.0,
+"method": "grass_day"
+},
+{
+"species": "primeape",
+"level": [
+33,
+35
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "fearow",
+"level": [
+33,
+35
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "simisage",
+"level": [
+33,
+35
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "simisear",
+"level": [
+33,
+35
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "simipour",
+"level": [
+33,
+35
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "seviper",
+"level": [
+33,
+35
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "golbat",
+"level": [
+33,
+35
+],
+"weight": 8.0,
+"method": "grass_night"
+},
+{
+"species": "staraptor",
+"level": [
+33,
+35
+],
+"weight": 2.0,
+"method": "grass_night"
+},
+{
+"species": "magikarp",
+"level": [
+2,
+4
+],
+"weight": 100.0,
+"method": "old_rod"
+},
+{
+"species": "poliwag",
+"level": [
+27,
+29
+],
+"weight": 60.0,
+"method": "good_rod"
+},
+{
+"species": "goldeen",
+"level": [
+27,
+29
+],
+"weight": 20.0,
+"method": "good_rod"
+},
+{
+"species": "magikarp",
+"level": [
+27,
+29
+],
+"weight": 20.0,
+"method": "good_rod"
+},
+{
+"species": "poliwag",
+"level": [
+53,
+55
+],
+"weight": 40.0,
+"method": "super_rod"
+},
+{
+"species": "psyduck",
+"level": [
+53,
+55
+],
+"weight": 40.0,
+"method": "super_rod"
+},
+{
+"species": "poliwhirl",
+"level": [
+53,
+55
+],
+"weight": 15.0,
+"method": "super_rod"
+},
+{
+"species": "gyarados",
+"level": [
+53,
+55
+],
+"weight": 5.0,
+"method": "super_rod"
+},
+{
+"species": "psyduck",
+"level": [
+56,
+58
+],
+"weight": 100.0,
+"method": "surfing"
+}
+]
+},
+{
+"name": "VICTORY ROAD 1F",
+"before_trainer": 91,
+"encounters": [
+{
+"species": "ironvaliant",
+"level": [
+80,
+82
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "metagross",
+"level": [
+80,
+82
+],
+"weight": 21.0,
+"method": "grass_day"
+},
+{
+"species": "goodra",
+"level": [
+80,
+82
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "steelix",
+"level": [
+80,
+82
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "audino",
+"level": [
+80,
+82
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "salamence",
+"level": [
+80,
+82
+],
+"weight": 15.0,
+"method": "grass_day"
+},
+{
+"species": "volcarona",
+"level": [
+80,
+82
+],
+"weight": 5.0,
+"method": "grass_day"
+},
+{
+"species": "aegislash",
+"level": [
+80,
+82
+],
+"weight": 5.0,
+"method": "grass_day"
+},
+{
+"species": "marowak",
+"level": [
+80,
+82
+],
+"weight": 4.0,
+"method": "grass_day"
+},
+{
+"species": "fluttermane",
+"level": [
+80,
+82
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "metagross",
+"level": [
+80,
+82
+],
+"weight": 21.0,
+"method": "grass_night"
+},
+{
+"species": "goodrahisui",
+"level": [
+80,
+82
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "steelix",
+"level": [
+80,
+82
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "audino",
+"level": [
+80,
+82
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "salamence",
+"level": [
+80,
+82
+],
+"weight": 15.0,
+"method": "grass_night"
+},
+{
+"species": "volcarona",
+"level": [
+80,
+82
+],
+"weight": 5.0,
+"method": "grass_night"
+},
+{
+"species": "aegislash",
+"level": [
+80,
+82
+],
+"weight": 5.0,
+"method": "grass_night"
+},
+{
+"species": "marowakalola",
+"level": [
+80,
+82
+],
+"weight": 4.0,
+"method": "grass_night"
+}
+]
+},
+{
+"name": "VICTORY ROAD 2F",
+"before_trainer": 91,
+"encounters": [
+{
+"species": "baxcalibur",
+"level": [
+80,
+82
+],
+"weight": 21.0,
+"method": "grass_day"
+},
+{
+"species": "garchomp",
+"level": [
+80,
+82
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "tyranitar",
+"level": [
+80,
+82
+],
+"weight": 11.0,
+"method": "grass_day"
+},
+{
+"species": "machamp",
+"level": [
+80,
+82
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "medicham",
+"level": [
+80,
+82
+],
+"weight": 15.0,
+"method": "grass_day"
+},
+{
+"species": "lucario",
+"level": [
+80,
+82
+],
+"weight": 15.0,
+"method": "grass_day"
+},
+{
+"species": "kommoo",
+"level": [
+80,
+82
+],
+"weight": 8.0,
+"method": "grass_day"
+},
+{
+"species": "baxcalibur",
+"level": [
+80,
+82
+],
+"weight": 21.0,
+"method": "grass_night"
+},
+{
+"species": "garchomp",
+"level": [
+80,
+82
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "tyranitar",
+"level": [
+80,
+82
+],
+"weight": 11.0,
+"method": "grass_night"
+},
+{
+"species": "machamp",
+"level": [
+80,
+82
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "medicham",
+"level": [
+80,
+82
+],
+"weight": 15.0,
+"method": "grass_night"
+},
+{
+"species": "lucario",
+"level": [
+80,
+82
+],
+"weight": 15.0,
+"method": "grass_night"
+},
+{
+"species": "kommoo",
+"level": [
+80,
+82
+],
+"weight": 8.0,
+"method": "grass_night"
+}
+]
+},
+{
+"name": "VICTORY ROAD 3F",
+"before_trainer": 91,
+"encounters": [
+{
+"species": "dragonite",
+"level": [
+80,
+82
+],
+"weight": 21.0,
+"method": "grass_day"
+},
+{
+"species": "ironbundle",
+"level": [
+80,
+82
+],
+"weight": 21.0,
+"method": "grass_day"
+},
+{
+"species": "dragapult",
+"level": [
+80,
+82
+],
+"weight": 14.0,
+"method": "grass_day"
+},
+{
+"species": "mawile",
+"level": [
+80,
+82
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "toxtricity",
+"level": [
+80,
+82
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "scizor",
+"level": [
+80,
+82
+],
+"weight": 5.0,
+"method": "grass_day"
+},
+{
+"species": "aerodactyl",
+"level": [
+80,
+82
+],
+"weight": 9.0,
+"method": "grass_day"
+},
+{
+"species": "dragonite",
+"level": [
+80,
+82
+],
+"weight": 21.0,
+"method": "grass_night"
+},
+{
+"species": "roaringmoon",
+"level": [
+80,
+82
+],
+"weight": 21.0,
+"method": "grass_night"
+},
+{
+"species": "dragapult",
+"level": [
+80,
+82
+],
+"weight": 14.0,
+"method": "grass_night"
+},
+{
+"species": "mawile",
+"level": [
+80,
+82
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "toxtricity",
+"level": [
+80,
+82
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "scizor",
+"level": [
+80,
+82
+],
+"weight": 5.0,
+"method": "grass_night"
+},
+{
+"species": "aerodactyl",
+"level": [
+80,
+82
+],
+"weight": 9.0,
+"method": "grass_night"
+}
+]
+},
+{
+"name": "CERULEAN CAVE 1F",
+"before_trainer": 91,
+"encounters": [
+{
+"species": "parasect",
+"level": [
+68,
+70
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "golbat",
+"level": [
+68,
+70
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "machamp",
+"level": [
+68,
+70
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "magneton",
+"level": [
+68,
+70
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "seismitoad",
+"level": [
+68,
+70
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "duraludon",
+"level": [
+68,
+70
+],
+"weight": 8.0,
+"method": "grass_day"
+},
+{
+"species": "typenull",
+"level": [
+68,
+70
+],
+"weight": 2.0,
+"method": "grass_day"
+},
+{
+"species": "parasect",
+"level": [
+68,
+70
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "golbat",
+"level": [
+68,
+70
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "conkeldurr",
+"level": [
+68,
+70
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "magneton",
+"level": [
+68,
+70
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "seismitoad",
+"level": [
+68,
+70
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "duraludon",
+"level": [
+68,
+70
+],
+"weight": 8.0,
+"method": "grass_night"
+},
+{
+"species": "typenull",
+"level": [
+68,
+70
+],
+"weight": 2.0,
+"method": "grass_night"
+},
+{
+"species": "magikarp",
+"level": [
+2,
+4
+],
+"weight": 70.0,
+"method": "old_rod"
+},
+{
+"species": "staryu",
+"level": [
+2,
+4
+],
+"weight": 30.0,
+"method": "old_rod"
+},
+{
+"species": "carvanha",
+"level": [
+27,
+29
+],
+"weight": 60.0,
+"method": "good_rod"
+},
+{
+"species": "pyukumuku",
+"level": [
+27,
+29
+],
+"weight": 20.0,
+"method": "good_rod"
+},
+{
+"species": "krabby",
+"level": [
+27,
+29
+],
+"weight": 20.0,
+"method": "good_rod"
+},
+{
+"species": "seismitoad",
+"level": [
+53,
+55
+],
+"weight": 40.0,
+"method": "super_rod"
+},
+{
+"species": "poliwhirl",
+"level": [
+53,
+55
+],
+"weight": 40.0,
+"method": "super_rod"
+},
+{
+"species": "crawdaunt",
+"level": [
+53,
+55
+],
+"weight": 20.0,
+"method": "super_rod"
+},
+{
+"species": "seismitoad",
+"level": [
+56,
+58
+],
+"weight": 60.0,
+"method": "surfing"
+},
+{
+"species": "golduck",
+"level": [
+56,
+58
+],
+"weight": 30.0,
+"method": "surfing"
+},
+{
+"species": "crawdaunt",
+"level": [
+56,
+58
+],
+"weight": 5.0,
+"method": "surfing"
+},
+{
+"species": "kingler",
+"level": [
+56,
+58
+],
+"weight": 5.0,
+"method": "surfing"
+}
+]
+},
+{
+"name": "CERULEAN CAVE 2F",
+"before_trainer": 98,
+"encounters": [
+{
+"species": "brutebonnet",
+"level": [
+68,
+70
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "greattusk",
+"level": [
+68,
+70
+],
+"weight": 30.0,
+"method": "grass_day"
+},
+{
+"species": "primeape",
+"level": [
+68,
+70
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "audino",
+"level": [
+68,
+70
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "alakazam",
+"level": [
+68,
+70
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "duraludon",
+"level": [
+68,
+70
+],
+"weight": 8.0,
+"method": "grass_day"
+},
+{
+"species": "typenull",
+"level": [
+68,
+70
+],
+"weight": 2.0,
+"method": "grass_day"
+},
+{
+"species": "brutebonnet",
+"level": [
+68,
+70
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "irontreads",
+"level": [
+68,
+70
+],
+"weight": 30.0,
+"method": "grass_night"
+},
+{
+"species": "pangoro",
+"level": [
+68,
+70
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "audino",
+"level": [
+68,
+70
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "reuniclus",
+"level": [
+68,
+70
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "duraludon",
+"level": [
+68,
+70
+],
+"weight": 8.0,
+"method": "grass_night"
+},
+{
+"species": "typenull",
+"level": [
+68,
+70
+],
+"weight": 2.0,
+"method": "grass_night"
+}
+]
+},
+{
+"name": "CERULEAN CAVE B1F",
+"before_trainer": 98,
+"encounters": [
+{
+"species": "irontreads",
+"level": [
+68,
+70
+],
+"weight": 30.0,
+"method": "grass_day"
+},
+{
+"species": "noivern",
+"level": [
+68,
+70
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "medicham",
+"level": [
+68,
+70
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "lopunny",
+"level": [
+68,
+70
+],
+"weight": 15.0,
+"method": "grass_day"
+},
+{
+"species": "gardevoir",
+"level": [
+68,
+70
+],
+"weight": 5.0,
+"method": "grass_day"
+},
+{
+"species": "excadrill",
+"level": [
+68,
+70
+],
+"weight": 8.0,
+"method": "grass_day"
+},
+{
+"species": "typenull",
+"level": [
+68,
+70
+],
+"weight": 2.0,
+"method": "grass_day"
+},
+{
+"species": "irontreads",
+"level": [
+68,
+70
+],
+"weight": 30.0,
+"method": "grass_night"
+},
+{
+"species": "noivern",
+"level": [
+68,
+70
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "toxicroak",
+"level": [
+68,
+70
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "lopunny",
+"level": [
+68,
+70
+],
+"weight": 15.0,
+"method": "grass_night"
+},
+{
+"species": "gardevoir",
+"level": [
+68,
+70
+],
+"weight": 5.0,
+"method": "grass_night"
+},
+{
+"species": "excadrill",
+"level": [
+68,
+70
+],
+"weight": 8.0,
+"method": "grass_night"
+},
+{
+"species": "typenull",
+"level": [
+68,
+70
+],
+"weight": 2.0,
+"method": "grass_night"
+},
+{
+"species": "feebas",
+"level": [
+2,
+4
+],
+"weight": 70.0,
+"method": "old_rod"
+},
+{
+"species": "mareanie",
+"level": [
+2,
+4
+],
+"weight": 30.0,
+"method": "old_rod"
+},
+{
+"species": "corphish",
+"level": [
+27,
+29
+],
+"weight": 60.0,
+"method": "good_rod"
+},
+{
+"species": "krabby",
+"level": [
+27,
+29
+],
+"weight": 20.0,
+"method": "good_rod"
+},
+{
+"species": "mareanie",
+"level": [
+27,
+29
+],
+"weight": 20.0,
+"method": "good_rod"
+},
+{
+"species": "poliwrath",
+"level": [
+53,
+55
+],
+"weight": 40.0,
+"method": "super_rod"
+},
+{
+"species": "crawdaunt",
+"level": [
+53,
+55
+],
+"weight": 40.0,
+"method": "super_rod"
+},
+{
+"species": "sharpedo",
+"level": [
+53,
+55
+],
+"weight": 15.0,
+"method": "super_rod"
+},
+{
+"species": "gyarados",
+"level": [
+53,
+55
+],
+"weight": 5.0,
+"method": "super_rod"
+},
+{
+"species": "sharpedo",
+"level": [
+56,
+58
+],
+"weight": 60.0,
+"method": "surfing"
+},
+{
+"species": "slowbro",
+"level": [
+56,
+58
+],
+"weight": 30.0,
+"method": "surfing"
+},
+{
+"species": "toxapex",
+"level": [
+56,
+58
+],
+"weight": 9.0,
+"method": "surfing"
+},
+{
+"species": "milotic",
+"level": [
+56,
+58
+],
+"weight": 1.0,
+"method": "surfing"
+}
+]
+},
+{
+"name": "MANSION 4F",
+"before_trainer": 98,
+"encounters": [
+{
+"species": "unown",
+"level": [
+75,
+77
+],
+"weight": 42.0,
+"method": "grass_day"
+},
+{
+"species": "meganium",
+"level": [
+75,
+77
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "quaquaval",
+"level": [
+75,
+77
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "empoleon",
+"level": [
+75,
+77
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "mismagius",
+"level": [
+75,
+77
+],
+"weight": 8.0,
+"method": "grass_day"
+},
+{
+"species": "unown",
+"level": [
+75,
+77
+],
+"weight": 42.0,
+"method": "grass_night"
+},
+{
+"species": "meowscarada",
+"level": [
+75,
+77
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "quaquaval",
+"level": [
+75,
+77
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "empoleon",
+"level": [
+75,
+77
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "froslass",
+"level": [
+75,
+77
+],
+"weight": 8.0,
+"method": "grass_night"
+}
+]
+},
+{
+"name": "GOUGING'S ROOM",
+"before_trainer": 115,
+"encounters": [
+{
+"species": "unown",
+"level": [
+75,
+77
+],
+"weight": 42.0,
+"method": "grass_day"
+},
+{
+"species": "cinderace",
+"level": [
+75,
+77
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "typhlosion",
+"level": [
+63,
+65
+],
+"weight": 20.0,
+"method": "grass_day"
+},
+{
+"species": "blaziken",
+"level": [
+75,
+77
+],
+"weight": 10.0,
+"method": "grass_day"
+},
+{
+"species": "morpeko",
+"level": [
+75,
+77
+],
+"weight": 8.0,
+"method": "grass_day"
+},
+{
+"species": "unown",
+"level": [
+75,
+77
+],
+"weight": 42.0,
+"method": "grass_night"
+},
+{
+"species": "infernape",
+"level": [
+75,
+77
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "typhlosion",
+"level": [
+75,
+77
+],
+"weight": 20.0,
+"method": "grass_night"
+},
+{
+"species": "blaziken",
+"level": [
+75,
+77
+],
+"weight": 10.0,
+"method": "grass_night"
+},
+{
+"species": "morpeko",
+"level": [
+75,
+77
+],
+"weight": 8.0,
+"method": "grass_night"
+}
+]
+}
+]
+}

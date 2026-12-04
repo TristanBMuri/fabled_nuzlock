@@ -41,7 +41,6 @@ def main() -> None:
     from gauntlet import STATS, Mon, encounter_moves, evolve, pack_team
     from ai_util.calc_bot import calc_brain
     from ai_util.evaluate import Searcher
-    from ai_util.rr_ai import RadicalRedAI
     from ai_util.sim import SimBattle, SimBridge, player_brain
 
     boss, n = sys.argv[1], int(sys.argv[2])
@@ -62,7 +61,7 @@ def main() -> None:
     print("team:", [(m.species, m.ability, m.moves) for m in party])
     print("enemy:", [(x.split("|")[0], x.split("|")[4]) for x in enemy_packed.split("]")])
     bridge = SimBridge(showdown=str(rp.FORK))
-    enemy = player_brain(RadicalRedAI(battle_format=rp.FMT, start_listening=False, log_level=50))
+    enemy = player_brain(rp.gauntlet.enemy_ai())
     searcher = Searcher(enemy, k=9, rollouts=8, rollout=calc_brain(), seed=0)
     killer, killed, kos_on, survivors, wins = (collections.Counter() for _ in range(4)), 0
     killer, killed, kos_on, survivors = killer

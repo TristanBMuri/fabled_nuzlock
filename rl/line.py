@@ -300,12 +300,11 @@ def _check_job(boss: str, cap: int, sets: list, iterations: int, seed: int, rust
     from gauntlet import pack_team
     from ai_util.calc_bot import calc_brain
     from ai_util.evaluate import Searcher
-    from ai_util.rr_ai import RadicalRedAI
     from ai_util.sim import SimBattle, player_brain
     from rl.engine_search import EngineSearcher
     convert.use_rr()
     _, party, enemy_packed, arena, bridge = start(boss, cap, sets)
-    enemy = player_brain(RadicalRedAI(battle_format=rp.FMT, start_listening=False, log_level=50))
+    enemy = player_brain(rp.gauntlet.enemy_ai())
     py_enemy = enemy
     if rust_enemy:  # the diagnostic: the Rust port plays the enemy, so only the engine's mechanics differ from the line
         from rl.engine_search import RustEnemy

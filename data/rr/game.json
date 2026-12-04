@@ -1,0 +1,12 @@
+{
+ "_comment": "What the code needs to know about the game beyond its tables (scripts/gauntlet.py load_game). Every stone evolution is in hand from the Celadon Dept. Store (official sheet, Shops tab); RR has no place / held-item gates. rules: the hardcore legality the run applies (rr_probe.hardcore).",
+ "name": "Radical Red 4.1 (hardcore)",
+ "format": "gen9rrcustomgamenogimmicks",
+ "showdown": "pokemon-showdown-rr",
+ "engine": "poke_engine_rr",
+ "enemy_ai": "ai_util.rr_ai.RadicalRedAI",
+ "stone_gate": "CELADON CITY",
+ "evo_gates": {},
+ "item_gates": {},
+ "rules": "hardcore_rules.json"
+}

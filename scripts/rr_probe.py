@@ -81,35 +81,13 @@ def type_hidden_power(moves: list[str], progress: int, boss: dict | None) -> lis
     return ["hiddenpower" + best.lower() if m == "hiddenpower" else m for m in moves]
 
 
-MOD_ADDED = inject_mod_data()
+inject_mod_data()
 
-FMT = "gen9rrcustomgamenogimmicks"
-FORK = ROOT / "pokemon-showdown-rr"
+FMT = load_game("rr")["about"]["format"]
+FORK = ROOT / load_game("rr")["about"]["showdown"]
 RR = ROOT / "data" / "rr"
 STATS = ("hp", "atk", "def", "spa", "spd", "spe")
-PLUS = {"Lonely": "atk", "Brave": "atk", "Adamant": "atk", "Naughty": "atk", "Bold": "def", "Relaxed": "def", "Impish": "def",
-        "Lax": "def", "Timid": "spe", "Hasty": "spe", "Jolly": "spe", "Naive": "spe", "Modest": "spa", "Mild": "spa",
-        "Quiet": "spa", "Rash": "spa", "Calm": "spd", "Gentle": "spd", "Sassy": "spd", "Careful": "spd"}
 BOX = 10  # catches a run holds by a boss (one per area: ~8 areas by Brock, more later; capped for later bosses too)
-
-
-def boss_evs(nature: str, moves: list[str], md: dict) -> dict:
-    """The docs carry no hardcore spreads; assume a competitive 252/252/4 from the nature:
-    speed nature -> Spe + the attacking stat the set uses; attacking nature -> that + Spe;
-    defensive nature -> that + HP; neutral -> attacking stat + Spe."""
-    cats = [md.get(to_id_str(m), {}).get("category", "Status") for m in moves]
-    atk = "atk" if cats.count("Physical") >= cats.count("Special") else "spa"
-    plus = PLUS.get(nature)
-    ev = dict.fromkeys(STATS, 0)
-    if plus == "spe":
-        ev["spe"], ev[atk], ev["hp"] = 252, 252, 4
-    elif plus in ("atk", "spa"):
-        ev[plus], ev["spe"], ev["hp"] = 252, 252, 4
-    elif plus in ("def", "spd"):
-        ev[plus], ev["hp"], ev[atk] = 252, 252, 4
-    else:
-        ev[atk], ev["spe"], ev["hp"] = 252, 252, 4
-    return ev
 
 
 # first fights in the ROM dump (data/rr/rr41_hardcore_trainers.txt, ids): the docs export
@@ -138,59 +116,20 @@ def dump_id(name: str, species: str = "") -> str:
     return DUMP_NAMES.get(x, x)
 
 
-def pack_trainer(t: dict, cap: int | None) -> str:
-    """A dump trainer's packed team; a mon with a relative level ("Max Level - n") gets cap + n."""
-    spread = lambda e: ",".join(str(e[k]) for k in ("hp", "atk", "def", "spa", "spd", "spe"))
-    parts = []
-    for d in t["mons"]:
-        lv = d["level"] if d["level"] is not None else (cap or 0) + (d.get("offset") or 0)
-        # Aegislash-Shield (#81) packs as Showdown's base form
-        parts.append("|".join([d["species"].removesuffix("-Shield"), "", dump_id(d["item"]), dump_id(d["ability"], d["species"]),
-                               ",".join(dump_id(x) for x in d["moves"]), d["nature"], spread(d["evs"]), d["gender"],
-                               spread(d["ivs"]), "", str(lv), ""]))
-    return "]".join(parts)
-
-
-def boss_team(name: str | int, sheet: bool = True) -> tuple[str, int, list[str]]:
-    """Packed team, max level and species for a trainer-order entry (by name = first entry
-    with that name, or by index) from the dump: the twelve big bosses by dump id, every
-    other entry by matching the tracker block's species against dump trainers of that
-    class name (the rival's variant = the one the tracker shows); relative levels resolve
-    against the entry's cap. sheet=True (default since 2026-11-23): every mon the official sheet
-    lists takes the sheet's level, item, ability, nature and moves (the dump reads abilities from
-    slot 0 where the sheet has the hidden one: Brock's Varoom Overcoat vs Filter)."""
-    dump = json.load(open(RR / "trainers_hardcore.json"))
-    order = json.load(open(RR / "order.json"))["entries"]
-    t_idx = name if isinstance(name, int) else next(i for i, e in enumerate(order) if e["name"] == name)
-    entry = order[t_idx]
-    block = block_of(entry)
-    want = {to_id_str(p["species"]) for p in block["pokemon"]} if block else set()
-    tr = next(x for x in dump if x["id"] == DUMP_ID[entry["name"]]) if entry["name"] in DUMP_ID else None
-    if tr is not None and max((m["level"] or 0) for m in tr["mons"]) > entry["cap"] + 5:
-        tr = None  # a DUMP_ID team far over the cap is another fight: Giovanni's 0x45 is Cerulean Cave (L80), not #38 / #46
+def boss_team(name: str | int) -> tuple[str, int, list[str]]:
+    """Packed team, max level and species for a trainer-order entry (by name = the first entry
+    with that name, or by index) from data/rr/trainers.json (scripts/build_rr.py fights(): the ROM
+    dump's trainer for the entry with the official sheet's sets over it, levels resolved)."""
+    order = load_game("rr")["order"]
+    t = name if isinstance(name, int) else next(i for i, e in enumerate(order) if e["name"] == name)
+    tr = load_game("rr")["trainers"].get(t)
     if tr is None:
-        last = to_id_str(entry["name"].replace("(REMATCH)", "").split("&")[0].split()[-1])
-        cands = [x for x in dump if want and {to_id_str(m["species"]) for m in x["mons"]} == want] or \
-                [x for x in dump if {"relli": "reli"}.get(last, last) in to_id_str(x["name"])] or \
-                [x for x in dump if len(want & {to_id_str(m["species"]) for m in x["mons"]}) >= max(2, len(want) // 2)]  # "GRUNT 1": no name
-        if not cands:
-            raise KeyError(f"no dump trainer for #{t_idx} {entry['name']}")
-        tr = max(cands, key=lambda x: (len(want & {to_id_str(m["species"]) for m in x["mons"]}), x["relative"]))
-    cap = entry["cap"] if tr["relative"] else max(entry["cap"], tr["cap"] or 0)
-    block = block_of(entry) if sheet else None
-    if block:  # the official sheet is the truth (user, 2026-11-23); the dump keeps IVs, gender, unlisted mons
-        by_sp = {tracker_id(p["species"], "species").removesuffix("mega"): p for p in block["pokemon"]}
-        mons = []
-        for d in tr["mons"]:
-            p = by_sp.get(to_id_str(d["species"]).removesuffix("mega"))
-            if p:
-                d = {**d, "level": tracker_level(p["level"], entry["cap"]), "item": tracker_id(p["item"], "items"),
-                     "ability": tracker_id(p["ability"], "abilities"), "nature": p["nature"],
-                     "moves": [m for m in (tracker_id(x, "moves") for x in p["moves"]) if m]}
-            mons.append(d)
-        tr = {**tr, "mons": mons}
-        cap = max([entry["cap"]] + [d["level"] for d in mons if d["level"] is not None])
-    return pack_trainer(tr, entry["cap"]), cap, [m["species"] for m in tr["mons"]]
+        raise KeyError(f"no dump trainer for #{t} {order[t]['name']}")
+    spread = lambda e: ",".join(str(e[k]) for k in STATS)
+    packed = "]".join("|".join([d["species"].removesuffix("-Shield"), "", d["item"], d["ability"], ",".join(d["moves"]),
+                                d["nature"], spread(d["evs"]), d["gender"], spread(d["ivs"]), "", str(d["level"]), ""])
+                      for d in tr["party"])  # Aegislash-Shield (#81) packs as Showdown's base form
+    return packed, tr["cap"], [d["species"] for d in tr["party"]]
 
 
 _MOD: dict = {}
@@ -303,10 +242,7 @@ def arena(effect: str) -> tuple[dict, list[str]]:
     return out, rest
 
 
-# every generation's starters: the run draws one at random (user decision 2026-10-11)
-STARTERS = ["bulbasaur", "charmander", "squirtle", "chikorita", "cyndaquil", "totodile", "treecko", "torchic",
-            "mudkip", "turtwig", "chimchar", "piplup", "snivy", "tepig", "oshawott", "chespin", "fennekin",
-            "froakie", "rowlet", "litten", "popplio", "grookey", "scorbunny", "sobble", "sprigatito", "fuecoco", "quaxly"]
+STARTERS = load_game("rr")["encounters"]["starter"]  # every generation's: the run draws one at random (user, 2026-10-11)
 NATURE = {("atk", "spa"): "Adamant", ("spa", "atk"): "Modest", ("spe", "atk"): "Timid", ("spe", "spa"): "Jolly",
           ("atk", "def"): "Lonely", ("atk", "spd"): "Naughty", ("spa", "def"): "Mild", ("spa", "spd"): "Rash"}
 
@@ -496,16 +432,29 @@ def catch_ability(species: str, evolved: str, seed) -> str | None:
     return player_ability(evolved, ab) if ab else None
 
 
+def open_locations(t: int) -> list[tuple[str, dict]]:
+    """The locations open at trainer t (encounters.json `before_trainer`), in order, as (name,
+    {method: [encounters]}) with only the methods in hand: grass always, rods and Surf from
+    order.json `gates`."""
+    gates = json.load(open(RR / "order.json"))["gates"]
+    out = []
+    for r in load_game("rr")["encounters"]["routes"]:
+        if r["before_trainer"] <= t:
+            methods = {}
+            for x in r["encounters"]:
+                if (0 if x["method"].startswith("grass") else gates.get(x["method"], 999)) <= t:
+                    methods.setdefault(x["method"], []).append(x)
+            out.append((r["name"], methods))
+    return out
+
+
 def pools() -> tuple[dict, dict]:
-    """{boss name or "#index": (block, cap, [species ids catchable before it], trainer index)} from the
-    tracker export and data/rr/order.json: every encounter at a location open by that fight
-    (order.json `reach`) whose method is in hand (grass always; rods and Surf from `gates`)
-    and whose lowest level is at or under the cap, plus the gifts and in-game trades in hand
-    (order.json `gifts`). The starter is drawn by the caller (STARTERS); statics, fossils,
-    rarity and the one-encounter-per-route rule are not in it."""
-    enc = json.load(open(RR / "tracker_encounters.json"))
+    """{boss name or "#index": (block, cap, [species ids catchable before it], trainer index)}:
+    every encounter at a location open by that fight (open_locations) whose lowest level is at or
+    under the cap, plus the gifts and in-game trades in hand (order.json `gifts`). The starter is
+    drawn by the caller (STARTERS); statics, fossils, rarity and the one-encounter-per-route rule
+    are not in it."""
     order = json.load(open(RR / "order.json"))
-    locs = [l for l in enc["locations"] if not l["postgame"]]
     known = load_game("rr")["species"]
     dex9 = GenData.from_gen(9).pokedex
     # the first fight of each boss: leaders from "Kanto Leaders" (not "Kanto Rematch"), the League from
@@ -521,11 +470,9 @@ def pools() -> tuple[dict, dict]:
             if g["t"] <= t and (g["level"] or 0) <= e["cap"]:
                 pool.add(g["species"])
                 pool.update(g.get("choice_options", []))
-        for l in locs[:e["reach"] + 1]:
-            for meth, tb in l["methods"].items():
-                if (0 if meth.startswith("grass") else order["gates"].get(meth, 999)) > t:
-                    continue
-                pool |= {to_id_str(x["species"]) for x in tb if int(x["levels"].split("-")[0]) <= e["cap"]}
+        for _, methods in open_locations(t):
+            for tb in methods.values():
+                pool |= {x["species"] for x in tb if x["level"][0] <= e["cap"]}
         row = (block, e["cap"], sorted(s for s in pool if s in known and s in dex9), t)
         out.setdefault(e["name"], row)
         out[f"#{t}"] = row
@@ -569,31 +516,28 @@ def sample_box(rng: random.Random, t: int, known: dict, starter: str | None = No
       only executed in `sample_box` when `include_trades=True`, removing the traded-away mon).
     Returns [(species id, where)]."""
     from gauntlet import evo_line
-    enc = json.load(open(RR / "tracker_encounters.json"))
     order = json.load(open(RR / "order.json"))
     e = order["entries"][t]
     dex9 = GenData.from_gen(9).pokedex
     st = starter or rng.choice(STARTERS)
     box = [(st, "starter")]
     have = {st}
-    for l in [x for x in enc["locations"] if not x["postgame"]][:e["reach"] + 1]:
-        methods = {m: [x for x in tb if int(x["levels"].split("-")[0]) <= e["cap"]
-                       and to_id_str(x["species"]) in known and to_id_str(x["species"]) in dex9]
-                   for m, tb in l["methods"].items()
-                   if (0 if m.startswith("grass") else order["gates"].get(m, 999)) <= t}
+    for name, tables in open_locations(t):
+        methods = {m: [x for x in tb if x["level"][0] <= e["cap"] and x["species"] in known and x["species"] in dex9]
+                   for m, tb in tables.items()}
         methods = {m: tb for m, tb in methods.items() if tb}
         if not methods:
             continue
         for _ in range(4):
             meth = rng.choice(sorted(methods))
             tb = methods[meth]
-            pick = rng.choices(tb, weights=[float(x["rarity"].rstrip("%")) or 1 for x in tb])[0]
-            sp = to_id_str(pick["species"])
+            pick = rng.choices(tb, weights=[x["weight"] for x in tb])[0]
+            sp = pick["species"]
             if sp not in have:
                 break
         if sp not in have:
             have.add(sp)
-            box.append((sp, f"{l['name']} / {meth} {pick['rarity']}"))
+            box.append((sp, f"{name} / {meth} {pick['weight']:g}%"))
     for g in order.get("gifts", []):
         if g["t"] > t or (g["level"] or 0) > e["cap"]:
             continue
@@ -629,19 +573,16 @@ def where(species: str, t: int) -> str:
     the cap: the encounter-routing answer for a counter."""
     if species in STARTERS:
         return "starter"
-    enc = json.load(open(RR / "tracker_encounters.json"))
     order = json.load(open(RR / "order.json"))
     e = order["entries"][t]
     for g in order.get("gifts", []):
         if g["species"] == species and g["t"] <= t:
             return g["how"]
-    for l in [x for x in enc["locations"] if not x["postgame"]][:e["reach"] + 1]:
-        for meth, tb in l["methods"].items():
-            if (0 if meth.startswith("grass") else order["gates"].get(meth, 999)) > t:
-                continue
+    for name, methods in open_locations(t):
+        for meth, tb in methods.items():
             for x in tb:
-                if to_id_str(x["species"]) == species and int(x["levels"].split("-")[0]) <= e["cap"]:
-                    return f"{l['name']} / {meth} {x['rarity']}"
+                if x["species"] == species and x["level"][0] <= e["cap"]:
+                    return f"{name} / {meth} {x['weight']:g}%"
     return "?"
 
 
@@ -673,7 +614,6 @@ def run_boss(args, name: str, tms: bool) -> dict:
 def _run_boss(args, name: str, tms: bool) -> dict:
     from ai_util.calc_bot import calc_brain
     from ai_util.evaluate import Searcher, evaluate
-    from ai_util.rr_ai import RadicalRedAI
     from ai_util.sim import SimBridge, player_brain
     by_boss, known = pools()
     block, cap, pool, progress = by_boss[name]
@@ -682,7 +622,7 @@ def _run_boss(args, name: str, tms: bool) -> dict:
     rng = random.Random(f"{name}-{args.seed}")
     parties = [player_party(pool, cap, rng, known, progress if tms else None) for _ in range(args.boxes)]
     bridge = SimBridge(showdown=str(FORK))
-    enemy = player_brain(RadicalRedAI(battle_format=FMT, start_listening=False, log_level=50))
+    enemy = player_brain(gauntlet.enemy_ai())
     calc = calc_brain()
     width = tuple(int(x) for x in args.search.split(",")) if args.search else None
     brains = {"calc": calc}

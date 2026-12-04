@@ -13,7 +13,7 @@ import uuid
 from dataclasses import dataclass
 
 from gauntlet import (Mon, ability_slots, assign_items, encounter_moves, evolve, evolved_ability,
-                      load_encounters, load_evolutions, load_trainers, pack_team, player_evs,
+                      load_encounters, load_evolutions, load_game, load_trainers, pack_team, player_evs,
                       roll_ability, trainer_mons)
 import runner
 from runner import SimBattleRunner
@@ -43,6 +43,7 @@ class Rules:
 SLICE_LEN = 21  # trainers per episode: through Gym Leader Roark (order_index 20 in the route order)
 EVOS = load_evolutions()
 TRAINERS, ORDER = load_trainers()
+RIVAL = load_game()["about"].get("rival")  # {trainer_name, starter: ours -> the rival's}; None: one record per rival fight
 RISK_BATTLES = 8
 # A fight is "hard" (deep search width) when the fielded party's risk query shows
 # a loss, a death, or less than this fraction of the party's HP left on average.
@@ -84,7 +85,7 @@ class NuzlockeEnv:
                            ability=ability_slots(starter).get("0"), caught_level=5)]
         self.graveyard: list[Mon] = []  # dead mons leave the roster (box slots free up)
         self.party = []  # indices into roster
-        rival = {"turtwig": "chimchar", "chimchar": "piplup", "piplup": "turtwig"}[starter]
+        rival = RIVAL["starter"][starter] if RIVAL else None
         self._rival_family = {rival} | {e["to"] for e in EVOS.get(rival, [])}
         self._rival_family |= {e["to"] for s in list(self._rival_family) for e in EVOS.get(s, [])}
         self._skip_other_rivals()
@@ -124,10 +125,10 @@ class NuzlockeEnv:
 
     def _skip_other_rivals(self):
         """The trainer table has one rival record per starter choice; only the
-        one whose starter counters ours is fought (Turtwig -> Chimchar rival...)."""
+        one whose starter counters ours is fought (Turtwig -> Chimchar rival...; game.json rival)."""
         while self.trainer_idx < self.slice_len:
             e = ORDER[self.trainer_idx]
-            if e["trainer_name"] != "Pokémon Trainer Cedric":
+            if not RIVAL or e["trainer_name"] != RIVAL["trainer_name"]:
                 break
             party = {p["species"].lower() for p in TRAINERS[e["trainer_id"]]["party"]}
             if party & self._rival_family:
@@ -368,3 +369,44 @@ class NuzlockeEnv:
         if self.dropped:
             lines.append(f"    dropped (no room): {', '.join(self.dropped)}")
         return "\n".join(lines)
+
+
+class BdspGame:
+    """BDSP's run for run_env.RunEnv: a NuzlockeEnv run. An offer is one area's alternatives (one
+    per method; catch k or skip with 0); a team is roster indices, ignored inside the locked League
+    block (the fielded party fights on). Progress (cleared) is the trainer index reached."""
+
+    def __init__(self, env: NuzlockeEnv):
+        self.env, self.of = env, env.slice_len
+
+    def start(self, seed: int) -> str:
+        self.env.reset(seed=seed)
+        return self.env.roster[0].species
+
+    def offer(self) -> list[Mon] | None:
+        return self.env.pending[0] if self.env.phase == "ENCOUNTER" and not self.env.done else None
+
+    def catch(self, k: int) -> None:
+        self.env.step(k)
+
+    def box(self) -> list[int]:
+        return [i for i, m in enumerate(self.env.roster) if m.alive]
+
+    def fight(self) -> tuple | None:
+        return None if self.env.done else (self.env.trainer_idx, ORDER[self.env.trainer_idx]["trainer_name"])
+
+    def cleared(self) -> int:
+        return self.env.trainer_idx
+
+    def play(self, team: list[int] | None) -> list[dict]:
+        env = self.env
+        if not env.party_locked:
+            for i in team:
+                env.step(1 + i)
+        t = env.trainer_idx
+        fielded = [f"{env.roster[i].species}@{env.roster[i].level}" for i in env.party]
+        alive_before = sum(m.alive for m in env.roster)
+        env.step(0)  # confirm -> battle
+        died = alive_before - sum(m.alive for m in env.roster)
+        return [{"t": t, "name": ORDER[t]["trainer_name"], "team": fielded, "won": env.trainer_idx > t,
+                 "died": [m.species for m in env.graveyard[-died:]] if died else []}]

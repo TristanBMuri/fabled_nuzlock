@@ -16,17 +16,18 @@ sys.path.insert(0, str(ROOT))
 from ai_util.evaluate import Searcher, evaluate, heuristic_brain  # noqa: E402
 from ai_util.sim import SimBattle, SimBridge  # noqa: E402
 
-BATTLE_FORMAT = "gen8customgamenogimmicks"
+from gauntlet import enemy_ai, load_game  # noqa: E402
+
+BATTLE_FORMAT = load_game()["about"]["format"]
 TRACES: Path | None = None  # dir: the champion fights' protocol logs as trace_*.json (ui/ Traces → watch)
-ENEMY = "heuristic"  # the enemy AI: poke-env's SimpleHeuristics, or "bdsp" = the Gen 4 trainer AI (ai_util/bdsp_ai.py)
+ENEMY = "heuristic"  # the enemy AI: poke-env's SimpleHeuristics, or "bdsp" = the game's trainer AI (game.json: ai_util/bdsp_ai.py)
 
 
 def enemy_brain():
-    if ENEMY == "bdsp":
-        from ai_util.bdsp_ai import BDSPAI
-        from ai_util.sim import player_brain
-        return player_brain(BDSPAI(battle_format=BATTLE_FORMAT, start_listening=False, log_level=50))
-    return heuristic_brain()
+    if ENEMY == "heuristic":
+        return heuristic_brain()
+    from ai_util.sim import player_brain
+    return player_brain(enemy_ai())
 
 
 class SimBattleRunner:

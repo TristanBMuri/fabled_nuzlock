@@ -63,28 +63,6 @@ def entries(text):
             try: mons.append((sp, int(lvl.split("/")[0].replace(",", ""))))
             except ValueError: pass
         out.append((cls, name, mons))
-def entries(text):
-    out = []
-    for m in re.finditer(r"\{\{[Tt]rainerentry\|(.*)\}\}\s*$", text, flags=re.M):
-        raw = m.group(1)
-        if "game=BDSP" not in raw: continue
-        if re.search(r"rematch", raw, re.I): continue
-        f = split_top(raw)
-        f = [x for x in f if not x.startswith("game=")]
-        pos = [x for x in f if "=" not in x.split("{{")[0] or x.startswith("{{")]
-        # pos: img, class, name, money, n, then groups of 5 (dex, species, gender, level, item)
-        cls, name = clean(pos[1]), clean(pos[2])
-        rest = [clean(x) for x in pos[5:]]
-        mons, i = [], 0
-        isdex = lambda x: x.isdigit() and 3 <= len(x) <= 4
-        while i + 3 < len(rest):
-            if not isdex(rest[i]): i += 1; continue
-            sp, lvl = rest[i + 1], rest[i + 3]
-            i += 4
-            if i < len(rest) and not isdex(rest[i]): i += 1  # item slot present
-            try: mons.append((sp, int(lvl.split("/")[0].replace(",", ""))))
-            except ValueError: pass
-        out.append((cls, name, mons))
     return out
 
 # (page, lo, hi, location label, mandatory-by-location)  or ("ID", trainer_id, location, breakpoint)
@@ -257,7 +235,6 @@ def area_rows(tables, keyword, lo, hi, multi=False):
     return [r for rows in picked for r in rows]
 
 
-STORY_CLASSES = {"Gym Leader", "Commander", "Team Galactic Boss", "Elite Four", "Champion", "Pokémon Trainer"}
 def key(mons): return tuple(sorted((norm(s), int(l)) for s, l in mons))
 
 

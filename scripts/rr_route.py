@@ -22,7 +22,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import math
 import multiprocessing as mp
 import random
 import sys
@@ -33,12 +32,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "scripts")]
 
-import gauntlet  # noqa: E402
 import rr_probe as rp  # noqa: E402
 import rr_search as rs  # noqa: E402
 import rr_team_probe as tp  # noqa: E402
-from gauntlet import (Mon, base_species, evo_line, evolve_options, format_species,  # noqa: E402
-                      load_game, mega_stone, split_evo_key)
+from gauntlet import (base_species, evolve_options, format_species, load_game, mega_stone,  # noqa: E402
+                      split_evo_key)
 from poke_env.data import GenData, to_id_str  # noqa: E402
 
 RR = ROOT / "data" / "rr"

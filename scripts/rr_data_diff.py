@@ -1,6 +1,6 @@
 """TODO.md A3: the ROM dump vs the tracker sheet, boss by boss (hardcore).
 
-The sim plays the dump's sets (rr_probe.boss_team); the tracker (official sheet export) is
+The sim plays the dump's sets with the sheet's over them (data/rr/trainers.json); the tracker (official sheet export) is
 the other record of the same fights. Per trainer-order entry up to --upto: species
 missing on either side, then per shared species the fields that differ (level, item,
 ability, nature, moves). Names go through the same resolvers the sim uses (dump_id,
@@ -18,6 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
+import build_rr  # noqa: E402
 import rr_probe as rp  # noqa: E402
 from poke_env.data import to_id_str  # noqa: E402
 
@@ -32,18 +33,16 @@ def main() -> None:
     for t, e in enumerate(order[:args.upto + 1]):
         block = rp.block_of(e)
         try:
-            packed, cap, _ = rp.boss_team(t, sheet=False)
+            party = build_rr.dump_trainer(t, sheet=False)[0]["party"]
         except KeyError:
-            packed = None
+            party = None
         tag = f"#{t:<3} {e['name']:<20} cap {e['cap']}{' (optional)' if e['optional'] else ''}"
-        if block is None or packed is None:
-            print(f"{tag}: {'no tracker block' if block is None else ''} {'no dump trainer' if packed is None else ''}")
+        if block is None or party is None:
+            print(f"{tag}: {'no tracker block' if block is None else ''} {'no dump trainer' if party is None else ''}")
             continue
-        dump = {}
-        for m in packed.split("]"):
-            f = m.split("|")
-            dump[to_id_str(f[0])] = {"level": int(f[10]), "item": f[2], "ability": f[3], "nature": f[5].lower(),
-                                     "moves": sorted(f[4].split(","))}
+        dump = {to_id_str(d["species"].removesuffix("-Shield")): {"level": d["level"], "item": d["item"], "ability": d["ability"],
+                                                                 "nature": d["nature"].lower(), "moves": sorted(d["moves"])}
+                for d in party}
         sheet = {}
         for p in block["pokemon"]:
             sheet[rp.tracker_id(p["species"], "species").removesuffix("mega")] = {  # the dump holds the stone, the sheet the form
