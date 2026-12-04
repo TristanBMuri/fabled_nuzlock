@@ -4452,3 +4452,15 @@ stops after two rounds in a row without a gain beyond that, or at a fixed number
 The model design is complete: data (deviations, check set, iterate), outputs (value + next fight), inputs
 (summaries first, sets second), architecture (0 or 2 hidden layers), targets (lambda blend, 1 in round zero),
 split (by seed, held-out check set), gates (ladder).
+**Play mode and one den path (2026-12-04; the user chose viewer plus play mode).** `ui/play.py` (port 8767) +
+`ui/play.html`: one run in memory on the agent's interface; per step the pending decision (den: catch / pass;
+team: tick up to six candidates in the matchup table, or the script's six; loadout: an item per mon, the
+script's shown), the fight tables to the next boss, box timelines, items, open dens, and the fights played next
+to the script's on the same seed; illegal teams and items are refused and the step is asked again; a finished
+run goes to `results/human_runs.jsonl`. Checked in the T3 preview (seed 1, first fight). For the comparison to
+be seed by seed, the script's den catches now go through the same code and random stream as an agent's
+(`RRGame.open_den` / `catch`; `sample_box` no longer draws dens for a run; `--dens top` removed from
+`rr_run.py`, measured at d1844e2). Answering every step with the script replays the baseline (seeds 2 and 6
+identical). The den draws changed, so the baseline was replayed: `results/rr_runs_base`, 36 seeds, mean 14.75,
+median 14 (against `rr_runs_dens_now` −0.89 ± 0.72: the dens' gain over no dens is +1.03 on these draws, not
++1.92; seed 18's 40-fight run was one lucky draw). `rr_runs_base` is the baseline from here.

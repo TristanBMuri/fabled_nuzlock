@@ -1,0 +1,108 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Play a run</title>
+<style>
+:root { --bg:#fbfaf7; --fg:#22211f; --mut:#77736b; --line:#dddad2; --card:#fff; --S:#cfe9cf; --r:#f5e9b8; --n:#f3d3cf; --acc:#2b5fb8; }
+@media (prefers-color-scheme: dark) { :root { --bg:#1b1b1a; --fg:#e8e6e1; --mut:#9a968d; --line:#3a3936; --card:#252523; --S:#24482b; --r:#4d4420; --n:#55302c; --acc:#8ab0f0; } }
+body { background:var(--bg); color:var(--fg); font:14px/1.45 system-ui,sans-serif; margin:0; padding:16px; }
+h1 { font-size:18px; margin:0 0 8px; } h2 { font-size:14px; margin:0 0 6px; }
+.bar { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:12px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:6px; padding:10px 12px; margin-bottom:12px; overflow-x:auto; }
+.grid { display:grid; grid-template-columns:minmax(0,3fr) minmax(0,2fr); gap:12px; } @media (max-width:1000px) { .grid { grid-template-columns:1fr; } }
+table { border-collapse:collapse; } th,td { padding:3px 7px; border-bottom:1px solid var(--line); text-align:left; white-space:nowrap; }
+th { font-weight:600; color:var(--mut); font-size:12px; } td.c { text-align:center; font-variant-numeric:tabular-nums; }
+.S { background:var(--S); } .r { background:var(--r); } .n { background:var(--n); }
+.mut { color:var(--mut); } .err { color:#c0392b; } .tabs button { margin:0 4px 6px 0; } .tabs .on { border-color:var(--acc); color:var(--acc); }
+button, select, input { font:inherit; color:inherit; background:var(--card); border:1px solid var(--line); border-radius:4px; padding:3px 9px; }
+button { cursor:pointer; } button.go { border-color:var(--acc); color:var(--acc); font-weight:600; } button:disabled { opacity:.5; cursor:wait; }
+input[type=number] { width:70px; } .won { color:#2e8b57; } .lost { color:#c0392b; }
+</style>
+<h1>Play a Radical Red run</h1>
+<div class="bar">seed <input id="seed" type="number" value="1"> <button id="new">new run</button> <span id="sum" class="mut">no run yet</span> <span id="err" class="err"></span></div>
+<div id="decide" class="card" hidden></div>
+<div class="grid">
+  <div><div class="card"><h2>Fights up to the next boss</h2><div id="tabs" class="tabs"></div><div id="table"></div></div></div>
+  <div>
+    <div class="card"><h2>Box</h2><div id="box"></div></div>
+    <div class="card"><h2>Fights played</h2><div id="log"></div></div>
+    <div class="card"><h2>Items</h2><div id="items"></div></div>
+    <div class="card"><h2>Open Raid Dens</h2><div id="dens"></div></div>
+  </div>
+</div>
+<script>
+let V = null, tab = 0, pick = [];
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tip = m => `${m.species} L${m.level} ${(m.types||[]).join('/')} | ${m.ability||''}${m.item ? ' @ ' + m.item : ''} | ` +
+  m.moves.map(x => `${x.id}${x.power ? ' ' + x.type + ' ' + x.power : ''}`).join(', ') + (m.mega ? ` | mega: ${m.mega.species} ${m.mega.types.join('/')} ${m.mega.ability}` : '');
+
+async function call(path, body) {
+  document.querySelectorAll('button').forEach(b => b.disabled = true);
+  $('err').textContent = '';
+  try {
+    const r = await fetch(path, body === undefined ? {} : {method: 'POST', body: JSON.stringify(body)});
+    const j = await r.json();
+    if (j.error) $('err').textContent = j.error; else { V = j; tab = 0; pick = []; }
+  } catch (e) { $('err').textContent = String(e); }
+  render();
+}
+const step = action => call('/step', {action});
+
+function render() {
+  document.querySelectorAll('button').forEach(b => b.disabled = false);
+  if (!V || V.none) return;
+  const sc = V.script;
+  $('sum').innerHTML = `seed ${V.seed}, starter ${esc(V.starter)}: cleared <b>${V.cleared}</b> of ${V.of}, ${V.dead.length} dead` +
+    (sc ? ` &middot; the script on this seed: cleared ${sc.cleared}, ${sc.deaths.length} dead, ${sc.last && !sc.last.won ? 'lost to ' + esc(sc.last.name) : 'finished'}` : '');
+  const d = $('decide'); d.hidden = false;
+  if (V.done) { d.innerHTML = `<b>The run is over</b>: ${V.cleared} fights cleared. Saved to results/human_runs.jsonl.`; ['tabs','table','box','items','dens'].forEach(i => $(i).innerHTML = ''); renderLog(); return; }
+  const s = V.state, f = s.fight;
+  if (V.pending === 'catch') {
+    const [name, pools] = V.offer;
+    d.innerHTML = `<h2>Raid Den at ${esc(name)}, before #${f[0]} ${esc(f[1])}</h2>` +
+      Object.entries(pools).map(([st, sp]) => `${st} star: ${sp.map(esc).join(', ')}`).join('<br>') +
+      `<div class="mut">One random species of a random star level shown; the den is then used up. Passing asks again before the next fight.</div>
+       <p><button class="go" onclick="step(1)">catch</button> <button onclick="step(0)">pass</button> <span class="mut">the script catches</span></p>`;
+  } else if (V.pending === 'team') {
+    d.innerHTML = `<h2>Pick the six for #${f[0]} ${esc(f[1])}</h2><div class="mut">Tick up to six rows in the table (first tab). The first one ticked leads.</div>
+      <p>your six: <b id="mine"></b></p><p><button class="go" id="play">fix this six</button> <button id="fill">tick the script's six</button> <button onclick="step(null)">let the script pick</button></p>`;
+    $('play').onclick = () => step(pick);
+    $('fill').onclick = () => { pick = [...(V.script_team || [])]; tab = 0; render(); };
+    $('mine').textContent = pick.join(', ') || 'none yet';
+  } else {
+    const hand = s.items.hand, opts = k => ['', ...Object.keys(hand)].map(i => `<option value="${i}" ${i === (k || '') ? 'selected' : ''}>${i ? i + ' (' + hand[i] + ')' : 'no item'}</option>`).join('');
+    d.innerHTML = `<h2>Items for #${f[0]} ${esc(f[1])}</h2><table>` + V.team.map((k, i) =>
+      `<tr><td>${esc(k)}</td><td><select data-k="${esc(k)}">${opts(V.auto_items[i])}</select></td><td class="mut">script: ${V.auto_items[i] || 'none'}</td></tr>`).join('') +
+      `</table><p><button class="go" id="fightb">fight</button> <button onclick="step(null)">script's items and fight</button></p>`;
+    $('fightb').onclick = () => step(Object.fromEntries([...d.querySelectorAll('select')].map(x => [x.dataset.k, x.value || null])));
+  }
+  $('tabs').innerHTML = s.ahead.map((a, i) => `<button class="${i === tab ? 'on' : ''}" onclick="tab=${i};render()">#${a.t} ${esc(a.name)}</button>`).join('');
+  const a = s.ahead[tab];
+  if (a) {
+    const picking = V.pending === 'team' && tab === 0, six = V.pending === 'loadout' && tab === 0 ? V.team : pick;
+    $('table').innerHTML = `<div class="mut">cap ${a.cap}${Object.keys(a.arena).length ? ', arena ' + esc(JSON.stringify(a.arena)) : ''}. S = safe answer, r = wins the race, number = margin. Hover a name for the set.</div><table><tr><th></th><th>candidate</th>` +
+      a.foes.map(x => `<th title="${esc(tip(x))}">${esc(x.species)}<br>L${x.level} ${(x.types||[]).join('/')}</th>`).join('') + '</tr>' +
+      Object.entries(a.mons).map(([k, v]) => `<tr><td>${picking ? `<input type="checkbox" data-k="${esc(k)}" ${pick.includes(k) ? 'checked' : ''}>` : six.includes(k) ? '&#9679;' : ''}</td>
+        <td title="${esc(tip(v.mon))}">${esc(k)} <span class="mut">${esc(v.mon.species)}${v.mon.mega ? ' &rarr; ' + esc(v.mon.mega.species) : ''}</span></td>` +
+        v.vs.map(c => c ? `<td class="c ${c[0] ? 'S' : c[1] ? 'r' : 'n'}">${c[0] ? 'S' : c[1] ? 'r' : '&middot;'} ${c[2] > 0 ? '+' : ''}${c[2]}</td>` : '<td class="c mut">?</td>').join('') + '</tr>').join('') + '</table>';
+    $('table').querySelectorAll('input').forEach(x => x.onchange = () => { pick = x.checked ? [...pick, x.dataset.k] : pick.filter(k => k !== x.dataset.k); render(); });
+  }
+  $('box').innerHTML = '<table>' + Object.entries(s.box).map(([k, tl]) => `<tr><td>${esc(k)}</td><td>` +
+    tl.map(([t, form, st], i) => (i ? `<span class="mut">from #${t}</span> ` : '') + esc(form) + (st ? ' + ' + esc(st) : '')).join(' &rarr; ') + '</td></tr>').join('') + '</table>';
+  $('items').innerHTML = Object.entries(s.items.hand).map(([k, c]) => `${esc(k)}&nbsp;&times;${c}`).join(', ') +
+    '<div class="mut">arriving: ' + (s.items.arrive.slice(0, 8).map(([t, k, c]) => `#${t} ${esc(k)} &times;${c}`).join(', ') || 'nothing') + '</div>';
+  $('dens').innerHTML = '<table>' + Object.entries(s.dens).map(([n, tl]) => `<tr><td>${esc(n)}</td><td>` + tl.map(([t, p]) => `<span class="mut">#${t}</span> ` +
+    (Object.keys(p).length ? Object.entries(p).map(([st, sp]) => `${st}&#9733; ${sp.map(esc).join(', ')}`).join(' / ') : 'closed')).join('<br>') + '</td></tr>').join('') + '</table>';
+  renderLog();
+}
+
+function renderLog() {
+  const theirs = Object.fromEntries(((V.script || {}).fights || []).map(r => [r.t, r]));
+  $('log').innerHTML = '<table><tr><th>fight</th><th>you</th><th>the script</th></tr>' + V.log.map(r => {
+    const o = theirs[r.t], cell = x => !x ? '<td class="mut">not reached</td>' : !('won' in x) ? '<td class="mut">skipped</td>' :
+      `<td title="${esc((x.team || []).join(', '))}"><span class="${x.won ? 'won' : 'lost'}">${x.won ? 'won' : 'lost'}</span>${x.died.length ? ', died: ' + x.died.map(esc).join(', ') : ''}</td>`;
+    return `<tr><td>#${r.t} ${esc(r.name || '')}</td>${cell(r)}${cell(o)}</tr>`; }).join('') + '</table>';
+}
+$('new').onclick = () => call('/new', {seed: +$('seed').value});
+call('/view');
+</script>

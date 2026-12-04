@@ -12,7 +12,7 @@ Open in S0: the hindsight oracle (needed = measurably improves the odds to win a
 the mon; the user's definition). **Overnight 2026-12-03 → 04, merged 2026-12-04 on branch `rr/overnight`** (project + engine fork, not
 pushed; NOTEBOOK last entry): BDSP and Luminescent fights play on the Rust engine (`rl/bdsp_fights.py`,
 `rl/engine_fights.py --game luminescent`), a game is a data folder with a `game.json`, runs go through
-`scripts/run_env.py`. Radical Red baseline after the Simple fix: `results/rr_runs_s0b_cover` (mean 13.72).
+`scripts/run_env.py`. Radical Red baseline since 2026-12-04 (Raid Dens caught at the first chance, optional mega, run interface with catch / team / loadout steps): `results/rr_runs_base` (36 seeds, mean 14.75, median 14); before the dens `results/rr_runs_s0b_cover` (13.72). The model design (seven decisions) is at the end of `NOTEBOOK.md`; `ui/play.py` plays a run by hand.
 Not done: `plan_gauntlet.py` still plays BDSP on Showdown (the engine is not plugged in); the two games keep
 two mon models (a decision for the user); Luminescent has no reference simulator. `cover` is the run baseline now.
 Paper 1 = singles, full docs, Radical Red + BDSP; more games, doubles and blind play are the wish list. **D24 (below)

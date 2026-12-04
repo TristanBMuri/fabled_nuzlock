@@ -72,6 +72,8 @@ uv sync --reinstall-package poke-engine            # after editing the fork in p
 uv run python rl/route.py --harvest data/teams/gauntlet_harvest/battles_best4.jsonl --trainers 60  # ~4 min
 # the run dashboard (UI_TODO.md): probes with --out write <out>.events.jsonl
 uv run python ui/build.py --serve                  # http://localhost:8765
+uv run python ui/play.py                           # http://localhost:8767: play a Radical Red run yourself, next to the script
+uv run python scripts/rr_state.py --seed 1 --fights 8   # the state the run-level agent sees
 ```
 
 No Showdown server is needed for anything. **Ports 8000-8007 belong to the old
