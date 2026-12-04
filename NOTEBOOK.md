@@ -4442,3 +4442,13 @@ no held-out game yet (Radical Red runs are too weak to carry a transfer claim, B
 bosses draw one of four teams at random, which is planning against an unknown team, its own problem).
 Decided: 2. Stated limit: Radical Red has one trainer order, so held-out seeds only test new boxes against the
 same trainers. The held-out game stays open and is taken up again before a generality claim is written.
+**Model design, decision 7: gates and stop criteria (2026-12-04).** Options: 1 play only; 2 a ladder:
+prediction (held-out seeds: the fight output beats the matchup-table rule, the value output beats the mean for
+that fight number), ranking (check set: the model's first-ranked six beats `cover`'s six in real play, same
+states), play (model-picked runs against `cover`, paired, held-out seeds); 3 prediction and play only.
+`user call: 2 ("definitely")`. Claude's recommendation: 2. Decided: 2. Fixed in advance (the user: reasonable):
+the play test uses 100 held-out seeds (paired uncertainty about ±0.6 fights, so +1.2 is clear); iteration
+stops after two rounds in a row without a gain beyond that, or at a fixed number of rounds.
+The model design is complete: data (deviations, check set, iterate), outputs (value + next fight), inputs
+(summaries first, sets second), architecture (0 or 2 hidden layers), targets (lambda blend, 1 in round zero),
+split (by seed, held-out check set), gates (ladder).
