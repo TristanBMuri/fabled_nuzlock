@@ -32,7 +32,7 @@ on with the next item. A bet cannot be asked: write your own bet into the notebo
   read in full, skimmed or not found. No compute.
 - [ ] N7 A read-only viewer for stored runs in the play page (pick a results file and a seed, step through the
   fights with team, deaths and the table's verdict). Only if N1-N6 are done.
-- [ ] N8 Prepare, do not decide (under "For the morning"): the set model's architecture; what a rerolled gauntlet
+- [x] N8 (done: items 2-4 under "For the morning") Prepare, do not decide (under "For the morning"): the set model's architecture; what a rerolled gauntlet
   changes; a data variation that matches the question (a choice kept up to the boss instead of one swap).
 
 **Limits, in full.** Git only through `distrobox-host-exec git`; work on branch `rr/overnight`; commit locally
@@ -53,6 +53,41 @@ unverified, the decisions waiting under "For the morning").
    candidate; in a played team in 2 of 36 baseline runs and 8 of 100 held-out runs). Fix: drop the branch for
    Radical Red (one line where the candidates are expanded), then replay both baselines and round zero.
    Recommendation: fix it; not done at night because it moves every baseline number.
+2. **The set model's architecture** (model design decision 4, second part; N8). Basis for all: 4,203 fights in
+   round zero; on the summaries the small network added nothing over the linear model; the ranking gate failed
+   for lack of signal, not for lack of model capacity.
+   - a. Deep Sets: one small network per mon (raw facts + its matchup cells), outputs pooled by mean and max,
+     then the heads. Order-free, a few thousand weights, hard to get wrong. Cannot model pairs directly.
+   - b. Attention over the mons (a small transformer encoder, the enemy mons as further tokens). Can learn that
+     two mons work together, which is sub-question 1 of the paper. Needs clearly more data; the earlier attempt
+     logged NaNs with float masks in PyTorch's encoder layer.
+   - c. Deep Sets plus an explicit pair term (a network on every pair of team members, pooled). The minimal
+     way to give complementarity a place (the related-work note on leave-one-out worth double counting pairs).
+   - d. Not yet: first fix what the data varies (item 4), then pick.
+   Recommendation: d, then a. A richer model cannot rank sixes that do not differ in outcome.
+3. **What a rerolled gauntlet changes** (benchmark; needed before a generality claim; N8).
+   - a. The order of route trainers between two bosses is shuffled (caps and bosses stay). Cheap, legal by
+     construction, but the same enemy teams.
+   - b. Enemy sets are swapped for others of the same level band (a boss gets another boss's team scaled to
+     its cap). New matchups, but teams that the game never fields.
+   - c. The encounter tables are rerolled (which species a location gives). Tests new boxes harder than new
+     seeds do, the trainers stay.
+   - d. a + c.
+   Recommendation: d first (no invented teams), b later as the harder test. Basis: Radical Red has one trainer
+   order, so held-out seeds only test new boxes; the NetHack benchmark needed 1,000 or more training seeds
+   before the train / test gap closed.
+4. **A data variation that matches the question** (after the failed ranking gate; N8). One-fight swaps around
+   `cover`'s six move the run by under half a fight even in hindsight; the keep rule gained nothing; at Misty
+   each missing safe answer costs about 20 points of win rate and the right six from the whole pool wins 9 of 9.
+   - a. Vary the box, not the six: at a state before a wall, add or remove one mon (a catch that could have
+     happened) and measure the change with the noise cut. This measures a mon's worth, V with − V without,
+     directly, and it is the paper's definition.
+   - b. Vary a choice kept up to the boss: bench mon X for every fight until the boss, against playing it.
+   - c. Vary the catches: let the agent choose which location's draw to take or redo (encounter routing, TODO
+     G0), since the wall is lost by what the box lacks.
+   - d. Restart from saved states before the wall (Go-Explore sense) and explore from there, instead of whole runs.
+   Recommendation: a first (it is cheap with `RRGame.clone`, gives the labels the value model is meant to
+   predict, and tells which mons are worth anything), then c, because N2 says the lever is the box.
 
 
 **2026-12-03: direction = a paper; start here** (`project_overview.md` → "Paper roadmap"; NOTEBOOK.md last entry).
