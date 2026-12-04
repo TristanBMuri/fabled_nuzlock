@@ -4428,3 +4428,11 @@ both outputs on one shared body (the only option where the fight labels help the
 a setting, 0 = linear, run first (signal check, readable weights), then 2 hidden layers on the same data; the
 network stays only if it beats the linear model on the check set. Decided (the user: "sounds good"): that.
 The set model's architecture is decided after the first model's results.
+**Model design, decision 5: targets and loss (2026-12-04).** Value target options: 1 what the run went on to
+clear (Monte Carlo); 2 one fight's reward plus the model's value of the next state (temporal difference);
+3 a blend by lambda (1 = option 1, 0 = option 2). `user call: 2, and interested in 3` (no confidence).
+Claude's recommendation: 3 as the code; round zero has no model, so lambda 1 there is forced; from round one
+the targets are computed once from the previous round's finished model (fixed numbers, no moving targets) and
+lambda 1 / 0.8 / 0 are compared on the check set. Decided (the user: "sounds good"): that. Value loss: Huber.
+Fight output: cross-entropy on won and on died per team member. The two outputs start at equal weight on a
+similar scale. A bet to place at round one: the user's lambda 0 against the blend.
