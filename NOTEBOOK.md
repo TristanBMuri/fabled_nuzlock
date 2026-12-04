@@ -4415,3 +4415,9 @@ remaining fights plus the next fight's outcome (won, and per team member whether
 3 the next fight only, the long view by simulated lookahead. `user call: 2 70%`. Claude's recommendation: 2
 (seven clean labels a fight next to one noisy one, and the fight head is the trigger the den rule needs).
 Decided: 2. Not measured yet: how noisy "remaining fights" is from a fixed state (the branched check set gives it).
+**Model design, decision 3: the inputs (2026-12-04).** Options: 1 hand-made summaries (30-50 numbers a state:
+enemy mons without / with exactly one safe answer per fight ahead, box mons that are the only safe answer to
+something ahead and how many of them are in the six, box size, fights to the boss, cap, open dens); 2 one
+vector per mon read as a set (raw facts as types / stats / move properties, never a species identity; matchup
+cells; in the six; timeline); 3 both in that order, the summary model kept as a baseline, both judged on the
+branched check set. `user call: 3 90%`. Claude's recommendation: 3. Decided: 3.
