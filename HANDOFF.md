@@ -17,7 +17,7 @@ on with the next item. A bet cannot be asked: write your own bet into the notebo
   catchable before her (wild, gifts, dens; `rr_probe.pools`, the level cap) are a safe answer or a race winner
   (the matchup table over the whole pool as one box), and how many baseline runs had such a mon alive on
   arrival. Then the ceiling: the best six from the whole pool, 8 battle seeds. A table, no rule change.
-- [ ] N3 Team choice at the wall. For held-out seeds 3100-3129, the state right before Misty (runs that reach
+- [x] N3 (done: `cover`'s six wins 63% at Misty, the other candidates 46%, the best of twelve 78% = what luck gives; no better six in the box; NOTEBOOK "Team choice at the wall") Team choice at the wall. For held-out seeds 3100-3129, the state right before Misty (runs that reach
   her): `cover`'s six and up to 11 other legal sixes (`rr_team_probe.searched_cands` gives candidates), each on 8
   battle seeds, the fight only. Does any six in the box beat her clearly more often than `cover`'s?
 - [x] N4 (done: `results/rr_runs_base_held`, 100 seeds 2000-2099, mean 13.29 ± 0.72, median 14; Misty ends 34, Brock 23; 65 reach Misty, 31 beat her) Held-out baseline for later play tests: `rr_run.py --runs 100 --seed 2000 --chooser cover --out

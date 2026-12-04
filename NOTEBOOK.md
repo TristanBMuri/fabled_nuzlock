@@ -4631,3 +4631,16 @@ gave nothing, as our keep rule and ranking gate did; (2) losses are built earlie
 both papers and Go-Explore point to; (3) small effects need thousands of paired runs, so any claim of ours
 needs the paired seeds and the noise cut we now have. Not found: Powell's book, Bertsekas's rollout books,
 Shapley's original, Grabisch & Roubens.
+**Team choice at the wall (2026-12-04 night, N3; `logs/rr_wall18.jsonl`).** 29 of 40 scripted runs (seeds
+3100-3139) reach Misty; from each box `cover`'s six and 11 `searched` candidate sixes, 8 battle seeds each.
+- `cover`'s six wins 63% with 3.2 deaths. The other candidates win 46% on average with 4.0 deaths (−17 ± 4
+  points against `cover`'s). 1.9 of 11 candidates beat `cover`'s six in a box.
+- The best of the twelve wins 78%. If all twelve were exactly as good as `cover`'s six, picking the best of
+  twelve on 8 fights each would give 79% by luck alone. So there is no sign of a better six in the box.
+- By her mons without a safe answer in the six: 2 → 86% won, 1.8 deaths (51 sixes); 3 → 59%, 3.5 (108);
+  4 → 32%, 4.8 (147); 5 → 26%, 5.1 (41).
+Claude's bet before reading: some six 2 of 8 better in about half the boxes (it was 10 of 29, and luck explains
+it), the candidates on average no better than `cover`'s (they are clearly worse). Reading: at the wall the
+team choice is already at its ceiling for the box; `cover` picks about the best six there is. With N2 (the
+right six from the whole pool wins 9 of 9) this puts the lost fights upstream: in what is caught and what
+survives until Misty, not in the six on the day.
