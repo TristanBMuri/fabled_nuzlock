@@ -4233,3 +4233,10 @@ where the losses are) with a different battler; it spreads its deaths differentl
 like-for-like replacement of `bdsp_pp`: the player changed (full-information MCTS, risk battles at 100
 iterations) together with the simulator. BDSP stays saturated up to the Champion on this path too. Also: the 47
 vanilla tests RR changes on purpose are now ignored under the `rr` feature (rr: 1069 pass, 0 fail).
+
+**Decision (the user, 2026-12-04): both mon models stay.** BDSP keeps lasting mons that level and evolve
+(`nuzlocke_env.py`), Radical Red rebuilds each mon at the level cap (`rr_run.py`). Claude's recommendation was one
+model (rebuild at the cap); the user chose to keep both. Cost accepted: a further game is fitted to one of the two.
+Tests of RR's own additions (asked): all 28 new abilities and all 27 new moves are named in a `test_rr_*.rs`
+test; of the changed ones 28 of 32 abilities and 76 of 461 moves (most move changes are numbers); of 40 new
+items 6 (the rest are mega stones, covered by the mega mechanism's tests, and items without a battle effect).
