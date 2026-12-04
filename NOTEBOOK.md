@@ -4544,3 +4544,20 @@ that ends without a death is not played out again), and asked how option 1 would
   follows is played once per box the fight leaves (by who died), as the mean of 8 scripted continuations, and
   shared by every six that leaves that box. A deathless win is the same box for all four sixes, so their
   difference there is exactly zero. Running: seeds 3000-3039 → `logs/rr_check1.jsonl.gz`.
+**Ranking gate with the noise cut: still not passed (2026-12-04 night, N1; `logs/rr_check1.jsonl.gz`, the same
+40 states, 8 battle seeds a six, the rest of the run shared per box the fight leaves, 8 continuations;
+`rl/run_value.py --check FILE`).** Claude's bet before reading: still no real difference (70%); the user placed none.
+- Noise: SD across battle seeds, same state and six, 1.14 fights (3.14 before the cut); SD between the sixes
+  of a state 0.60; the sixes differ at all in 32 of 40 states.
+- The model's first-ranked six by remaining fights: the script's in 17 of 40; against the script's six
+  −0.13 ± 0.13 fights, +0.06 ± 0.07 deaths. By fewest predicted deaths −0.22 ± 0.14. By win chance it picks
+  the script's six 37 times.
+- Random variations against the script's six −0.37 ± 0.22 fights. The best of the four in hindsight +0.48
+  (an upper bound that still contains selection on noise).
+- Within a state, predicted ~ real: remaining fights +0.20, deaths +0.26, won +0.52 (13 states).
+Reading: the user's selective cut removes almost two thirds of the noise, and the answer stays the same. The
+model sees a little of which six is better (correlations 0.2-0.5) but not enough to beat `cover`'s six, and
+there is little to gain: among `cover`'s six and three random variations the best one is under half a fight
+ahead even in hindsight. One-fight variations around `cover` are not where runs are decided. The play gate
+is not run. What is still untested: sixes that are not random (the `searched` candidates), and choices kept
+up over several fights.

@@ -95,6 +95,45 @@ def logloss(p, y) -> float:
     return -sum(math.log(min(max(q, 1e-6), 1 - 1e-6) if t else 1 - min(max(q, 1e-6), 1 - 1e-6)) for q, t in zip(p, y)) / len(y)
 
 
+def check(net, mu, sd, path: str) -> None:
+    """The ranking gate on a branched check set (scripts/rr_data.py --check): per state several sixes with
+    their real outcomes `outs` = [[won, deaths in the fight, fights cleared from here]] per battle seed."""
+    import statistics as st
+    rows = [json.loads(x) for x in gzip.open(path, "rt")]
+    T = tensors([{**r, "died": [False] * len(r["team"]), "left": 0, "won": True} for r in rows], mu, sd)
+    with torch.no_grad():
+        v, w, d = net(T[0], T[1])
+    deaths = (torch.sigmoid(d) * T[2]).sum(1).tolist()
+    states = defaultdict(list)
+    for r, a, b, c in zip(rows, (v * 10).tolist(), torch.sigmoid(w).tolist(), deaths):
+        o = r["outs"]
+        states[r["seed"]].append({"script": not r["deviated"], "value": a, "win": b, "deaths": -c, "left": st.mean(x[2] for x in o),
+                                  "died": st.mean(x[1] for x in o), "won": st.mean(x[0] for x in o), "sd": st.pstdev(x[2] for x in o)})
+    S = list(states.values())
+    se = lambda x: st.stdev(x) / len(x) ** 0.5
+    print(f"\ncheck set {path}: {len(S)} states, {len(rows)} sixes, {len(rows[0]['outs'])} battle seeds each")
+    print(f"  fights cleared, same state and six, SD across battle seeds {st.mean(x['sd'] for s in S for x in s):.2f}; "
+          f"SD between the sixes of a state {st.mean(st.pstdev(x['left'] for x in s) for s in S):.2f}; "
+          f"states where the sixes differ at all {sum(len({round(x['left'], 3) for x in s}) > 1 for s in S)}")
+    script = lambda s: next(x for x in s if x["script"])
+    for key, name in (("value", "most remaining fights"), ("deaths", "fewest deaths"), ("win", "highest win chance")):
+        top = [max(s, key=lambda x: x[key]) for s in S]
+        dl, dd = [t["left"] - script(s)["left"] for t, s in zip(top, S)], [t["died"] - script(s)["died"] for t, s in zip(top, S)]
+        print(f"  first-ranked by {name}: the script's six in {sum(t['script'] for t in top)}/{len(S)}; against the script's six "
+              f"{st.mean(dl):+.2f} ± {se(dl):.2f} fights, {st.mean(dd):+.2f} ± {se(dd):.2f} deaths in the fight")
+    rnd = [st.mean(x["left"] for x in s if not x["script"]) - script(s)["left"] for s in S if len(s) > 1]
+    best = [max(x["left"] for x in s) - script(s)["left"] for s in S]
+    print(f"  random variations against the script's six {st.mean(rnd):+.2f} ± {se(rnd):.2f} fights; the best six in hindsight {st.mean(best):+.2f}")
+
+    def corr(a, b):
+        ma, mb = st.mean(a), st.mean(b)
+        den = (sum((x - ma) ** 2 for x in a) * sum((y - mb) ** 2 for y in b)) ** 0.5
+        return sum((x - ma) * (y - mb) for x, y in zip(a, b)) / den if den else None
+    for key, real, name in (("value", "left", "remaining fights"), ("deaths", "died", "deaths (sign flipped)"), ("win", "won", "won")):
+        cs = [c for s in S if (c := corr([x[key] for x in s], [(-1 if real == "died" else 1) * x[real] for x in s])) is not None]
+        print(f"  within a state, predicted ~ real {name}: correlation {st.mean(cs):+.2f} over {len(cs)} states with any difference")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--data", default="logs/rr_round0.jsonl.gz")
@@ -102,6 +141,7 @@ def main() -> None:
     ap.add_argument("--held", type=float, default=0.2, help="share of the seeds held out")
     ap.add_argument("--epochs", type=int, default=3000)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--check", help="a branched check set: the ranking gate, with the model fitted on all of --data")
     args = ap.parse_args()
     torch.manual_seed(args.seed)
     rows = [json.loads(x) for x in gzip.open(args.data, "rt")]
@@ -109,7 +149,7 @@ def main() -> None:
     cut = seeds[int(len(seeds) * (1 - args.held))]
     val_cut = seeds[int(len(seeds) * (1 - args.held) * 0.85)]  # the network's early stopping: the last training seeds
     tr, va, te = ([r for r in rows if lo <= r["seed"] < hi] for lo, hi in ((0, val_cut), (val_cut, cut), (cut, 10 ** 9)))
-    fit = tr if args.hidden else tr + va
+    fit = rows if args.check else tr if args.hidden else tr + va
     X = tensors(fit)
     mu, sd = X[6], X[7]
     net = Net(args.hidden)
@@ -129,6 +169,8 @@ def main() -> None:
                 break
     if state:
         net.load_state_dict(state)
+    if args.check:
+        return check(net, mu, sd, args.check)
     T = tensors(te, mu, sd)
     with torch.no_grad():
         v, w, d = net(T[0], T[1])

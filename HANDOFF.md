@@ -8,7 +8,7 @@ the run interface and the seven model-design decisions). **No RL design decision
 item reaches one, write the options, the basis for each and your recommendation under "For the morning" and go
 on with the next item. A bet cannot be asked: write your own bet into the notebook entry before reading a result.
 
-- [ ] N1 Ranking gate with the noise cut. `logs/rr_check1.jsonl.gz` (40 states, 4 sixes, 8 battle seeds, the rest
+- [x] N1 (done: noise 3.14 → 1.14 fights, the model's first-ranked six −0.13 ± 0.13 against the script's, gate not passed; NOTEBOOK "Ranking gate with the noise cut") Ranking gate with the noise cut. `logs/rr_check1.jsonl.gz` (40 states, 4 sixes, 8 battle seeds, the rest
   of the run shared per box the fight leaves). Fit the linear model on `logs/rr_round0.jsonl.gz`, score the
   sixes (the analysis of `rr_check0` is in the notebook entry "Ranking gate: not passed"; make it a `--check FILE`
   option of `rl/run_value.py`). Report: noise now, the model's first-ranked six against the script's, the
