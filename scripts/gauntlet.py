@@ -133,7 +133,7 @@ class Mon:
     nature: str | None = None          # None = neutral (Serious)
     evs: dict | None = None            # None = PLAYER_EVS; trainers carry the sheet's spread
     ivs: dict | None = None            # None = PLAYER_IVS
-    no_mega: bool = False              # a 'key~' candidate: its mega stone stays in the bag
+    stone: str = ""                    # the one mega stone it may hold ("" = any of its own, "-" = none: a 'key~' candidate)
 
     def pack(self) -> str:
         """Showdown packed string (nick|species|item|ability|moves|nature|evs|gender|
@@ -288,7 +288,7 @@ def item_value(m: Mon, item: dict, md: dict, types: set[str]) -> float:
     the item's flat value (Leftovers 1.25); an `nfe` item (Eviolite) only for a mon that
     still evolves; a mega stone only for its own species (3.0: always first). 1.0 = nothing."""
     if "mega" in item:
-        return 3.0 if to_id_str(m.species) == item["mega"] and not m.no_mega else 1.0
+        return 3.0 if to_id_str(m.species) == item["mega"] and m.stone in ("", to_id_str(item["name"])) else 1.0
     if item.get("nfe") and not load_game()["evolutions"].get(m.species):
         return 1.0
     if "flat" in item:
@@ -306,10 +306,14 @@ def item_value(m: Mon, item: dict, md: dict, types: set[str]) -> float:
 
 def mega_stone(species: str, progress: int | None) -> str | None:
     """The mega stone of `species` in hand at trainer `progress` (items.json), if any."""
-    if progress is None:
-        return None
+    return next(iter(mega_stones(species, progress)), None)
+
+
+def mega_stones(species: str, progress: int | None) -> list[str]:
+    """Every mega stone of `species` in hand at trainer `progress` (Charizard and Mewtwo have two)."""
     sid = to_id_str(species)
-    return next((k for k, v in load_game()["items"].items() if v.get("mega") == sid and v["before_trainer"] <= progress), None)
+    return [] if progress is None else sorted(k for k, v in load_game()["items"].items()
+                                              if v.get("mega") == sid and v["before_trainer"] <= progress)
 
 
 def copies(item: dict, progress: int) -> int:
@@ -372,8 +376,8 @@ def _evo_due(species: str, e: dict, level: int, caught_level, trainer_idx) -> bo
 
 def split_evo_key(species: str) -> tuple[str, str | None]:
     """Split a branch-pinned species key ('eevee>jolteon' -> ('eevee', 'jolteon'); 'bronzor' -> ('bronzor', None)).
-    A trailing '~' (the candidate that leaves its mega stone in the bag) is dropped."""
-    species = species.rstrip("~")
+    A '~...' suffix (the mega stone choice: 'key~' none, 'key~charizarditey' that one) is dropped."""
+    species = species.split("~")[0]
     if ">" in species:
         base, target = species.split(">", 1)
         return base, target or None
@@ -382,7 +386,7 @@ def split_evo_key(species: str) -> tuple[str, str | None]:
 
 def base_species(species: str) -> str:
     """Caught/base species id from a plain or branch-pinned key ('eevee>jolteon' -> 'eevee')."""
-    return species.split(">", 1)[0].rstrip("~")
+    return species.split(">", 1)[0].split("~")[0]
 
 
 def format_species(sp: str, evolved: str | None = None) -> str:

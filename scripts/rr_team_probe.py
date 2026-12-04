@@ -55,11 +55,13 @@ from poke_env.data import to_id_str  # noqa: E402
 import rr_probe as rp  # noqa: E402
 from rr_postmortem import attribution  # noqa: E402  (sets gauntlet.GAME = "rr", injects the mod data)
 from gauntlet import (STATS, Mon, assign_items, base_species, encounter_moves, evolve,  # noqa: E402
-                      expand_branches, format_species, load_game, mega_stone, pack_team, split_evo_key)
+                      expand_branches, format_species, load_game, mega_stone, mega_stones, pack_team, split_evo_key)
 
 SHORT, TOP = 24, 6
-MEGA_FORM = {k: to_id_str(v["megaStone"]) for k, v in json.load(open(rp.RR / "mod_data.json"))["items"].items()
-             if "megaStone" in v}  # stone id -> the mega form's species id
+_MOD = json.load(open(rp.RR / "mod_data.json"))  # stone id -> the mega form's (species name, ability)
+MEGA_FORM = {k: (f["name"], f["abilities"]["0"]) for k, v in _MOD["items"].items()
+             if (f := _MOD["species"].get(to_id_str(v.get("megaStone") or "")))}
+del _MOD
 SCREEN_KEEP = 3  # --chooser searched: the screen's best sixes replayed on the table's seeds
 GREEDY_N, SUBSETS = 4, 150
 
@@ -124,9 +126,10 @@ def build_mon(species: str, cap: int, known: dict, progress: int, boss: dict | N
                                  progress, boss)
     if not moves:
         return None
-    plain = species.endswith("~")  # the candidate without its mega stone (expand_box)
-    m = Mon(ev, cap, moves, ability=ability, item=None if plain else mega_stone(ev, progress), caught_level=5,
-            nature=rp.choose_nature(ev, moves, known, boss, cap), no_mega=plain)
+    _, plain, want = species.partition("~")  # the stone choice (playable): 'key~' none, 'key~stone' that one
+    item = None if plain and not want else want or mega_stone(ev, progress)
+    m = Mon(ev, cap, moves, ability=ability, item=item, caught_level=5,
+            nature=rp.choose_nature(ev, moves, known, boss, cap), stone=item or "-" if plain else item or "")
     m.evs = dict.fromkeys(STATS, 0)
     return m
 
@@ -313,8 +316,8 @@ def fits(ctx, team, c: str) -> bool:
     """May box key c join the team: not in it, a free slot for its caught mon (ctx.slot_limits: a
     branch or the no-stone candidate uses the same mon), and one mega stone per team."""
     limits = getattr(ctx, "slot_limits", None)
-    b, twin = base_species(c), c.rstrip("~")
-    if any(t.rstrip("~") == twin for t in team) or (limits is not None and sum(base_species(t) == b for t in team) >= limits.get(b, 1)):
+    b, twin = base_species(c), c.split("~")[0]
+    if any(t.split("~")[0] == twin for t in team) or (limits is not None and sum(base_species(t) == b for t in team) >= limits.get(b, 1)):
         return False
     return not (stone(ctx, c) and any(stone(ctx, t) for t in team))
 
@@ -333,9 +336,8 @@ def matchup_rows(ctx, keys) -> dict:
     for s in keys:
         if (m := mon_of(ctx, s)) is None:
             continue
-        mega = MEGA_FORM.get(stone(ctx, s) or "")
-        if mega in ctx.known:
-            m = dataclasses.replace(m, species=ctx.known[mega]["name"], ability=ctx.known[mega]["abilities"]["0"])
+        if mega := MEGA_FORM.get(stone(ctx, s) or ""):
+            m = dataclasses.replace(m, species=mega[0], ability=mega[1])
         mons[s] = m
     return rows_for(ctx.bridge, rp.FMT, mons, ctx.enemy_packed, ctx.arena)
 
@@ -364,7 +366,8 @@ def playable(ctx, species: list[str]) -> list[str]:
     """The run rules every stage applies: buildable, one per evolved species (dupes clause), no
     Truant, no Ditto / Smeargle (poke-env: Transform / Sketch). A mon whose mega stone is in hand
     is two candidates: `key` holds it, `key~` leaves it in the bag for another item (the user,
-    2026-12-04: a mega is not always the better form, and only one mon can mega)."""
+    2026-12-04: a mega is not always the better form, and only one mon can mega); a second stone
+    (Charizardite Y) is a third, `key~stone`."""
     out, seen = [], set()
     for sp in species:
         m = mon_of(ctx, sp)
@@ -372,8 +375,8 @@ def playable(ctx, species: list[str]) -> list[str]:
             continue
         seen.add(m.species)
         out.append(sp)
-        if stone(ctx, sp):
-            out.append(sp + "~")
+        if "~" not in sp and (stones := mega_stones(m.species, ctx.progress)):
+            out += [f"{sp}~{k}" for k in stones[1:]] + [sp + "~"]
     return out
 
 

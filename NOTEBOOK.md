@@ -4311,3 +4311,8 @@ should fire rarely, and where it fires often the catch is taken early anyway. De
 action of the run interface (benchmark v0 / P1), not a tuned baseline rule. Until the planner has such an
 estimate (Radical Red has none today: `cover` gives no win chance) the baseline is `--dens now`,
 `results/rr_runs_dens_now` (mean 15.64), which is also the limit of a rule that fires often.
+**Mega leftovers closed (2026-12-04).** A second stone is its own candidate (`key~charizarditey`; `Mon.stone`
+pins which stone a candidate may hold, so `assign_items` cannot swap X for Y), and the mega forms come from
+`mod_data.json`, so all 54 stones have one (Steelix, Coalossal, Tyranitar, Latios, Orbeetle were read as the
+base form). Check at fight 85: Charizard X 4 safe answers, Y 2, none 1. No baseline change possible (first
+stone at fight 44).
