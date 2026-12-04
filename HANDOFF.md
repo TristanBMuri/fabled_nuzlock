@@ -43,10 +43,12 @@ on with the next item. A bet cannot be asked: write your own bet into the notebo
   mons of a box are worth anything, and whether worth follows strength on paper (base stat total), the six, or
   the matchup table (safe answers to Misty). This is also the "needed" of the hindsight oracle (S0).
 - [x] M2 (done: Brock 92% won with every mon answered down to 49% with three unanswered, the pool's six wins 9 of 9; Surge: the pool's `cover` six wins only 4 of 9; NOTEBOOK) The walls table of N2 for Brock (#6, ends 23 of 100 held-out runs) and Lt. Surge (#26, 11).
-- [ ] M3 An upper bound for encounter routing (TODO G0; a measurement, not a legal run): each location gives
+- [x] M3 (done: `results/rr_runs_routed`, 21.36 against 15.39 fights, +5.97 ± 1.07; Misty 34 of 35 won against 14 of 31; an upper bound, not a legal run; NOTEBOOK) An upper bound for encounter routing (TODO G0; a measurement, not a legal run): each location gives
   the species of its table with the most safe answers to the next boss instead of a random draw; `cover`, the 36
   baseline seeds, paired. Labelled as an upper bound wherever it is reported.
 - [x] M4 (not run: M1 shows no worths above the noise for single mons) M1 at an early state (before fight #7, after Brock) for the same seeds, if M1 shows worths above the noise.
+
+- [ ] M5 M3 on the 100 held-out seeds (`results/rr_runs_routed_held`, against `rr_runs_base_held`).
 
 **Limits, in full.** Git only through `distrobox-host-exec git`; work on branch `rr/overnight`; commit locally
 after each finished item (results logs without poke-env WARNING lines); never commit on main, never push, never
@@ -99,8 +101,13 @@ unverified, the decisions waiting under "For the morning").
    - c. Vary the catches: let the agent choose which location's draw to take or redo (encounter routing, TODO
      G0), since the wall is lost by what the box lacks.
    - d. Restart from saved states before the wall (Go-Explore sense) and explore from there, instead of whole runs.
-   Recommendation: a first (it is cheap with `RRGame.clone`, gives the labels the value model is meant to
-   predict, and tells which mons are worth anything), then c, because N2 says the lever is the box.
+   Recommendation, revised after M1 and M3: c. Measured at night: a (a single mon's worth) has a standard
+   error of 1.06 fights at 8 battle seeds, so single worths are mostly noise and the labels would be too; the
+   routing upper bound (every location gives its best species against the next boss) clears 21.36 fights
+   against 15.39 (+5.97 ± 1.07) and beats Misty 34 of 35 times. So the decision with the most room is which
+   mon a location gives. What needs your call: which legal means the agent gets (dupes clause, Repel, delayed
+   encounters, a choice of method per location), and whether the paper's question is reworded from "which
+   members the fights ahead still need" towards "which catches the fights ahead need".
 
 
 **2026-12-03: direction = a paper; start here** (`project_overview.md` → "Paper roadmap"; NOTEBOOK.md last entry).

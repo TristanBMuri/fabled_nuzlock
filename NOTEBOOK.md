@@ -4685,3 +4685,29 @@ standard error of 0.5), which costs about 80 minutes of ten workers per state. A
 learn worths that its training labels show with this much noise; pooling over mons with the same table row is
 what makes the signal visible. M4 (the same at an early state) is not run: the condition, worths above the
 noise for single mons, is not met.
+**Routing upper bound, started (2026-12-05 night, M3).** `rr_arms.py --arm routed`, the 36 baseline seeds:
+every location gives the species of its tables with the most safe answers to the next boss (not a legal run;
+an upper bound for encounter routing). Claude's bet before reading: at least +5 fights over the baseline's
+15.39 and clearly more runs past Misty (60%).
+**Routing upper bound (2026-12-05 night, M3; `results/rr_runs_routed`, the 36 baseline seeds, paired).** Every
+location gives the species of its tables with the most safe answers to the next boss (the matchup table at
+that boss); everything else as the baseline. Not a legal run: an upper bound for what choosing catches can do.
+
+| | Baseline | Routed |
+|---|---|---|
+| Mean fights cleared | 15.39 | 21.36 (+5.97 ± 1.07; 30 further, 6 less) |
+| Median | 14 | 21 |
+| Brock | 32 of 36 won, 1.3 deaths | 36 of 36, 0.1 deaths |
+| Misty | 14 of 31 won, 4.3 deaths | 34 of 35, 1.1 deaths |
+| Lt. Surge | 2 of 7 won | 13 of 22, 3.6 deaths |
+| Runs end at | Misty 17, Brendan 5, Surge 5, Brock 4 | Brendan 9, Surge 9, Picnicker Dana 6, Picnicker Alicia 3 |
+
+Deaths a run 15.7 against 12.5 (longer runs). Two runs first crashed at the Ghost (#40 has no team data for
+the boss table); fixed by taking the next boss with data, both rerun (32 and 34 fights).
+Claude's bet before reading: at least +5 fights and clearly more runs past Misty; outcome +5.97, Misty from
+45% to 97%. Reading: this is the first lever today that moves runs, and by a lot. Which mon a location gives
+decides the walls; with the right catches Brock and Misty stop being walls and the next ones are the second
+Brendan fight (#23) and Lt. Surge. The bound is generous (a free pick from each table) and narrow (it only
+looks at the next boss, so it does not prepare Surge while Misty is ahead). How much of it a legal run can
+reach (dupes clause, Repel, delayed encounters, TODO G0 / G1) is the open question. Running: the same on the
+100 held-out seeds (M5).

@@ -55,10 +55,14 @@ class Routed(rr.RRGame):
 
     def best(self, t: int) -> dict:
         """{species: (safe answers, races won, summed margin)} against the next boss from fight t on."""
-        boss = next((x for x in self.fights[self.i:] if rr_state.BOSS(x)), self.fights[-1])
         cache = self.__dict__.setdefault("scores", {})
+        for boss in [x for x in self.fights[self.i:] if rr_state.BOSS(x)] + [self.fights[-1]]:
+            try:  # the next boss with team data (the Ghost at #40 has none)
+                ctx = cache.get(boss) or tp.setup(rr.probe_args(self.seed, "cover"), f"#{boss}", announce=False)
+                break
+            except KeyError:
+                continue
         if boss not in cache:
-            ctx = tp.setup(rr.probe_args(self.seed, "cover"), f"#{boss}", announce=False)
             keys = tp.expand_box(ctx, [s for s in ctx.pool if tp.mon_of(ctx, s) is not None and s != "nincada"])
             rows, cache[boss] = tp.matchup_rows(ctx, keys), {}
             for k in keys:
