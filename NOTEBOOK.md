@@ -4371,3 +4371,21 @@ V learns, which is the paper's claim; the price sweep showed a set price moves t
 The interface as decided today: steps = catch offer, team, loadout, each with a scripted default; state = box
 with per-mon timelines, fights ahead, items in hand and arriving, open dens with pools; a mon = raw facts plus
 matchup numbers up to the next boss; reward = +1 per fight won. Open: the discount.
+**Run interface, decision 5: the discount (2026-12-04, open).** Options: 1 gamma 1; 2 gamma 0.99; 3 gamma
+0.95. `user call: 2 50%`. Claude's recommendation: 1, with gamma kept as a parameter of the value targets so
+0.99 per fight can be compared once a model exists. Basis: runs are short (median 14 fights), so the noise an
+undiscounted target adds is small; a fight has three steps (catch, team, loadout), so a discount per step is
+0.99^3 per fight unless it is applied per fight; discounting works against valuing a mon for a far fight.
+Waiting for the user's decision.
+Decided (the user: "if you think 1 works at all I am on board with 1"): gamma 1, kept as a parameter applied
+per fight, 0.99 as a comparison once a model exists.
+**The run interface, built (2026-12-04).** As decided, on the Radical Red game: `RRGame(agent=("catch",
+"loadout"))` turns open dens into offers (`offer()` / `catch(1|0)`; a den passed on is asked again before the
+next fight) and splits a fight into the team step (`play(team)` fixes the six in `game.team`) and the loadout
+step (`play({key: item})`, refused if the items are not in hand that often); `RunEnv.pending` names the next
+decision. With `agent=()` everything is scripted as before (10 seeds identical to `rr_runs_table`).
+`scripts/rr_state.py` `state(game)`: the box with timelines, the fight tables up to the next boss (enemy mons,
+arena, cap, every team candidate as raw facts with its matchup cell per enemy mon), items in hand and arriving,
+open dens. Seed 1 before fight 10: 12 mons, 7 fights to Misty, 22 open dens. Not in it yet: BDSP (its game
+object has `future` only), a den catch taken by the agent draws from another random stream than the scripted
+`--dens now`, so "agent always catches" is not seed-identical to the baseline.

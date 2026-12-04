@@ -54,7 +54,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from poke_env.data import to_id_str  # noqa: E402
 import rr_probe as rp  # noqa: E402
 from rr_postmortem import attribution  # noqa: E402  (sets gauntlet.GAME = "rr", injects the mod data)
-from gauntlet import (STATS, Mon, assign_items, base_species, encounter_moves, evolve,  # noqa: E402
+from gauntlet import (STATS, Mon, assign_items, base_species, copies, encounter_moves, evolve,  # noqa: E402
                       expand_branches, format_species, load_game, mega_stone, mega_stones, pack_team, split_evo_key)
 
 SHORT, TOP = 24, 6

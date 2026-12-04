@@ -36,6 +36,12 @@ class RunEnv:
         return self.game.offer()
 
     @property
+    def pending(self) -> str:
+        """The decision the next step() answers: "catch" (an offer), "loadout" (the six are fixed, the
+        action is their items; only a game that splits the fight, rr_run.RRGame(agent=...)), else "team"."""
+        return "catch" if self.game.offer() else "loadout" if getattr(self.game, "team", None) else "team"
+
+    @property
     def box(self) -> list:
         return self.game.box()
 

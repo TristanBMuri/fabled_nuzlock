@@ -43,16 +43,28 @@ def probe_args(seed: int, chooser: str) -> argparse.Namespace:
         engine_opp="ai", sets="best4", alt=0, out=None)
 
 
-def fight(seed: int, chooser: str, t: int, box: list[str], team: tuple | None = None) -> dict:
+def fight(seed: int, chooser: str, t: int, box: list[str], team: tuple | None = None, items: dict | None = None,
+          play: bool = True) -> dict:
     """One mandatory fight with the living box: `team` (keys of the box) or the chooser's six, one
-    searched battle."""
+    searched battle. items: {team key: held item id or None} instead of the automatic assignment
+    (checked against the copies in hand). play=False: only the six ({"t", "keys"}), nothing is played."""
     try:
         ctx = tp.setup(probe_args(seed, chooser), f"#{t}", announce=False)
     except KeyError as e:  # no team data for this fight: skip it
         return {"t": t, "name": ORDER[t]["name"], "skipped": str(e)}
     alive = [sp for sp in box if tp.mon_of(ctx, sp) is not None]
     team = tp.choose(ctx, alive) if team is None else team
+    if not play:
+        ctx.bridge.close()
+        return {"t": t, "keys": list(team)}
     party = tp.team_mons(ctx, team)
+    for m, s in zip(party, team):
+        if items and s in items:
+            m.item = items[s]
+    hand = tp.load_game()["items"]
+    for k in {m.item for m in party if m.item}:
+        if k not in hand or hand[k]["before_trainer"] > ctx.progress or sum(m.item == k for m in party) > tp.copies(hand[k], ctx.progress):
+            raise ValueError(f"item {k} is not in hand that often before fight #{t}")
     from ai_util.matchup import edge, race, safe  # what the matchup table says about this six (to validate it)
     rows, foes = tp.matchup_rows(ctx, team), [to_id_str(x.split("|")[0]) for x in ctx.enemy_packed.split("]")]
     cells = lambda e: [rows[c][e] for c in rows if e in rows[c]]
@@ -92,8 +104,11 @@ class RRGame:
     """Radical Red's run for run_env.RunEnv (the model in the module docstring): the box holds
     species keys, every encounter is caught (no offers), a team of None is the chooser's six."""
 
-    def __init__(self, chooser: str, max_fights: int = 0, boss_weights: str | None = None, dens: str = "now"):
-        self.chooser, self.boss_weights, self.den_rule = chooser, boss_weights, dens
+    def __init__(self, chooser: str, max_fights: int = 0, boss_weights: str | None = None, dens: str = "now", agent=()):
+        """agent: the step kinds the caller decides ("catch", "loadout"; NOTEBOOK 2026-12-04: one decision a
+        step, the rest stays scripted): "catch" turns every open Raid Den into an offer (catch(1) / catch(0)),
+        "loadout" splits a fight into play(team) -> the six in `self.team`, then play(items)."""
+        self.chooser, self.boss_weights, self.den_rule, self.agent = chooser, boss_weights, dens, set(agent)
         by, self.known = self.by, _ = rp.pools()
         self.fights = [t for t in range(len(ORDER)) if f"#{t}" in by and not ORDER[t]["optional"]][:max_fights or None]
         self.of = len(self.fights)
@@ -102,7 +117,7 @@ class RRGame:
         self.seed = seed
         self.starter = random.Random(f"run-{seed}").choice(rp.STARTERS)
         self.box_, self.seen_where, self.caught = [self.starter], {"starter"}, {self.starter}
-        self.i, self.won, self.lost = 0, 0, False
+        self.i, self.won, self.lost, self.team, self.passed = 0, 0, False, None, set()
         self.arrive()
         return self.starter
 
@@ -112,7 +127,8 @@ class RRGame:
         if self.fight() is None:
             return
         t = self.fights[self.i]
-        for sp, where in rp.sample_box(random.Random(f"run-{self.seed}-{t}"), t, self.known, starter=self.starter, dens=self.den_rule):
+        for sp, where in rp.sample_box(random.Random(f"run-{self.seed}-{t}"), t, self.known, starter=self.starter,
+                                      dens="off" if "catch" in self.agent else self.den_rule):
             key = where.split(" / ")[0]  # the location (a wild encounter), the gift or the Raid Den
             if key in self.seen_where:
                 continue
@@ -121,8 +137,28 @@ class RRGame:
                 self.caught.add(sp)
                 self.box_.append(sp)
 
-    def offer(self) -> None:
-        return None
+    def offer(self) -> tuple | None:
+        """The next open Raid Den the agent has not answered before this fight: (den, {stars: [species]})."""
+        if "catch" not in self.agent or self.fight() is None or self.team:
+            return None
+        t = self.fights[self.i]
+        return next(((name, tl[0][1]) for name, tl in self.dens().items()
+                     if tl[0][0] == t and tl[0][1] and name not in self.passed), None)
+
+    def catch(self, k: int) -> None:
+        """k = 1: the den's catch (a random star level it shows, a random species of it not caught yet;
+        the den is used up either way), k = 0: not before this fight."""
+        name, pools = self.offer()
+        if not k:
+            self.passed.add(name)
+            return
+        rng = random.Random(f"run-{self.seed}-den-{name}-{self.fights[self.i]}")
+        species = [s for s in pools[rng.choice(sorted(pools))] if s in self.known and s not in self.caught]
+        self.seen_where.add(f"den {name}")
+        if species:
+            sp = rng.choice(species)
+            self.caught.add(sp)
+            self.box_.append(sp)
 
     def box(self) -> list[str]:
         return self.box_
@@ -162,14 +198,24 @@ class RRGame:
     def cleared(self) -> int:
         return self.won
 
-    def play(self, team: tuple | None = None) -> list[dict]:
-        """The next fight with data (a fight without is logged as skipped), then the next encounters."""
-        rows = []
+    def play(self, action=None) -> list[dict]:
+        """The next fight with data (a fight without is logged as skipped), then the next encounters.
+        action: the team (None = the chooser's six). With "loadout" in `agent` that call only fixes the
+        six (`self.team`, no rows), and the next call's action is the items ({key: item}, None = automatic)."""
+        rows, team, items = [], action, None
+        if "loadout" in self.agent and self.team is None:
+            six = fight(self.seed, self.chooser, self.fights[self.i], self.box_, action, play=False)
+            if "keys" in six:
+                self.team = tuple(six["keys"])
+                return rows
+        elif self.team:
+            team, items, self.team = self.team, action, None
         while self.fight() is not None:
             t = self.fights[self.i]
             self.i += 1
+            self.passed.clear()
             boss = self.boss_weights and ORDER[t]["effect"]  # a fight with a field effect = a gym leader or story boss
-            args = (self.seed, self.chooser, t, self.box_, team)
+            args = (self.seed, self.chooser, t, self.box_, team, items)
             row = fight_with(self.boss_weights, *args) if boss else fight(*args)
             rows.append(row)
             if "skipped" in row:
