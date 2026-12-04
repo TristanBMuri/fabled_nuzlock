@@ -13,7 +13,7 @@ on with the next item. A bet cannot be asked: write your own bet into the notebo
   sixes (the analysis of `rr_check0` is in the notebook entry "Ranking gate: not passed"; make it a `--check FILE`
   option of `rl/run_value.py`). Report: noise now, the model's first-ranked six against the script's, the
   within-state correlations. Claude's bet, placed 2026-12-04: still no real difference, 70%.
-- [ ] N2 Why Misty is the wall (fight #18 ends 17 of 36 baseline runs). For each of her six mons: which species
+- [x] N2 (done: no safe answer to Mantine exists, Starmie and Ludicolo have 2-3; runs win 88 / 53 / 35% with 2 / 3 / 4 of her mons unanswered; the best sixes from the whole pool win 9 of 9; NOTEBOOK "Why Misty is the wall") Why Misty is the wall (fight #18 ends 17 of 36 baseline runs). For each of her six mons: which species
   catchable before her (wild, gifts, dens; `rr_probe.pools`, the level cap) are a safe answer or a race winner
   (the matchup table over the whole pool as one box), and how many baseline runs had such a mon alive on
   arrival. Then the ceiling: the best six from the whole pool, 8 battle seeds. A table, no rule change.
@@ -49,7 +49,10 @@ unverified, the decisions waiting under "For the morning").
 
 ### For the morning
 
-(empty)
+1. **Shedinja is playable although the hardcore sheet says it is unobtainable** (`nincada>shedinja` is a
+   candidate; in a played team in 2 of 36 baseline runs and 8 of 100 held-out runs). Fix: drop the branch for
+   Radical Red (one line where the candidates are expanded), then replay both baselines and round zero.
+   Recommendation: fix it; not done at night because it moves every baseline number.
 
 
 **2026-12-03: direction = a paper; start here** (`project_overview.md` → "Paper roadmap"; NOTEBOOK.md last entry).

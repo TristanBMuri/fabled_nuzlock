@@ -4565,3 +4565,32 @@ up over several fights.
 ± 0.72 fights (SD 7.2), median 14, 13.2 deaths a run; ended by Misty 34, Brock 23, Lt. Surge 11, Archer 9,
 Brendan 7. 65 runs reach Misty, 31 beat her; 3 runs clear 30 or more, the best 39. The 36 development seeds
 (15.39) sit above this by about one standard error of their own mean (7.2 / 6 = 1.2).
+**Why Misty is the wall (2026-12-04 night, N2; no rule change).** Fight #18, cap 28, permanent rain: Politoed,
+Ludicolo, Mantine, Clodsire, Starmie, Toxicroak. The matchup table over everything catchable before her (216
+species, 225 candidates, abilities as rolled for seed 1):
+
+| Her mon | Candidates with a safe answer | Wins the race | Runs without a safe answer in the box |
+|---|---|---|---|
+| Politoed | 17 | 64 | 16% |
+| Ludicolo | 3 (Paras, Sewaddle; Shedinja) | 18 | 77% |
+| Mantine | 0 | 2 | 100% |
+| Clodsire | 27 | 34 | 7% |
+| Starmie | 2 (Smoochum; Shedinja) | 19 | 92% |
+| Toxicroak | 6 (Phanpy, Pidove, Pikipek, Zubat, Sandy Wormadam, Dustox) | 42 | 47% |
+
+The right column is the 184 round-zero runs that reach her (box 19 mons on arrival; they win 50%). By her mons
+without a safe answer in the box: 2 → 88% won, 1.4 deaths (25 runs); 3 → 53%, 4.0 deaths (80); 4 → 35%, 4.7
+deaths (79). No run has fewer than 2.
+Ceiling, six from the whole pool, 9 battle seeds each: `cover`'s six (Gyarados, Unfezant, Toucannon, Jynx,
+Boltund, Crobat) 9/9 with 1.8 deaths; two `searched` candidates 9/9 with 0.8 deaths (Carnivine, Audino,
+Blipbug, Pikipek, Sewaddle, Smoochum; Marill, Sandy Wormadam, Chinchou, Paras, Swinub, Yamper); others 8/9,
+5/9, 3/9. Where the key mons come from: Smoochum Mt. Moon B2F by day 9%; Pikipek Viridian City by day 8%;
+Sewaddle Viridian Forest by day 10%; Paras Mt. Moon B1F 20% (Route 22 at night 4%); Phanpy Route 2 10%.
+Reading: Misty is beatable every time with the right six, and the table says which box wins (each missing safe
+answer costs about 20 points of win rate and a death). Runs lose because the one random catch per location
+seldom brings Smoochum, Paras / Sewaddle and a Toxicroak answer together. So at this wall the lever is which
+mon a location gives (encounter routing, dupes, Repel, TODO G0 / G1) and keeping those mons alive for eight
+route fights, far more than the choice of six on the day. Found on the way: Shedinja is a candidate
+(`nincada>shedinja`) although the hardcore sheet says it is unobtainable; it was in a played team in 2 of the
+36 baseline runs and 8 of the 100 held-out runs. Not changed at night (it moves the baseline); under "For the
+morning".
