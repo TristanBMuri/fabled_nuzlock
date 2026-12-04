@@ -1,0 +1,12 @@
+6 fights (seed 300), 64 battles each a path. showdown: calc bot + search 9,8 vs the Python Gen 4 AI; hybrid: Showdown + Python AI, MCTS 10000 as the player; engine: MCTS 10000 vs the Rust Gen 4 AI, all on poke-engine
+
+    # trainer                    bp         win en dth en   s en
+  317 Gym Leader Candice         gym_leader   1.00   0.84   11.2
+  355 Gym Leader Volkner         gym_leader   1.00   0.25   13.4
+  401 Elite Four Bertha          elite_four   1.00   0.58    9.8
+  402 Elite Four Flint           elite_four   1.00   0.27   35.4
+  403 Elite Four Lucian          elite_four   1.00   0.95   16.0
+  404 Champion Cynthia           champion     0.69   3.22   33.1
+
+  engine    P(win) 0.948  deaths 1.018  clean wins 0.417  time 119 s
+  wall 36 s

@@ -170,6 +170,24 @@ on poke-engine where it is trusted, and on the Showdown rollout search everywher
   1.00**. The Showdown search also loses all 10 Koga boxes (`results/rr_showdown_koga10.*`): a wall
   for the sampled boxes and the planner (Tapu Lele, Hoopa-U, Chi-Yu at 68), not the engine.
 
+## BDSP and Luminescent on poke-engine (overnight 2026-12-03, `OVERNIGHT_ENGINE.md` has the numbers)
+
+- **Build.** Cargo feature `bdsp` = gen8 + `src/genx/bdsp.rs` (the held items BDSP and Luminescent
+  carry, Gen 5+ Simple, Rivalry by species gender, a Ghost's Curse, Stockpile), Python package
+  `poke_engine_bdsp` (`poke-engine/poke-engine-py-bdsp`); `uv sync --reinstall-package
+  poke-engine-bdsp` after a Rust edit; `convert.use_bdsp()`. Tests: `tests/test_bdsp*.rs`.
+- **Conformance.** `rl/bdsp_matchups.py` (the run's own boxes vs every trainer, battles stubbed),
+  `rl/bdsp_engine_diff.py`: 31% -> 98.5% of BDSP trainer positions agree with Showdown.
+- **The Gen 4 AI in Rust.** `src/genx/bdsp_ai.rs` (data: `rl/bdsp_ai_data.py`), binding
+  `bdsp_ai_choice_weighted` (every random roll enumerated); `rl/bdsp_ai_diff.py` enumerates the
+  Python AI's rolls too: the same distribution on 2777 of 2780 decisions.
+- **Fights on the engine.** `bdsp_play` (MCTS vs the AI model against the AI), `rl/bdsp_fights.py`
+  (fight by fight vs the Showdown path: same outcomes, 43x less compute), `rl/game_state.py` (the
+  starting state from a game folder, no Showdown), `rl/engine_fights.py --game <folder>`.
+- **Luminescent** (data only, AGPL, not committed): `scripts/build_luminescent.py`,
+  `data/luminescent/README.md`, `rl/lumi_gaps.py`; its changed moves load at run time
+  (`POKE_ENGINE_MOVE_PATCH`).
+
 ### The workload guess (2026-11-21, not measured)
 
 What it would take to run RR search on the Rust engine. A guess, calibrated on the Gen 8

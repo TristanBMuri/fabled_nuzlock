@@ -1,0 +1,57 @@
+$ uv run python rl/bdsp_ai_diff.py --battles 200 --workers 6
+634 p2 decisions, 200 battles, p1 = calc, full info
+  all              n= 634  agree 100.0%  p_py 0.618  tv 0.000
+  moves            n= 548  agree 100.0%  p_py 0.562  tv 0.000
+  vol. switches    n=   4  agree 100.0%  p_py 0.443  tv 0.000
+  forced switches  n=  82  agree 100.0%  p_py 1.000  tv 0.000
+  disagreement classes:
+
+$ uv run python rl/bdsp_ai_diff.py --battles 200 --p1 engine --workers 6
+606 p2 decisions, 200 battles, p1 = engine, full info
+  all              n= 606  agree 100.0%  p_py 0.612  tv 0.000
+  moves            n= 523  agree 100.0%  p_py 0.553  tv 0.000
+  vol. switches    n=   3  agree 100.0%  p_py 0.479  tv 0.000
+  forced switches  n=  80  agree 100.0%  p_py 1.000  tv 0.000
+  disagreement classes:
+
+$ uv run python rl/bdsp_ai_diff.py --battles 120 --bosses --workers 6
+693 p2 decisions, 120 battles, p1 = calc, full info
+  all              n= 693  agree 100.0%  p_py 0.694  tv 0.003
+  moves            n= 584  agree 100.0%  p_py 0.643  tv 0.003
+  vol. switches    n=   5  agree 100.0%  p_py 0.362  tv 0.000
+  forced switches  n= 104  agree 100.0%  p_py 1.000  tv 0.000
+  disagreement classes:
+
+$ uv run python rl/bdsp_ai_diff.py --battles 120 --bosses --p1 engine --workers 6
+758 p2 decisions, 120 battles, p1 = engine, full info
+  all              n= 758  agree  99.9%  p_py 0.684  tv 0.002
+  moves            n= 650  agree 100.0%  p_py 0.637  tv 0.001
+  vol. switches    n=   4  agree 100.0%  p_py 0.341  tv 0.000
+  forced switches  n= 104  agree  99.0%  p_py 0.990  tv 0.010
+  disagreement classes:
+       1  forced_switch
+
+$ uv run python rl/bdsp_ai_diff.py --battles 200 --partial-info --workers 6
+642 p2 decisions, 200 battles, p1 = calc, partial info
+  all              n= 642  agree  98.4%  p_py 0.606  tv 0.015
+  moves            n= 557  agree  98.2%  p_py 0.549  tv 0.017
+  vol. switches    n=   4  agree 100.0%  p_py 0.443  tv 0.000
+  forced switches  n=  81  agree 100.0%  p_py 1.000  tv 0.000
+  disagreement classes:
+       3  move:sandstorm_vs_stealthrock
+       2  move:bulldoze_vs_stealthrock
+       2  move:rockthrow_vs_stealthrock
+       1  move:honeclaws_vs_toxicspikes
+       1  move:defensecurl_vs_stealthrock
+       1  move:razorleaf_vs_stealthrock
+
+$ uv run python rl/bdsp_ai_diff.py --battles 120 --bosses --partial-info --workers 6
+764 p2 decisions, 120 battles, p1 = calc, partial info
+  all              n= 764  agree  98.7%  p_py 0.696  tv 0.010
+  moves            n= 654  agree  98.5%  p_py 0.648  tv 0.012
+  vol. switches    n=   3  agree 100.0%  p_py 0.381  tv 0.000
+  forced switches  n= 107  agree 100.0%  p_py 1.000  tv 0.000
+  disagreement classes:
+       6  move:rockthrow_vs_stealthrock
+       4  move:defensecurl_vs_stealthrock
+

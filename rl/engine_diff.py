@@ -37,7 +37,7 @@ MISS, TV, HP = 0.10, 0.20, 0.05
 def _engine_choice(dump, side, c):
     """The engine's name for a dump choice; the RR fork mega-evolves a stone holder on its first
     move (both sides), which the RR build names `<move>-mega`."""
-    name = convert.engine_choice(dump, side, c, convert.RR)
+    name = convert.engine_choice(dump, side, c, convert.RR or convert.BDSP)
     mega = convert.RR and dump[side].get("canMega") and convert._RR_ITEMS.get(dump[side]["pokemon"][0]["item"]) == "mega"
     return name + "-mega" if mega and c[0].startswith("move") else name
 
@@ -306,13 +306,16 @@ def main():
             if len(recs) % 25 == 0:
                 print(f"  {len(recs)} positions", flush=True)
     bridge.close()
+    report(recs, args.samples, args.format, args.show)
 
+
+def report(recs: list, samples: int, fmt: str, show: int = 5) -> None:
     n = len(recs)
     issues = [r for r in recs if r["issues"]]
     errors = [r for r in recs if "engine_error" in r]
     clean = [r for r in recs if "flags" in r]
     flagged = [r for r in clean if r["flags"]]
-    print(f"\n{n} positions, {args.samples} Showdown samples each ({args.format})")
+    print(f"\n{n} positions, {samples} Showdown samples each ({fmt})")
     print(f"  not convertible: {len(issues)} ({len(issues) / n:.0%})")
     for what, k in Counter(i for r in issues for i in set(r["issues"])).most_common(10):
         print(f"      {k:4d}  {what}")
@@ -328,7 +331,7 @@ def main():
         print("  choices most often in a disagreement (flagged / compared):")
         for m, k in moves.most_common(12):
             print(f"      {m:18s} {k}/{base[m]}")
-    worst = sorted(flagged, key=lambda r: -(r["missing"] + r["extra"] + r["tv"]))[:args.show]
+    worst = sorted(flagged, key=lambda r: -(r["missing"] + r["extra"] + r["tv"]))[:show]
     for r in worst:
         print(f"\nturn {r['turn']}: {r['p1']} {r['x1']} {r['c1']}  vs  {r['p2']} {r['x2']} {r['c2']}  "
               f"flags={r['flags']} dhp={r['dhp']}")

@@ -9,6 +9,7 @@ dependencies = [
     "numpy",
     "poke-engine>=0.0.48",
     "poke-engine-rr",
+    "poke-engine-bdsp",
     "torch>=2.15.0",
 ]
 
@@ -22,8 +23,9 @@ testpaths = ["tests"]
 [tool.uv]
 # poke-engine: our fork (poke-engine/, gitignored, branch nuzlock; README -> Setup). Two builds
 # of it: poke_engine = Gen 8 (the PyPI wheel is Gen 4), poke_engine_rr = Radical Red (feature
-# `rr`); each package's Cargo.toml picks its features. Needs cargo; a rebuild is ~30 s.
+# `rr`), poke_engine_bdsp = BDSP (feature `bdsp`, OVERNIGHT_ENGINE.md); each package's Cargo.toml picks its features. Needs cargo; a rebuild is ~30 s.
 
 [tool.uv.sources]
 poke-engine = { path = "poke-engine/poke-engine-py" }
 poke-engine-rr = { path = "poke-engine/poke-engine-py-rr" }
+poke-engine-bdsp = { path = "poke-engine/poke-engine-py-bdsp" }

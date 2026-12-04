@@ -1,0 +1,25 @@
+
+1000 positions, 200 Showdown samples each (gen8customgamenogimmicks BDSP trainers, bdsp build)
+  not convertible: 4 (0%)
+         3  volatile:trapper
+         1  volatile:lockon
+  engine error:    1 (0%)
+         1  Invalid move for s2: uproar
+  compared:        995; disagree: 14 (1%)
+        10  missing
+        10  tv
+         7  hp
+         5  extra
+  choices most often in a disagreement (flagged / compared):
+      substitute         3/34
+      growl              3/34
+      strength           2/55
+      gyarados           2/96
+      copycat            2/5
+      torterra           1/16
+      hypnosis           1/4
+      metronome          1/1
+      pikachu            1/6
+      kricketune         1/78
+      dreameater         1/2
+      bulletseed         1/6

@@ -24,3 +24,8 @@ poke-engine/
 
 # rl-tutor local learner ledger (shared across worktrees via --git-common-dir)
 rl/LEARNING.md
+
+# Luminescent Platinum data (TeamLumi/luminescent-team, AGPL-3.0): built locally by
+# scripts/build_luminescent.py, never committed (data/luminescent/README.md)
+data/luminescent/*
+!data/luminescent/README.md

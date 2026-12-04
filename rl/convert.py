@@ -17,6 +17,11 @@ import poke_engine
 
 pe = poke_engine  # the build in use: Gen 8 (poke_engine) or Radical Red (poke_engine_rr), see use_rr()
 RR = False
+BDSP = False  # the BDSP build (use_bdsp): switches by slot, like RR (trainers field two of one species)
+# items whose effects only the BDSP build has (the names are known to every build): elsewhere
+# a position with one stays not convertible, as before the BDSP port
+BDSP_ITEMS = {"quickclaw", "roseincense", "metronome", "bigroot", "zoomlens", "mentalherb", "rockincense",
+              "laggingtail", "persimberry", "safetygoggles", "terrainextender"}
 _RR_ITEMS: dict = {}
 _RR_MEGAS: set = set()  # mega formes: a mon in one has used its side's one mega evolution
 
@@ -25,9 +30,9 @@ def use_rr(on: bool = True) -> None:
     """Convert gen9rr dumps (the RR fork) for the Radical Red build of the engine (on=False:
     back to Gen 8). Z crystals become no item (the RR AI never Z-moves, the player holds none);
     mega stones stay: the RR build mega-evolves a holder on its first move (see _item)."""
-    global pe, RR
+    global pe, RR, BDSP
     import poke_engine_rr
-    pe, RR = (poke_engine_rr, True) if on else (poke_engine, False)
+    pe, RR, BDSP = (poke_engine_rr, True, False) if on else (poke_engine, False, False)
     known.cache_clear()
     _engine_megas_rayquaza.cache_clear()
     _RR_ITEMS.clear()
@@ -41,6 +46,16 @@ def use_rr(on: bool = True) -> None:
     # not in the engine's item enum (normal-mode Surge / Erika): dropped like a Z crystal, else
     # those fights fall back to Showdown search; the dump still carries the exact terrain turns left
     _RR_ITEMS["terrainextender"] = "z"
+
+
+def use_bdsp() -> None:
+    """Convert BDSP trainer fights (gen8customgamenogimmicks) for the BDSP build of the engine
+    (feature `bdsp`: gen8 + the held items BDSP carries, OVERNIGHT_ENGINE.md)."""
+    global pe, RR, BDSP
+    import poke_engine_bdsp
+    pe, RR, BDSP = poke_engine_bdsp, False, True
+    known.cache_clear()
+    _engine_megas_rayquaza.cache_clear()
 
 
 STATUS = {"": "none", "brn": "burn", "par": "paralyze", "slp": "sleep", "frz": "freeze",
@@ -120,9 +135,11 @@ def _item(p: dict) -> str:
     return "" if _RR_ITEMS.get(it) == "z" else it
 
 
-def _mon(p: dict, issues: list):
+def _mon(p: dict, issues: list, belch_ok: bool = True):
     item = _item(p)
     ability = "none" if p.get("spent") else p["ability"]  # a used Phoenix Down revives no more
+    if item in BDSP_ITEMS and not BDSP:
+        issues.append(f"item:{item}")
     for kind, name in [("species", p["species"]), ("ability", ability)] + \
                       ([("item", item)] if item else []) + [("move", _move_id(m, p)) for m, _ in p["moves"]]:
         if not known(kind, name):
@@ -140,7 +157,8 @@ def _mon(p: dict, issues: list):
                    # the engine recomputes a mega's stats from these (IVs: always 31 there)
                    **({"nature": p["nature"].lower() or "serious", "evs": tuple(p["evs"][k] for k in ("hp", "atk", "def", "spa", "spd", "spe"))}
                       if p.get("evs") else {}),
-                   mega_evolved=p["species"] in _RR_MEGAS, moves=[pe.Move(id=_move_id(m, p), pp=pp) for m, pp in p["moves"]])
+                   mega_evolved=p["species"] in _RR_MEGAS, moves=[pe.Move(id=_move_id(m, p), pp=pp, disabled=BDSP and m == "belch" and not belch_ok)
+                          for m, pp in p["moves"]])
 
 
 def _volatile(v: str, active: dict, dump: dict, issues: list) -> str:
@@ -149,6 +167,10 @@ def _volatile(v: str, active: dict, dump: dict, issues: list) -> str:
     data = active.get("volatileData", {}).get(v, {})
     if v in ("rollout", "iceball"):
         return f"rollout{data.get('hitCount', 0)}"
+    if v == "curse" and BDSP:  # Showdown's curse volatile is a Ghost's Curse (the BDSP build's own volatile)
+        return "ghostcurse"
+    if v == "metronome":  # the item's consecutive-use count (the BDSP build: metronome0-5)
+        return f"metronome{min(data.get('numConsecutive', 0), 5)}"
     if v in FIELD_BOOST:
         key, on = FIELD_BOOST[v]
         if data.get("fromBooster") and dump[key] in on:
@@ -158,7 +180,10 @@ def _volatile(v: str, active: dict, dump: dict, issues: list) -> str:
 
 
 def _side(d: dict, foe: dict, issues: list, dump: dict):
-    mons = [_mon(p, issues) for p in d["pokemon"]]
+    # BDSP: Belch works only after its user ate a berry (the engine has no such rule): usable
+    # when Showdown offers it to the active mon, else disabled
+    belch_ok = any(c[1] == "belch" for c in d["choices"])
+    mons = [_mon(p, issues, belch_ok and i == 0) for i, p in enumerate(d["pokemon"])]
     active = d["pokemon"][0]
     vols, durations = set(), {}
     for v, left in active["volatiles"].items():
