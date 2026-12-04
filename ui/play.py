@@ -7,7 +7,9 @@ take or pass a Raid Den, pick the six, give them items; "script" answers a step 
 run would, so answering everything with it replays the baseline run of that seed
 (results/rr_runs_base.jsonl, shown next to yours). Battle seeds are per fight, so the same six in the
 same fight get the same battle. A finished run is appended to results/human_runs.jsonl.
-GET /view -> the state (scripts/rr_state.py) and what is pending; POST /new {seed}; POST /step {action}.
+GET /view -> the state (scripts/rr_state.py) and what is pending; POST /new {seed}; POST /step {action};
+POST /predict {team} -> the linear value model's win chance, death chance per member and remaining fights
+for that six (fitted on logs/rr_round0.jsonl.gz at the first call, about 10 s).
 """
 
 import http.server
@@ -19,11 +21,36 @@ UI = Path(__file__).resolve().parent
 ROOT = UI.parent
 sys.path[:0] = [str(ROOT), str(ROOT / "scripts")]
 
+import rr_data  # noqa: E402
 import rr_run as rr  # noqa: E402
 import rr_state  # noqa: E402
 from run_env import RunEnv  # noqa: E402
 
 RUN: dict = {}
+MODEL: dict = {}  # the linear value model, fitted on round zero at the first /predict (rl/run_value.py)
+
+
+def predict(team: list) -> dict:
+    """The model's view of a six before the next fight: win chance, death chance per member, fights the run still clears."""
+    import torch
+    sys.path.insert(0, str(ROOT / "rl"))
+    import run_value as rv
+    if not MODEL:
+        import gzip
+        rows = [json.loads(x) for x in gzip.open(ROOT / "logs" / "rr_round0.jsonl.gz", "rt")]
+        torch.manual_seed(0)
+        X, net = rv.tensors(rows), rv.Net(0)
+        opt = torch.optim.Adam(net.parameters(), lr=0.01, weight_decay=1e-4)
+        for _ in range(3000):
+            opt.zero_grad()
+            rv.loss(net, *X[:6]).backward()
+            opt.step()
+        MODEL.update(net=net, mu=X[6], sd=X[7])
+    rec = rr_data.record(RUN["env"].game, tuple(team), tuple(team), RUN["state"])
+    T = rv.tensors([{**rec, "died": [False] * len(team), "left": 0, "won": True}], MODEL["mu"], MODEL["sd"])
+    with torch.no_grad():
+        v, w, d = MODEL["net"](T[0], T[1])
+    return {"left": round(v.item() * 10, 1), "win": round(torch.sigmoid(w).item(), 2), "die": [round(x, 2) for x in torch.sigmoid(d)[0, :len(team)].tolist()]}
 
 
 def script_run(seed: int) -> dict | None:
@@ -41,7 +68,7 @@ def view() -> dict:
            "log": env.log, "script": RUN["script"], "pending": None if env.done else env.pending}
     if env.done:
         return out
-    out["state"] = rr_state.state(g)
+    out["state"] = RUN["state"] = rr_state.state(g)
     RUN["cands"] = out["state"]["ahead"][0]["mons"] if out["state"]["ahead"] else {}
     if out["pending"] == "catch":
         out["offer"] = g.offer()
@@ -88,6 +115,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 env = RunEnv(rr.RRGame("cover", agent=("catch", "loadout")), "rr-human")
                 env.reset(seed)
                 RUN.update(env=env, script=script_run(seed))
+            elif self.path == "/predict":
+                return self.reply(json.dumps(predict(body["team"])).encode())
             elif self.path == "/step":
                 step(body.get("action"))
             self.reply(json.dumps(view()).encode())

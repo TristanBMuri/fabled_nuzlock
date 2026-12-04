@@ -22,7 +22,7 @@ on with the next item. A bet cannot be asked: write your own bet into the notebo
   battle seeds, the fight only. Does any six in the box beat her clearly more often than `cover`'s?
 - [x] N4 (done: `results/rr_runs_base_held`, 100 seeds 2000-2099, mean 13.29 ± 0.72, median 14; Misty ends 34, Brock 23; 65 reach Misty, 31 beat her) Held-out baseline for later play tests: `rr_run.py --runs 100 --seed 2000 --chooser cover --out
   results/rr_runs_base_held` (about 12 min).
-- [ ] N5 Play mode shows the model: for the ticked six, the linear model's win chance, death chance per member
+- [x] N5 (done: `/predict` in `ui/play.py`, shown under the six in the team and item steps; checked in the T3 preview; the server on 8767 was restarted with it) Play mode shows the model: for the ticked six, the linear model's win chance, death chance per member
   and remaining fights (fitted on round zero at server start; `ui/play.py` + `ui/play.html`). Check it in the
   T3 preview, close the tab afterwards.
 - [ ] N6 Related work (P0 in `project_overview.md`): read the named papers in full with the web tools

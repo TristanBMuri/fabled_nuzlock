@@ -4594,3 +4594,14 @@ route fights, far more than the choice of six on the day. Found on the way: Shed
 (`nincada>shedinja`) although the hardcore sheet says it is unobtainable; it was in a played team in 2 of the
 36 baseline runs and 8 of the 100 held-out runs. Not changed at night (it moves the baseline); under "For the
 morning".
+**Team choice at the wall, started (2026-12-04 night, N3).** `scripts/rr_wall.py`: seeds 3100-3139 scripted up
+to Misty; from the box on arrival `cover`'s six and up to 11 `searched` candidate sixes, each on 8 battle
+seeds, the fight only → `logs/rr_wall18.jsonl`. Claude's bet before reading: in about half the boxes some six
+wins 2 or more of 8 fights more than `cover`'s (the best of 12 is selected on noise, so part of that is luck);
+averaged over all candidates they are no better than `cover`'s six (65%).
+**Play mode shows the model (2026-12-04 night, N5).** `ui/play.py` `/predict {team}`: the linear model (fitted
+on round zero at the first call, about 5 s) gives the six's win chance, each member's chance to die and the
+fights the run still clears; the page shows it under the six while ticking and in the item step. Seed 1, first
+fight: the script's six 99% / 14.2 fights / 3-6% a member; Binacle alone 21% win, 81% to die. Checked in the
+T3 preview. The numbers come from scripted runs with random changes, so they describe what happens if the
+script plays on, not what a careful player would get.

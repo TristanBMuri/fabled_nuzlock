@@ -65,15 +65,17 @@ function render() {
        <p><button class="go" onclick="step(1)">catch</button> <button onclick="step(0)">pass</button> <span class="mut">the script catches</span></p>`;
   } else if (V.pending === 'team') {
     d.innerHTML = `<h2>Pick the six for #${f[0]} ${esc(f[1])}</h2><div class="mut">Tick up to six rows in the table (first tab). The first one ticked leads.</div>
-      <p>your six: <b id="mine"></b></p><p><button class="go" id="play">fix this six</button> <button id="fill">tick the script's six</button> <button onclick="step(null)">let the script pick</button></p>`;
+      <p>your six: <b id="mine"></b></p><p id="pred" class="mut"></p><p><button class="go" id="play">fix this six</button> <button id="fill">tick the script's six</button> <button onclick="step(null)">let the script pick</button></p>`;
     $('play').onclick = () => step(pick);
     $('fill').onclick = () => { pick = [...(V.script_team || [])]; tab = 0; render(); };
     $('mine').textContent = pick.join(', ') || 'none yet';
+    predict(pick);
   } else {
     const hand = s.items.hand, opts = k => ['', ...Object.keys(hand)].map(i => `<option value="${i}" ${i === (k || '') ? 'selected' : ''}>${i ? i + ' (' + hand[i] + ')' : 'no item'}</option>`).join('');
     d.innerHTML = `<h2>Items for #${f[0]} ${esc(f[1])}</h2><table>` + V.team.map((k, i) =>
       `<tr><td>${esc(k)}</td><td><select data-k="${esc(k)}">${opts(V.auto_items[i])}</select></td><td class="mut">script: ${V.auto_items[i] || 'none'}</td></tr>`).join('') +
-      `</table><p><button class="go" id="fightb">fight</button> <button onclick="step(null)">script's items and fight</button></p>`;
+      `</table><p id="pred" class="mut"></p><p><button class="go" id="fightb">fight</button> <button onclick="step(null)">script's items and fight</button></p>`;
+    predict(V.team);
     $('fightb').onclick = () => step(Object.fromEntries([...d.querySelectorAll('select')].map(x => [x.dataset.k, x.value || null])));
   }
   $('tabs').innerHTML = s.ahead.map((a, i) => `<button class="${i === tab ? 'on' : ''}" onclick="tab=${i};render()">#${a.t} ${esc(a.name)}</button>`).join('');
@@ -94,6 +96,18 @@ function render() {
   $('dens').innerHTML = '<table>' + Object.entries(s.dens).map(([n, tl]) => `<tr><td>${esc(n)}</td><td>` + tl.map(([t, p]) => `<span class="mut">#${t}</span> ` +
     (Object.keys(p).length ? Object.entries(p).map(([st, sp]) => `${st}&#9733; ${sp.map(esc).join(', ')}`).join(' / ') : 'closed')).join('<br>') + '</td></tr>').join('') + '</table>';
   renderLog();
+}
+
+async function predict(team) {  // the linear model's view of a six (fitted on the scripted runs with random team changes)
+  const el = $('pred'), key = team.join('|');
+  if (!team.length) { el.textContent = ''; return; }
+  el.textContent = 'model: ...';
+  try {
+    const p = await (await fetch('/predict', {method: 'POST', body: JSON.stringify({team})})).json();
+    if ($('pred') !== el || key !== (V.pending === 'loadout' ? V.team : pick).join('|')) return;
+    el.textContent = p.error ? 'model: ' + p.error : `model: wins ${Math.round(p.win * 100)}%, the run clears about ${p.left} more fights; chance to die: ` +
+      team.map((k, i) => `${k} ${Math.round(p.die[i] * 100)}%`).join(', ');
+  } catch (e) { el.textContent = 'model: ' + e; }
 }
 
 function renderLog() {
