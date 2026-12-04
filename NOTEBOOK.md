@@ -4421,3 +4421,10 @@ something ahead and how many of them are in the six, box size, fights to the bos
 vector per mon read as a set (raw facts as types / stats / move properties, never a species identity; matchup
 cells; in the six; timeline); 3 both in that order, the summary model kept as a baseline, both judged on the
 branched check set. `user call: 3 90%`. Claude's recommendation: 3. Decided: 3.
+**Model design, decision 4: architecture of the first (summary) model (2026-12-04).** Options: 1 linear /
+logistic; 2 boosted trees (new dependency: neither scikit-learn nor LightGBM is installed); 3 small network,
+both outputs on one shared body (the only option where the fight labels help the value output). `user call:
+1 or 3, not 2` (no confidence). Claude's recommendation: one PyTorch model with the number of hidden layers as
+a setting, 0 = linear, run first (signal check, readable weights), then 2 hidden layers on the same data; the
+network stays only if it beats the linear model on the check set. Decided (the user: "sounds good"): that.
+The set model's architecture is decided after the first model's results.
