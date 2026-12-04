@@ -48,7 +48,12 @@ on with the next item. A bet cannot be asked: write your own bet into the notebo
   baseline seeds, paired. Labelled as an upper bound wherever it is reported.
 - [x] M4 (not run: M1 shows no worths above the noise for single mons) M1 at an early state (before fight #7, after Brock) for the same seeds, if M1 shows worths above the noise.
 
-- [ ] M5 M3 on the 100 held-out seeds (`results/rr_runs_routed_held`, against `rr_runs_base_held`).
+- [x] M5 (done: 22.24 against 13.29 fights, +8.95 ± 0.87; Misty 92 of 98; the wall moves to Lt. Surge, 35 of 75) M3 on the 100 held-out seeds (`results/rr_runs_routed_held`, against `rr_runs_base_held`).
+- [ ] M6 How much of the routing bound is legal at once: arm `method` (the player chooses where to look in a
+  location, grass by day or night or a rod; the species is still drawn by rarity among those not caught yet),
+  the method with the best expected safe answers to the next boss. 36 baseline seeds and the 100 held-out seeds.
+- [ ] M7 The ceiling at Lt. Surge (#26): `cover`'s six and 11 `searched` candidates from the whole pool, 9
+  battle seeds each (N2 found `cover`'s pool six wins only 4 of 9).
 
 **Limits, in full.** Git only through `distrobox-host-exec git`; work on branch `rr/overnight`; commit locally
 after each finished item (results logs without poke-env WARNING lines); never commit on main, never push, never

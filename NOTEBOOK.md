@@ -4711,3 +4711,10 @@ Brendan fight (#23) and Lt. Surge. The bound is generous (a free pick from each 
 looks at the next boss, so it does not prepare Surge while Misty is ahead). How much of it a legal run can
 reach (dupes clause, Repel, delayed encounters, TODO G0 / G1) is the open question. Running: the same on the
 100 held-out seeds (M5).
+**Routing upper bound on the held-out seeds (2026-12-05 night, M5; `results/rr_runs_routed_held` against
+`rr_runs_base_held`, seeds 2000-2099, paired).** Mean 22.24 against 13.29 fights (+8.95 ± 0.87; 81 further, 9
+same, 10 less), median 21 against 14. Brock 100 of 100 won (77 of 100), Misty 92 of 98 (31 of 65), second
+Brendan 79 of 89 (18 of 25), Lt. Surge 35 of 75 (6 of 17), Erika 15 of 16. Runs now end at Lt. Surge 40,
+Giovanni 10, Brendan 10, Picnicker Dana 8, Picnicker Alicia 7, Misty 6. Reading: confirmed on seeds never
+looked at, and larger than on the 36 development seeds. With the catches chosen, the wall moves from Misty to
+Lt. Surge.

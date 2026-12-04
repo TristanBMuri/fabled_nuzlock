@@ -4,6 +4,8 @@ keep (the hand-written look-ahead, NOTEBOOK 2026-12-04): before a fight that is 
 that are the only safe answer to one of the next boss's mons stay out of the six, unless the six picked
 without them leaves more enemy mons of this fight without a safe answer than the usual six does.
 routed (an upper bound, not a legal run): every location gives its best species against the next boss.
+method (legal): in every location the player looks where the expected catch is best against the next boss
+(grass by day or night, a rod); the species is drawn by rarity among those not caught yet.
 
     uv run python scripts/rr_arms.py --arm keep --runs 36 --seed 1 --workers 10 --out results/rr_runs_keep
 """
@@ -53,6 +55,8 @@ class Routed(rr.RRGame):
     species of its tables (methods in hand, at or under the cap, not caught yet) with the most safe
     answers to the next boss, by the matchup table at that boss, instead of its random draw."""
 
+    by_method = False  # arm `method`: only the method of a location is chosen
+
     def best(self, t: int) -> dict:
         """{species: (safe answers, races won, summed margin)} against the next boss from fight t on."""
         cache = self.__dict__.setdefault("scores", {})
@@ -78,14 +82,20 @@ class Routed(rr.RRGame):
         import random
         t = self.fights[self.i]
         cap, score = self.by[f"#{t}"][1], self.best(t)
-        tables = {name: [x for tb in methods.values() for x in tb] for name, methods in rr.rp.open_locations(t)}
+        methods = dict(rr.rp.open_locations(t))
+        tables = {name: [x for tb in m.values() for x in tb] for name, m in methods.items()}
         for sp, where in rr.rp.sample_box(random.Random(f"run-{self.seed}-{t}"), t, self.known, starter=self.starter, dens="off"):
             key = where.split(" / ")[0]
             if key in self.seen_where:
                 continue
             self.seen_where.add(key)
-            options = [x["species"] for x in tables.get(key, []) if x["level"][0] <= cap and x["species"] in score and x["species"] not in self.caught]
-            if options:
+            ok = lambda x: x["level"][0] <= cap and x["species"] in score and x["species"] not in self.caught
+            options = [x["species"] for x in tables.get(key, []) if ok(x)]
+            if options and self.by_method:  # legal: choose where to look, the draw stays random among the mons not caught yet
+                value = lambda tb: sum(x["weight"] * (score[x["species"]][0] + 0.1 * score[x["species"]][1]) for x in tb) / sum(x["weight"] for x in tb)
+                tb = max((tb for tb in ([x for x in m if ok(x)] for m in methods.get(key, {}).values()) if tb), key=value)
+                sp = random.Random(f"run-{self.seed}-{t}-{key}").choices([x["species"] for x in tb], [x["weight"] for x in tb])[0]
+            elif options:
                 sp = max(options, key=lambda x: score[x])
             if sp not in self.caught or sp == "eevee":
                 self.caught.add(sp)
@@ -95,7 +105,8 @@ class Routed(rr.RRGame):
 
 
 def run(seed: int, arm: str, out: str | None) -> dict:
-    env = RunEnv(Routed("cover") if arm == "routed" else rr.RRGame("cover"), f"rr-{arm}")
+    env = RunEnv(Routed("cover") if arm in ("routed", "method") else rr.RRGame("cover"), f"rr-{arm}")
+    env.game.by_method = arm == "method"
     env.reset(seed)
     kept = 0
     while not env.done:
@@ -112,7 +123,7 @@ def run(seed: int, arm: str, out: str | None) -> dict:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--arm", choices=("keep", "routed"), default="keep")
+    ap.add_argument("--arm", choices=("keep", "routed", "method"), default="keep")
     ap.add_argument("--runs", type=int, default=36)
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--workers", type=int, default=10)
