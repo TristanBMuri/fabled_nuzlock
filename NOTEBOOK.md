@@ -4605,3 +4605,29 @@ fights the run still clears; the page shows it under the six while ticking and i
 fight: the script's six 99% / 14.2 fights / 3-6% a member; Binacle alone 21% win, 81% to die. Checked in the
 T3 preview. The numbers come from scripted runs with random changes, so they describe what happens if the
 script plays on, not what a careful player would get.
+**Related work, P0: what is left for us (2026-12-04 night, N6).** Read by three reader agents, not by the main
+thread; "in full" / "in part" is what each agent reported. Extracted texts were in the session scratchpad.
+
+| Paper | Read | What it does | Values single units for later? | We cite it for |
+|---|---|---|---|---|
+| AlphaDefect, Slay the Spire 2 (Chen, Yu, Komiyama; arXiv 2611.31076, Nov 2026) | in full | One PPO transformer per character plays the whole run at expert level; 14.2 billion decisions; fights replayed from saved states; search in boss fights | Only inside the critic. Five explicit attempts (counterfactual labels for card picks, ranking picks by the value head, a deck-value reward ...) "found no gain"; hand shaping overvalued relics 2-6× | A run-level value exists implicitly at huge scale; explicit unit value was tried and failed; paired-seed evaluation |
+| Zero-search RL with failure-driven restarts, Slay the Spire 2 (Chen, Xie; arXiv 2611.12088, Nov 2026) | in full | PPO, no search; half the episodes restart from the learner's own states, spread by where runs are lost | No; heads for win chance and floors left are never used to price anything | "For 72% of final-boss losses no replay of act 3 won": the loss was built earlier (our Misty finding); "a one-point change takes thousands of paired games to detect" |
+| Metamon (Grigsby et al., RLC 2025) | in full | Offline RL on 950k human battle trajectories; a single battle | No, value ends with the battle | A learned critic that reads as a calibrated win chance; two-hot value heads |
+| PokéChamp (Karten et al., ICML 2025) | in full | LLM-guided minimax in one battle with a damage calc | No | Search with a prior beats plain policies; weak at long horizons by its own account |
+| NetHack Learning Environment (Küttler et al., NeurIPS 2020) | main text and appendices | A one-life run as a benchmark; model-free baselines | No | Held-out seeds with many episodes; restoring allowed in training, never at test |
+| Go-Explore (Ecoffet et al., Nature 2021) | main text, methods, parts of the supplement | An archive of states by "cell", return to one, explore from it | No V; the archive is memory of one game | Restore-and-explore when stuck; its warning that a restored success can be luck (it leaves repeated rollouts per cell as future work) |
+| Bertsekas, Differential training of rollout policies (1997); Tesauro & Galperin, on-line policy improvement (1996) | in full | Rollout = one step of policy improvement over a base policy, never worse than it | — | Only differences between actions matter and differencing magnifies noise; the same random numbers for both actions help exactly when the action changes little (our salt); backgammon needed about 10,000 trials a candidate |
+| Powell, approximate dynamic programming (tutorial slides) | in part | Value of a resource = slope of V at the post-decision state | Yes, as a slope | "Worth = V with − V without" has a name; one price fits only 0 / 1 resources |
+| Altman, Constrained MDPs; Tessler et al.; Achiam et al.; Ma et al. | in part | Lagrange multipliers as prices | — | A fixed price per unit is right for one start distribution only; state-dependent prices are standard. Our price is a value difference, not a multiplier (no constraint is imposed) |
+| Data Shapley (Ghorbani & Zou); Shapley Q-value | in part | Credit for members of a set | — | Leave-one-out double counts a pair that only works together; a pair term is the minimal fix |
+| Sutton & Barto on afterstates; TD-Gammon | in full / in part | Value the state after the move | — | Scoring the box after the six is picked |
+
+What is left for us: nobody estimates V(box, fights ahead) as its own object, reads a unit's worth off it,
+checks that worth against measured run noise, or plans with it. The two Slay the Spire papers get the effect
+implicitly with billions of decisions; ours would be a small model on top of a search-based battler with
+thousands of runs. Three warnings that match today's results: (1) AlphaDefect's explicit unit-value attempts
+gave nothing, as our keep rule and ranking gate did; (2) losses are built earlier than where they show (their
+72%, our Misty table), so restarting from states before the wall and varying what led there is the method
+both papers and Go-Explore point to; (3) small effects need thousands of paired runs, so any claim of ours
+needs the paired seeds and the noise cut we now have. Not found: Powell's book, Bertsekas's rollout books,
+Shapley's original, Grabisch & Roubens.

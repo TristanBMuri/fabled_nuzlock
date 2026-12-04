@@ -25,7 +25,7 @@ on with the next item. A bet cannot be asked: write your own bet into the notebo
 - [x] N5 (done: `/predict` in `ui/play.py`, shown under the six in the team and item steps; checked in the T3 preview; the server on 8767 was restarted with it) Play mode shows the model: for the ticked six, the linear model's win chance, death chance per member
   and remaining fights (fitted on round zero at server start; `ui/play.py` + `ui/play.html`). Check it in the
   T3 preview, close the tab afterwards.
-- [ ] N6 Related work (P0 in `project_overview.md`): read the named papers in full with the web tools
+- [x] N6 (done by three reader agents: NOTEBOOK "Related work, P0: what is left for us"; the two Slay the Spire 2 papers exist and were read in full) Related work (P0 in `project_overview.md`): read the named papers in full with the web tools
   (the Slay the Spire RL papers arXiv 2611.31076 and 2611.12088, constrained MDPs / shadow prices, approximate
   dynamic programming, NetHack, Metamon, PokéChamp, Go-Explore). A notebook entry "what is left for us": per
   paper what it does, whether it values single units, what we would cite it for; say for each whether it was
