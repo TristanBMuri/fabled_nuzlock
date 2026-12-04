@@ -4338,3 +4338,10 @@ Suicune from Tandemaus). Decided: 2. Built: `RRGame.dens()` = {den: [(fight, {st
 the next fight a den is open and wherever a badge changes them; caught dens drop out. The state's four blocks
 so far: the box with each mon's timeline, the fights ahead, the items (in hand and arriving), the open dens.
 Also documented (the user): Illusion's converter limit, `rl/README.md` known limits.
+**Run interface, decision 3: how a mon is described (2026-12-04).** Options: 1 raw facts (types, stats at its
+level, ability, item, four moves); 2 matchup numbers against the enemy mons ahead (the `cover` rows); 3 both,
+matchup numbers for the next fights only. `user call: 3 90%` ("I like 1 the most, I just think it wouldn't
+work"). Claude's recommendation: 3, with 1 kept as an ablation (raw facts only), which tests the user's doubt
+and the generality claim in one run. Decided: 3. Measured for the next choice: one fight's matchup table for a
+box of 38 mons (48 candidates) costs 0.7 s (0.45 s setup, 0.25 s rows); a (mon, fight) cell does not depend on
+the rest of the box, so it can be cached for the run.
