@@ -4410,3 +4410,8 @@ Needs save / restore of a run (box, fight index, caught set, seed); not built.
 The remaining model decisions, in order: 2 what it predicts (remaining fights; also the next fight's outcome?),
 3 inputs, 4 architecture, 5 loss and targets (gamma 1 per fight as a parameter), 6 split (seeds; a held-out
 game), 7 gate and stop criteria.
+**Model design, decision 2: what the model predicts (2026-12-04).** Options: 1 remaining fights only; 2
+remaining fights plus the next fight's outcome (won, and per team member whether it dies; an auxiliary task);
+3 the next fight only, the long view by simulated lookahead. `user call: 2 70%`. Claude's recommendation: 2
+(seven clean labels a fight next to one noisy one, and the fight head is the trigger the den rule needs).
+Decided: 2. Not measured yet: how noisy "remaining fights" is from a fixed state (the branched check set gives it).
