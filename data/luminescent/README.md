@@ -36,8 +36,7 @@ the other two gamedata folders of the same commit (not checked).
 ## Playing it
 
 The env reads a game folder by name (`scripts/gauntlet.py` `GAME`); `rl/bdsp_matchups.py --game
-luminescent` walks it. Two things are still keyed to BDSP in scripts/: the evolution stone gate
-(`gauntlet.STONE_GATE`, set by the walker to the second gym) and the battle format: Showdown's
-gen 8 data is vanilla, so Luminescent's changed moves, stats, types and abilities are not in the
+luminescent` walks it. The built `game.json` puts the evolution stones at the second gym, as in
+BDSP, and takes the battle format from BDSP: Showdown's gen 8 data is vanilla, so Luminescent's changed moves, stats, types and abilities are not in the
 Showdown battles. On the engine (`poke_engine_bdsp`), `POKE_ENGINE_MOVE_PATCH=data/luminescent/engine_moves.txt`
 loads the changed moves (OVERNIGHT_ENGINE.md, step 5).

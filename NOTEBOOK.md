@@ -4189,3 +4189,29 @@ merged or pushed:** (1) engine: BDSP on the Rust engine (the Gen 4 trainer AI in
 poke-engine, conformance numbers), then Luminescent Platinum as data on the same build; (2) Python: one run-level
 environment for all games, a game = a data folder, no game branches, behaviour held by regression gates (pytest,
 the 36 `rr_runs_s0_cover` seeds). Their reports are to be read and merged by hand.
+
+**Overnight branches merged and re-checked (2026-12-04, branch `rr/overnight` in the project and the engine
+fork, nothing pushed).** Reports: `OVERNIGHT_ENGINE.md`, `OVERNIGHT_CLEANUP.md`. Re-run on the merged branch:
+pytest 61/61; engine tests gen8 939/939, bdsp 955/955, rr 1069 pass / 47 fail (all 47 are upstream Gen 9 tests of
+mechanics Radical Red changes on purpose: hail, gems, crit, freeze); the 36 `cover` seeds identical to
+`rr_runs_s0_cover`, fight log by fight log; BDSP Showdown vs engine (`rl/bdsp_fights.py`, 31 fights, 8 battles):
+same majority outcome 30/31 (Cynthia 5/8 vs 2/8, 8 battles is thin), mean |dP(win)| 0.012, 44× faster.
+Found and fixed after the merge:
+- `rl/bdsp_matchups.py` used names the cleanup removed (`gauntlet.STONE_GATE`, `pg.play(env)`): now
+  `pg.episode`, and `build_luminescent.py` writes the folder's `game.json`.
+- **Luminescent won every fight because the level cap was wrong.** The source lists trainers by zone, so
+  post-game trainers (Steven 88, the Master Trainers 95) sat before the first gym and the cap rule lifted the
+  box to level 88 against Roark's 16. `build_luminescent.py` now moves a trainer above the next boss's level to
+  the first boss it does not out-level and drops those above the Champion (531 → 504 in the order). After:
+  gyms 1-6 clean, Candice 1.5 deaths, Volkner 7/8, Aaron 4/8, Lucian 6/8, Cynthia 2/8 with 5.1 deaths (full
+  box, full-information MCTS). Still no reference simulator for it: plausible, not verified.
+- 3 `test_rr_conformance` failures were the tests, not the engine (RR tracks the last used move in every
+  state since 2026-11-24); the helper now ignores that instruction.
+- **Simple was missing in the Radical Red engine build** (found in `engine_diff --rr`: Numel's stat changes not
+  doubled; it had only been added for BDSP overnight). Now on for every Gen 5+ build. `engine_diff --rr`:
+  17 → 16 of 400 disagree (96%; most of the rest are HP-mean flags at 100 samples; single cases left: Assist,
+  Liechi Berry, Rest under Shields Down, one Dark Void). **This moves the Radical Red baseline:** `cover` on
+  the 36 seeds is now mean 13.72 (`results/rr_runs_s0b_cover`) vs 14.67, 14 runs diverge, all from a fight with
+  a Simple mon; paired −0.94 ± 0.74 fights, deaths in the first diverging fights 13 vs 16. So no evidence the
+  fix hurts; a run is chaotic after one changed fight. The S0 arms were all measured with the same (old)
+  engine, so their comparison stands; new runs compare against `s0b`.

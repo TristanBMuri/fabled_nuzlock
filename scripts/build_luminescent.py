@@ -186,6 +186,20 @@ def main():
                                 "team_size": len(party), "breakpoint": bp, "location": t["route"], "zone": int(z),
                                 "mandatory": bp != "none" or bool(rival) or "Galactic" in name or "Commander" in name})
                 champion_seen |= bp == "champion"
+    # The mapper lists a zone once, but some of its trainers are met on a later visit (Galactic HQ, Mt.
+    # Coronet's summit) or after the Champion (Steven, the Master Trainers). Left in place they lift the
+    # level cap (88 before the first gym). A trainer above the next boss's top level waits for the first
+    # boss it does not out-level (the League counts as one boss at the Champion's level); above that: left out.
+    top = next(e["max_level"] for e in entries if e["breakpoint"] == "champion")
+    gates = [(i, top if e["breakpoint"] == "elite_four" else e["max_level"]) for i, e in enumerate(entries)
+             if e["breakpoint"] == "gym_leader" or e["trainer_name"].startswith("Elite Four Aaron")]
+    gate = lambda i, lv: next((g for g, cap in gates if g >= i and cap >= lv), None)  # noqa: E731
+    league = gates[-1][0]
+    placed = [(league if i > league else gate(i, e["max_level"]), i, e) for i, e in enumerate(entries)]
+    placed = [(g, i > league, i == g, g != gate(i, 0), i, e) for g, i, e in placed if g is not None]
+    entries = [x[-1] for x in sorted(placed, key=lambda x: x[:-1])]
+    for i, e in enumerate(entries):
+        e["order_index"] = i
     e4 = [e for e in entries if e["breakpoint"] in ("elite_four", "champion")]
     for e in e4[1:]:
         e["locked"] = True
@@ -259,6 +273,11 @@ def main():
     write("encounters.json", {"_comment": "Luminescent " + args.version + " wild encounters (Diamond table), "
                               "see scripts/build_luminescent.py", "starter": ["chimchar", "piplup", "turtwig"],
                               "routes": routes})
+    gyms = [e["location"] for e in entries if e["breakpoint"] == "gym_leader"]
+    bdsp_about = json.load(open(ROOT / "data" / "bdsp" / "game.json"))
+    write("game.json", {**{k: bdsp_about[k] for k in ("format", "showdown", "enemy_ai", "rival")},  # battles as BDSP
+                        "name": "Luminescent Platinum " + args.version, "engine": "poke_engine_bdsp",
+                        "stone_gate": gyms[1], "evo_gates": {}, "item_gates": {}})  # stones at the second gym, as BDSP
     write("species.json", species)
     write("learnsets.json", learnsets)
     write("evolutions.json", evolutions)

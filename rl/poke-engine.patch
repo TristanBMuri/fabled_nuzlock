@@ -7022,7 +7022,7 @@ index f42e9d1..cac8cc9 100644
 +    1.0 / (1.0 + (-(fitted_logit(weights, state) - centre)).exp())
 +}
 diff --git a/src/genx/generate_instructions.rs b/src/genx/generate_instructions.rs
-index 2a8d2cd..fbfc4ac 100644
+index 2a8d2cd..e26168f 100644
 --- a/src/genx/generate_instructions.rs
 +++ b/src/genx/generate_instructions.rs
 @@ -1,7 +1,7 @@
@@ -7346,7 +7346,7 @@ index 2a8d2cd..fbfc4ac 100644
              boost_amount *= -1;
          }
 +        // Simple, Gen 5+: every stat change to the holder is doubled (Showdown onChangeBoost)
-+        #[cfg(feature = "bdsp")]
++        #[cfg(not(feature = "gen4"))]
 +        if target_pkmn_ability == Abilities::SIMPLE {
 +            boost_amount *= 2;
 +        }
@@ -18451,10 +18451,10 @@ index 0000000..86cf4d3
 +}
 diff --git a/tests/test_rr_conformance.rs b/tests/test_rr_conformance.rs
 new file mode 100644
-index 0000000..69cc9f9
+index 0000000..28931ca
 --- /dev/null
 +++ b/tests/test_rr_conformance.rs
-@@ -0,0 +1,551 @@
+@@ -0,0 +1,557 @@
 +#![cfg(feature = "rr")]
 +
 +use poke_engine::choices::Choices;
@@ -18483,6 +18483,12 @@ index 0000000..69cc9f9
 +    let ins = generate_instructions_from_move_pair(state, s1, s2, branch_on_damage);
 +    let after = format!("{:?}", state);
 +    assert_eq!(before, after, "state was not cleanly reversed");
++    // RR tracks the last used move in every state (set_last_used_move_flag); not what these tests check
++    let mut ins = ins;
++    for i in ins.iter_mut() {
++        i.instruction_list
++            .retain(|x| !matches!(x, Instruction::SetLastUsedMove(_)));
++    }
 +    ins
 +}
 +

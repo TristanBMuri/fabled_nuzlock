@@ -22,9 +22,6 @@ import gauntlet  # noqa: E402
 
 if "--game" in sys.argv:  # the game folder under data/ (before the env reads it at import)
     gauntlet.GAME = sys.argv[sys.argv.index("--game") + 1]
-    if gauntlet.GAME not in gauntlet.STONE_GATE:  # a new game: evolution stones at the second gym, as BDSP
-        gyms = [e["location"] for e in gauntlet.load_game()["order"] if e["breakpoint"] == "gym_leader"]
-        gauntlet.STONE_GATE[gauntlet.GAME] = gyms[1]
 
 import plan_gauntlet as pg  # noqa: E402
 from nuzlocke_env import ORDER, NuzlockeEnv  # noqa: E402
@@ -41,8 +38,7 @@ def matchups(seed: int, slice_len: int = 405):
         return True, [True] * len(self.party), [{}] * len(self.party)
 
     env._run_battle = won.__get__(env)
-    env.reset(seed=seed)
-    pg.play(env, lam=0.0, verbose=False, fast=True, seed=seed)
+    pg.episode(env, seed, lam=0.0, verbose=False, fast=True)
     env.runner.bridge.close()
     return rows
 

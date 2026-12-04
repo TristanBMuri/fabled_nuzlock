@@ -3,7 +3,7 @@
  "name": "Brilliant Diamond / Shining Pearl",
  "format": "gen8customgamenogimmicks",
  "showdown": "pokemon-showdown",
- "engine": "poke_engine",
+ "engine": "poke_engine_bdsp",
  "enemy_ai": "ai_util.bdsp_ai.BDSPAI",
  "stone_gate": "Eterna Gym",
  "evo_gates": {"leafeon": "Eterna Forest", "glaceon": "Route 217", "magnezone": "Route 208", "probopass": "Route 208"},

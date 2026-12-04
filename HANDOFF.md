@@ -9,8 +9,12 @@ fights; the fixed price peaks at the current one (0 / 0.5 / 1 / 2 / 4 × → mea
 while deaths fall steadily with it; price 4 with price 1 at bosses (`rr_run.py --boss-weights`) wins Misty 63% vs 21%.
 The median stays at Misty in every arm. BDSP (`--lam` 0 / 1 / 2) is saturated up to the Champion and shows nothing.
 Open in S0: the hindsight oracle (needed = measurably improves the odds to win a fight compared to the box without
-the mon; the user's definition). **Overnight 2026-12-03 → 04:** two agents on their own branches (engine: BDSP and
-Luminescent on poke-engine; Python: one run env, a game = a data folder); read their reports before anything else. `cover` is the run baseline now.
+the mon; the user's definition). **Overnight 2026-12-03 → 04, merged 2026-12-04 on branch `rr/overnight`** (project + engine fork, not
+pushed; NOTEBOOK last entry): BDSP and Luminescent fights play on the Rust engine (`rl/bdsp_fights.py`,
+`rl/engine_fights.py --game luminescent`), a game is a data folder with a `game.json`, runs go through
+`scripts/run_env.py`. Radical Red baseline after the Simple fix: `results/rr_runs_s0b_cover` (mean 13.72).
+Not done: `plan_gauntlet.py` still plays BDSP on Showdown (the engine is not plugged in); the two games keep
+two mon models (a decision for the user); Luminescent has no reference simulator. `cover` is the run baseline now.
 Paper 1 = singles, full docs, Radical Red + BDSP; more games, doubles and blind play are the wish list. **D24 (below)
 waits for S0**; whether it continues or its network becomes the body of V is the user's decision then.
 
