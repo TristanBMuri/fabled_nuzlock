@@ -35,6 +35,19 @@ on with the next item. A bet cannot be asked: write your own bet into the notebo
 - [x] N8 (done: items 2-4 under "For the morning") Prepare, do not decide (under "For the morning"): the set model's architecture; what a rerolled gauntlet
   changes; a data variation that matches the question (a choice kept up to the boss instead of one swap).
 
+**Part 2 (added 22:35, the first eight items took 40 minutes; measurements only, same limits).**
+
+- [ ] M1 A mon's worth, measured (the paper's definition, V with it − V without it; `rr_wall.py --worth`): from
+  the state before Misty, the scripted run with the whole box and with each box mon taken out in turn, 8 battle
+  seeds, played to the end → `logs/rr_worth18.jsonl`. Report: how large worths are against the noise, how many
+  mons of a box are worth anything, and whether worth follows strength on paper (base stat total), the six, or
+  the matchup table (safe answers to Misty). This is also the "needed" of the hindsight oracle (S0).
+- [ ] M2 The walls table of N2 for Brock (#6, ends 23 of 100 held-out runs) and Lt. Surge (#26, 11).
+- [ ] M3 An upper bound for encounter routing (TODO G0; a measurement, not a legal run): each location gives
+  the species of its table with the most safe answers to the next boss instead of a random draw; `cover`, the 36
+  baseline seeds, paired. Labelled as an upper bound wherever it is reported.
+- [ ] M4 M1 at an early state (before fight #7, after Brock) for the same seeds, if M1 shows worths above the noise.
+
 **Limits, in full.** Git only through `distrobox-host-exec git`; work on branch `rr/overnight`; commit locally
 after each finished item (results logs without poke-env WARNING lines); never commit on main, never push, never
 touch the engine fork's remote (changes there go into `rl/poke-engine.patch`). One heavy job at a time, at most

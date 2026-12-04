@@ -4648,3 +4648,8 @@ survives until Misty, not in the six on the day.
 `results/` (every `*runs*.jsonl`) and a seed, and see each fight with cap, box size, result, enemy mons without a
 safe answer in the six (where the run recorded it), the six and who died. Checked in the T3 preview. The night
 queue N1-N8 is done.
+**A mon's worth, measured: started (2026-12-04 night, M1).** `rr_wall.py --worth --fight 18 --salts 8`, seeds
+3100-3139 → `logs/rr_worth18.jsonl`: the scripted run from the state before Misty with the whole box and with
+each box mon taken out in turn, same battle seeds, played to the end. Claude's bet before reading: most mons of
+a box are worth nothing measurable; two to four a box are worth more than one fight; worth follows the matchup
+table against Misty (safe answers) and being in `cover`'s six much more than strength on paper (70%).
