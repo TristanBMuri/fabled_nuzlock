@@ -37,7 +37,7 @@ on with the next item. A bet cannot be asked: write your own bet into the notebo
 
 **Part 2 (added 22:35, the first eight items took 40 minutes; measurements only, same limits).**
 
-- [ ] M1 A mon's worth, measured (the paper's definition, V with it − V without it; `rr_wall.py --worth`): from
+- [x] M1 (done on 21 of 29 states, the job hit the 2-hour task limit: one mon's worth has a standard error of 1.06 fights at 8 seeds, single worths are mostly noise; in groups: no safe answer to Misty +0.23 fights, one or two +1.1, three (Jynx) +5.3; NOTEBOOK) A mon's worth, measured (the paper's definition, V with it − V without it; `rr_wall.py --worth`): from
   the state before Misty, the scripted run with the whole box and with each box mon taken out in turn, 8 battle
   seeds, played to the end → `logs/rr_worth18.jsonl`. Report: how large worths are against the noise, how many
   mons of a box are worth anything, and whether worth follows strength on paper (base stat total), the six, or
@@ -46,7 +46,7 @@ on with the next item. A bet cannot be asked: write your own bet into the notebo
 - [ ] M3 An upper bound for encounter routing (TODO G0; a measurement, not a legal run): each location gives
   the species of its table with the most safe answers to the next boss instead of a random draw; `cover`, the 36
   baseline seeds, paired. Labelled as an upper bound wherever it is reported.
-- [ ] M4 M1 at an early state (before fight #7, after Brock) for the same seeds, if M1 shows worths above the noise.
+- [x] M4 (not run: M1 shows no worths above the noise for single mons) M1 at an early state (before fight #7, after Brock) for the same seeds, if M1 shows worths above the noise.
 
 **Limits, in full.** Git only through `distrobox-host-exec git`; work on branch `rr/overnight`; commit locally
 after each finished item (results logs without poke-env WARNING lines); never commit on main, never push, never

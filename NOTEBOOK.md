@@ -4665,3 +4665,23 @@ table against Misty (safe answers) and being in `cover`'s six much more than str
   wins only 4 of 9 with 4.8 deaths, so here the table's best six is not a reliable win and the ceiling is unknown.
 Reading: the same picture at Brock as at Misty (the box decides, the right six wins every time); Brock is lost
 with a small box of 10. Surge is harder than the table says even with every catchable mon.
+**A mon's worth, measured (2026-12-05 night, M1; `logs/rr_worth18.jsonl`).** The job hit the 2-hour limit of a
+background task and was stopped with 21 of the 29 states that reach Misty written; the analysis is on those 21
+(398 mons, boxes of 19). The whole box clears 4.65 more fights from there and beats Misty 53%.
+- Noise: one mon's worth (8 battle seeds, paired) has a standard error of 1.06 fights. Worths have mean +0.46
+  and SD 1.72; only 6% are beyond two standard errors, which is what chance gives; 24% are exactly zero (the
+  run is identical without the mon). The worth from battle seeds 1-4 correlates 0.13 with the worth from 5-8.
+  So at 8 seeds a single mon's worth is mostly noise.
+- In groups the signal is there. By safe answers to Misty: none +0.23 fights (311 mons), one +1.12 (66), two
+  +1.22 (18), three +5.33 and +46 points of win rate at Misty (3 mons, all Jynx: +5.9, +5.4, +4.8). By strength
+  on paper (base stat total): lowest third +0.25, middle +0.78, top +0.95.
+- Within a box, worth follows the table more than strength on paper: correlation with safe answers 0.31, with
+  races won 0.30, with base stat total 0.21.
+Claude's bet before reading: most mons worth nothing measurable (yes), two to four a box worth more than a
+fight (5 a box exceed +1, but at this noise most of those are luck), the table ahead of strength on paper
+(yes, 0.31 against 0.21, a small gap). Reading: the paper's definition of worth is measurable only for the few
+mons that decide a wall (Jynx against Misty), or with several times more battle seeds a mon (about 32 for a
+standard error of 0.5), which costs about 80 minutes of ten workers per state. A value model would have to
+learn worths that its training labels show with this much noise; pooling over mons with the same table row is
+what makes the signal visible. M4 (the same at an early state) is not run: the condition, worths above the
+noise for single mons, is not met.
