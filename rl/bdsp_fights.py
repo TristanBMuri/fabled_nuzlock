@@ -59,7 +59,7 @@ def fight(job) -> dict:
                 state, issues = convert.to_engine(r.bridge.call(op="dump", id=sb.id))
                 sb.close()
                 out["issues"] += issues
-                won, fainted, turns, timed_out = convert.pe.bdsp_play(state, iterations, rng.randrange(1 << 62))
+                won, fainted, turns, timed_out, *_ = convert.pe.bdsp_play(state, iterations, rng.randrange(1 << 62))
                 out[path].append([won, sum(fainted[:out["size"][0]])])  # the engine pads a side to six fainted slots
                 out["engine_timeouts"] = out.get("engine_timeouts", 0) + timed_out
         out[path + "_s"] = time.time() - t0

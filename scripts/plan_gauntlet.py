@@ -209,7 +209,7 @@ def make_env(args: argparse.Namespace) -> NuzlockeEnv:
     width = lambda s: tuple(int(x) for x in s.split(",")) if s else None
     return NuzlockeEnv(seed=args.seed, policy=args.policy, search=width(args.search), rules=rules(args),
                        search_all=args.search_all, slice_len=args.slice, deep=width(args.deep),
-                       full_info=args.full_info)
+                       full_info=args.full_info, engine=width(args.engine))
 
 
 def run_episodes(args: argparse.Namespace, seeds: list[int]) -> tuple:
@@ -256,6 +256,9 @@ def parser(doc: str = __doc__) -> argparse.ArgumentParser:
                     help="the battler knows every enemy set, item, ability and real stat from turn one "
                          "(the full-docs regime, project_overview.md 2); default: sets revealed in play, "
                          "stats estimated at 31 IV / 85 EV")
+    ap.add_argument("--engine", metavar="I,R", help="every battle on poke-engine's BDSP build instead of Showdown "
+                    "(runner.EngineBattleRunner): MCTS iterations a decision in a played fight, in a risk battle, "
+                    "e.g. 10000,1000; replaces --policy / --search / --deep, the enemy is the Gen 4 AI")
     ap.add_argument("--lam", type=float, default=1.0, help="death penalty weight in the party score")
     ap.add_argument("--swaps", choices=["all", "hard"], default="all",
                     help="score every single swap of the cover six (all), or only at breakpoints and when the "
@@ -323,9 +326,10 @@ def main() -> None:
         for sp, d in p[4].items():
             by_species[sp] = by_species.get(sp, 0) + d
     k = lambda f: np.mean([r[f] for r in rows])
-    print(f"\n{args.episodes} episodes | slice {args.slice} | battler={args.policy or 'SimpleHeuristics'} "
-          f"search={args.search}{' (all)' if args.search_all else ''} deep={args.deep} lam={args.lam} "
-          f"full_info={args.full_info} "
+    battler = (f"poke-engine MCTS {args.engine} (full info)" if args.engine else
+               f"{args.policy or 'SimpleHeuristics'} search={args.search}{' (all)' if args.search_all else ''} "
+               f"deep={args.deep} full_info={args.full_info}")
+    print(f"\n{args.episodes} episodes | slice {args.slice} | battler={battler} lam={args.lam} "
           f"| rules: {rules(args)} | {args.workers} workers, {(time.time() - t0) / 60:.0f} min\n"
           f"  trainers cleared        {k('cleared'):.2f}\n"
           f"  cleared without a death {k('cleared_no_death'):.2f}\n"

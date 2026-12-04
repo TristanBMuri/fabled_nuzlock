@@ -1,0 +1,36 @@
+ep seed  306: cleared 405  no-death 400  deaths  2  CLEAR  (265s/ep)
+ep seed  308: cleared 404  no-death  58  deaths  7    (265s/ep)
+ep seed  304: cleared 405  no-death 401  deaths  3  CLEAR  (267s/ep)
+ep seed  302: cleared 405  no-death 317  deaths  6  CLEAR  (269s/ep)
+ep seed  303: cleared 404  no-death 365  deaths  7    (269s/ep)
+ep seed  309: cleared 405  no-death 403  deaths  2  CLEAR  (271s/ep)
+ep seed  300: cleared 405  no-death 355  deaths  6  CLEAR  (274s/ep)
+ep seed  307: cleared 405  no-death 400  deaths  4  CLEAR  (278s/ep)
+ep seed  301: cleared 405  no-death 400  deaths  4  CLEAR  (286s/ep)
+ep seed  305: cleared 404  no-death 317  deaths 10    (300s/ep)
+ep seed  316: cleared 404  no-death 399  deaths  7    (261s/ep)
+ep seed  319: cleared 405  no-death 402  deaths  3  CLEAR  (266s/ep)
+ep seed  314: cleared 404  no-death 317  deaths 10    (266s/ep)
+ep seed  313: cleared 405  no-death 216  deaths  3  CLEAR  (270s/ep)
+ep seed  310: cleared 405  no-death 401  deaths  4  CLEAR  (272s/ep)
+ep seed  318: cleared 404  no-death 355  deaths  7    (274s/ep)
+ep seed  312: cleared 402  no-death 216  deaths  7    (275s/ep)
+ep seed  317: cleared 405  no-death 397  deaths  3  CLEAR  (285s/ep)
+ep seed  311: cleared 405  no-death 400  deaths  1  CLEAR  (294s/ep)
+ep seed  315: cleared 405  no-death 401  deaths  4  CLEAR  (298s/ep)
+
+20 episodes | slice 405 | battler=poke-engine MCTS 10000,100 (full info) lam=1.0 | rules: level_rule=cap margin=0 box=50 dupes=True moveset=best4 tms=True evs=flat items=True | 10 workers, 10 min
+  trainers cleared        404.55
+  cleared without a death 346.00
+  deaths per run          5.00
+  slice clear rate        65%
+  deadliest trainers (deaths / lost battles over all episodes):
+    #404 Champion Cynthia       champion   deaths  41  lost  6  [Spiritomb@61, Roserade@60, Gastrodon@60, Lucario@63, Milotic@63, Garchomp@66]
+    #402 Elite Four Flint       elite_four deaths  13  lost  1  [Rapidash@58, Steelix@57, Drifblim@58, Lopunny@57, Infernape@61]
+    #403 Elite Four Lucian      elite_four deaths  12  lost  0  [Mr. Mime@59, Girafarig@59, Medicham@60, Alakazam@60, Bronzong@63]
+    #400 Elite Four Aaron       elite_four deaths   9  lost  0  [Dustox@53, Beautifly@53, Vespiquen@54, Heracross@54, Drapion@57]
+    #401 Elite Four Bertha      elite_four deaths   8  lost  0  [Quagsire@55, Sudowoodo@56, Golem@56, Whiscash@55, Hippowdon@59]
+    #317 Gym Leader Candice     gym_leader deaths   4  lost  0  [Snover@38, Sneasel@38, Medicham@40, Abomasnow@42]
+    #399 Pokémon Trainer Cedric none       deaths   4  lost  0  [Staraptor@49, Roserade@49, Heracross@51, Rapidash@49, Snorlax@52, Empoleon@55]
+    #355 Gym Leader Volkner     gym_leader deaths   3  lost  0  [Raichu@46, Ambipom@47, Octillery@47, Luxray@49]
+  deaths by species: gyarados 19, lapras 9, mantine 9, staraptor 8, bronzong 5, roserade 5, gastrodon 5, whiscash 5, garchomp 4, torterra 4, clefable 4, noctowl 3

@@ -4215,3 +4215,21 @@ Found and fixed after the merge:
   a Simple mon; paired −0.94 ± 0.74 fights, deaths in the first diverging fights 13 vs 16. So no evidence the
   fix hurts; a run is chaotic after one changed fight. The S0 arms were all measured with the same (old)
   engine, so their comparison stands; new runs compare against `s0b`.
+
+**BDSP planner on the engine (2026-12-04, the user: "do this immediately").** `plan_gauntlet.py --engine I,R`
+(`runner.EngineBattleRunner`): every battle on poke-engine's BDSP build, the player = MCTS against the Gen 4 AI
+model with the enemy's sets known, I iterations a decision in a played fight, R in a risk battle. One run:
+4 min (Showdown path: ~15 min a worker). Needed an engine fix: the search ran in blocks of 1000 iterations, so
+any smaller limit still cost 1000 (risk battles 80 → 520 a second at R = 100). Table run: 20 episodes seed 300,
+`--engine 10000,100 --enemy bdsp`, against the stored `bdsp_pp` (404.60 cleared / 391.60 no-death / 4.45 deaths
+/ 65% full clears). No user bet (not asked: the user was away). Claude's bet before reading: cleared ~404.5,
+deaths ~5, full clears ~50% (the engine won Cynthia 2/8 against Showdown's 5/8 in the fight comparison), 7.
+Result (`results/bdsp_engine`, 10 workers, 10 min; the Showdown table was 43 min on 20 workers, ~8.6× the
+compute): cleared 404.55 (404.60), full clears 65% (65%), Cynthia lost 6 (6) with 41 deaths (62), deaths a run
+5.00 (4.45), cleared without a death 346.0 (391.6). Bet: cleared and deaths right, full clears wrong (65%, not
+50%). Meaning: the engine path reproduces the benchmark's headline numbers (how far, how often the full clear,
+where the losses are) with a different battler; it spreads its deaths differently, more in the Elite Four
+(Flint 13, Aaron 9, Bertha 8 against 6, 1, 2) and the first death comes earlier, fewer at Cynthia. Not a
+like-for-like replacement of `bdsp_pp`: the player changed (full-information MCTS, risk battles at 100
+iterations) together with the simulator. BDSP stays saturated up to the Champion on this path too. Also: the 47
+vanilla tests RR changes on purpose are now ignored under the `rr` feature (rr: 1069 pass, 0 fail).

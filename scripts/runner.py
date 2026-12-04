@@ -143,6 +143,64 @@ class SimBattleRunner:
         return won, [not d for d in dead], state
 
 
+class EngineBattleRunner:
+    """SimBattleRunner's contract with every battle on poke-engine's BDSP build (rl/README.md), no
+    Showdown battle: the player = MCTS against the Gen 4 AI model with the enemy's sets known (the
+    full-docs regime), the enemy = the Rust Gen 4 AI, the starting state from the game folder
+    (rl/game_state.py). iterations = MCTS iterations a decision in (a played fight, a risk battle).
+    The search widths, carry and traces of the Showdown runner do not apply."""
+
+    def __init__(self, iterations: tuple[int, int] = (10000, 1000), max_turns: int = 100):
+        import os
+        import random
+        import gauntlet
+        patch = gauntlet.DATA / gauntlet.GAME / "engine_moves.txt"
+        if patch.exists():  # a game's changed moves, before the engine loads
+            os.environ["POKE_ENGINE_MOVE_PATCH"] = str(patch)
+        from rl import convert, game_state
+        convert.use_bdsp()
+        self.play_fight, self.state, self.game = convert.pe.bdsp_play, game_state.state, gauntlet.GAME
+        self.iterations, self.max_turns, self.rng = iterations, max_turns, random.Random()
+        self.bridge = SimBridge()  # the chooser's matchup table only (plan_gauntlet.cover_base)
+
+    def _play(self, player_packed: str, enemy_packed: str, iterations: int):
+        """(won, dead per player mon, HP fraction left per player mon, per enemy mon)."""
+        n, m = player_packed.count("]") + 1, enemy_packed.count("]") + 1
+        won, dead, _, _, hp, foe = self.play_fight(self.state(player_packed, enemy_packed, self.game), iterations,
+                                                   self.rng.randrange(1 << 62), self.max_turns)
+        return won, dead[:n], hp[:n], foe[:m]
+
+    def estimate(self, player_packed: str, enemy_packed: str, n: int = 8, carry: list | None = None):
+        rs = [self._play(player_packed, enemy_packed, self.iterations[1]) for _ in range(n)]
+        return (sum(r[0] for r in rs) / n, [sum(d) / n for d in zip(*(r[1] for r in rs))],
+                sum(sum(r[2]) / len(r[2]) for r in rs) / n)
+
+    def estimate_block(self, player_packed: str, enemies_packed: list[str], n: int = 8):
+        """As SimBattleRunner.estimate_block: the party through the block, healed between fights, the
+        dead stay dead; (P(all won), [P(death_i)], progress)."""
+        mons = player_packed.split("]")
+        wins, deaths, progress = 0, [0.0] * len(mons), 0.0
+        for _ in range(n):
+            alive, fights = list(range(len(mons))), 0.0
+            for enemy in enemies_packed:
+                won, dead, _, foe = self._play("]".join(mons[i] for i in alive), enemy, self.iterations[1])
+                alive = [i for i, d in zip(alive, dead) if not d]
+                if not won:
+                    fights += sum(h <= 0 for h in foe) / len(foe)
+                    break
+                fights += 1
+            wins += fights == len(enemies_packed)
+            for i in set(range(len(mons))) - set(alive):
+                deaths[i] += 1
+            progress += fights / len(enemies_packed)
+        return wins / n, [d / n for d in deaths], progress / n
+
+    def run(self, player_packed: str, enemy_packed: str, timeout: float = 0.0, boss: bool = False,
+            search=None, carry: list | None = None, record: dict | None = None):
+        won, dead, _, _ = self._play(player_packed, enemy_packed, self.iterations[0])
+        return won, [not d for d in dead], [{} for _ in dead]
+
+
 def sets(packed: str) -> list[dict]:
     return [{"species": f[1] or f[0], "item": f[2], "ability": f[3], "moves": f[4].split(","), "nature": f[5],
              "level": int(f[10] or 0)} for f in (x.split("|") for x in packed.split("]"))]

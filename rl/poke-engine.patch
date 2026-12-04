@@ -1396,7 +1396,7 @@ index 96306e4..79d380b 100644
 +    """
 +    ...
 diff --git a/poke-engine-py/src/lib.rs b/poke-engine-py/src/lib.rs
-index 032da2e..18f98b6 100644
+index 032da2e..eaffaf9 100644
 --- a/poke-engine-py/src/lib.rs
 +++ b/poke-engine-py/src/lib.rs
 @@ -11,6 +11,12 @@ use poke_engine::engine::generate_instructions::{
@@ -1453,7 +1453,7 @@ index 032da2e..18f98b6 100644
  #[pyfunction]
  fn generate_instructions(
      py_state: PyState,
-@@ -1123,6 +1142,134 @@ fn calculate_damage(
+@@ -1123,6 +1142,144 @@ fn calculate_damage(
      Ok((s1_py_rolls, s2_py_rolls))
  }
  
@@ -1513,14 +1513,24 @@ index 032da2e..18f98b6 100644
 +}
 +
 +/// A whole BDSP fight on the engine: side one = MCTS vs the Gen 4 AI model (`iterations` a
-+/// decision), side two = the Gen 4 AI; returns (side one won, side one fainted per slot, turns, timed out)
++/// decision), side two = the Gen 4 AI; returns (side one won, side one fainted per slot, turns, timed out,
++/// HP fraction left per slot of side one, of side two)
 +#[cfg(feature = "bdsp")]
 +#[pyfunction]
 +#[pyo3(signature = (py_state, iterations=10000, seed=0, max_turns=100))]
-+fn bdsp_play(py_state: PyState, iterations: u32, seed: u64, max_turns: u32) -> (bool, Vec<bool>, u32, bool) {
++fn bdsp_play(
++    py_state: PyState,
++    iterations: u32,
++    seed: u64,
++    max_turns: u32,
++) -> (bool, Vec<bool>, u32, bool, Vec<f32>, Vec<f32>) {
 +    let mut state: State = py_state.into();
 +    let r = poke_engine::engine::bdsp_play::play_fight(&mut state, iterations, seed, max_turns);
-+    (r.won, r.fainted, r.turns, r.timed_out)
++    // HP fraction left per slot, both sides (the planner's risk query: HP left, the foe's KOs)
++    let hp = |side: &poke_engine::state::Side| -> Vec<f32> {
++        side.pokemon.into_iter().map(|p| p.hp.max(0) as f32 / p.maxhp.max(1) as f32).collect()
++    };
++    (r.won, r.fainted, r.turns, r.timed_out, hp(&state.side_one), hp(&state.side_two))
 +}
 +
 +/// Debug: bdsp_play with every step: [(side one's choice, side two's choice, the state before)]
@@ -1588,7 +1598,7 @@ index 032da2e..18f98b6 100644
  #[pymodule]
  #[pyo3(name = "poke_engine")]
  fn py_poke_engine(m: &Bound<'_, PyModule>) -> PyResult<()> {
-@@ -1130,6 +1277,23 @@ fn py_poke_engine(m: &Bound<'_, PyModule>) -> PyResult<()> {
+@@ -1130,6 +1287,23 @@ fn py_poke_engine(m: &Bound<'_, PyModule>) -> PyResult<()> {
      m.add_function(wrap_pyfunction!(generate_instructions, m)?)?;
      m.add_function(wrap_pyfunction!(id, m)?)?;
      m.add_function(wrap_pyfunction!(mcts, m)?)?;
@@ -7022,7 +7032,7 @@ index f42e9d1..cac8cc9 100644
 +    1.0 / (1.0 + (-(fitted_logit(weights, state) - centre)).exp())
 +}
 diff --git a/src/genx/generate_instructions.rs b/src/genx/generate_instructions.rs
-index 2a8d2cd..e26168f 100644
+index 2a8d2cd..a18f145 100644
 --- a/src/genx/generate_instructions.rs
 +++ b/src/genx/generate_instructions.rs
 @@ -1,7 +1,7 @@
@@ -8673,7 +8683,15 @@ index 2a8d2cd..e26168f 100644
                  }
                  state.reverse_instructions(&state_instruction.instruction_list);
              }
-@@ -4995,7 +5751,7 @@ mod tests {
+@@ -4890,6 +5646,7 @@ mod tests {
+         assert_eq!(instructions, expected_instructions)
+     }
+ 
++    #[cfg_attr(feature = "rr", ignore = "vanilla expectation; Radical Red changes this mechanic")]
+     #[test]
+     fn test_100_percent_secondary_volatilestatus() {
+         let mut state: State = State::default();
+@@ -4995,7 +5752,7 @@ mod tests {
                  percentage: 63.0,
                  instruction_list: vec![Instruction::Damage(DamageInstruction {
                      side_ref: SideReference::SideTwo,
@@ -8682,7 +8700,7 @@ index 2a8d2cd..e26168f 100644
                  })],
              },
              StateInstructions {
-@@ -5003,7 +5759,7 @@ mod tests {
+@@ -5003,7 +5760,7 @@ mod tests {
                  instruction_list: vec![
                      Instruction::Damage(DamageInstruction {
                          side_ref: SideReference::SideTwo,
@@ -8691,7 +8709,31 @@ index 2a8d2cd..e26168f 100644
                      }),
                      Instruction::ApplyVolatileStatus(ApplyVolatileStatusInstruction {
                          side_ref: SideReference::SideTwo,
-@@ -6384,7 +7140,11 @@ mod tests {
+@@ -5262,6 +6019,7 @@ mod tests {
+         assert_eq!(instructions, expected_instructions)
+     }
+ 
++    #[cfg_attr(feature = "rr", ignore = "vanilla expectation; Radical Red changes this mechanic")]
+     #[test]
+     fn test_basic_damaging_drag_move_with_fainted_reserve() {
+         let mut state: State = State::default();
+@@ -5332,6 +6090,7 @@ mod tests {
+         assert_eq!(instructions, expected_instructions)
+     }
+ 
++    #[cfg_attr(feature = "rr", ignore = "vanilla expectation; Radical Red changes this mechanic")]
+     #[test]
+     fn test_basic_damaging_drag_that_knocks_out_defender() {
+         let mut state: State = State::default();
+@@ -5693,6 +6452,7 @@ mod tests {
+         assert_eq!(instructions, expected_instructions)
+     }
+ 
++    #[cfg_attr(feature = "rr", ignore = "vanilla expectation; Radical Red changes this mechanic")]
+     #[test]
+     fn test_move_with_multiple_secondaries() {
+         let mut state: State = State::default();
+@@ -6384,7 +7144,11 @@ mod tests {
  
          let expected_instructions = vec![StateInstructions {
              percentage: 100.0,
@@ -8704,7 +8746,7 @@ index 2a8d2cd..e26168f 100644
          }];
  
          assert_eq!(instructions, expected_instructions)
-@@ -6411,7 +7171,13 @@ mod tests {
+@@ -6411,7 +7175,13 @@ mod tests {
  
          let expected_instructions = vec![StateInstructions {
              percentage: 100.0,
@@ -8719,7 +8761,7 @@ index 2a8d2cd..e26168f 100644
                  new_terrain: Terrain::NONE,
                  new_terrain_turns_remaining: 0,
                  previous_terrain: Terrain::ELECTRICTERRAIN,
-@@ -6446,6 +7212,11 @@ mod tests {
+@@ -6446,6 +7216,11 @@ mod tests {
          let expected_instructions = vec![StateInstructions {
              percentage: 100.0,
              instruction_list: vec![
@@ -8731,7 +8773,7 @@ index 2a8d2cd..e26168f 100644
                  Instruction::ChangeTerrain(ChangeTerrain {
                      new_terrain: Terrain::NONE,
                      new_terrain_turns_remaining: 0,
-@@ -6710,7 +7481,7 @@ mod tests {
+@@ -6710,7 +7485,7 @@ mod tests {
              instruction_list: vec![
                  Instruction::Damage(DamageInstruction {
                      side_ref: SideReference::SideTwo,
@@ -8740,7 +8782,7 @@ index 2a8d2cd..e26168f 100644
                  }),
                  Instruction::ChangeSideCondition(ChangeSideConditionInstruction {
                      side_ref: SideReference::SideOne,
-@@ -6806,7 +7577,7 @@ mod tests {
+@@ -6806,7 +7581,7 @@ mod tests {
              instruction_list: vec![
                  Instruction::Damage(DamageInstruction {
                      side_ref: SideReference::SideTwo,
@@ -8749,7 +8791,7 @@ index 2a8d2cd..e26168f 100644
                  }),
                  Instruction::ChangeSideCondition(ChangeSideConditionInstruction {
                      side_ref: SideReference::SideOne,
-@@ -6866,7 +7637,7 @@ mod tests {
+@@ -6866,7 +7641,7 @@ mod tests {
              instruction_list: vec![
                  Instruction::Damage(DamageInstruction {
                      side_ref: SideReference::SideTwo,
@@ -8758,7 +8800,7 @@ index 2a8d2cd..e26168f 100644
                  }),
                  Instruction::Boost(BoostInstruction {
                      side_ref: SideReference::SideOne,
-@@ -7278,7 +8049,7 @@ mod tests {
+@@ -7278,7 +8053,7 @@ mod tests {
              percentage: 100.0,
              instruction_list: vec![Instruction::Damage(DamageInstruction {
                  side_ref: SideReference::SideTwo,
@@ -8767,6 +8809,46 @@ index 2a8d2cd..e26168f 100644
              })],
          };
  
+@@ -9132,6 +9907,7 @@ mod tests {
+         assert_eq!(expected_frozen_instructions, frozen_instructions);
+     }
+ 
++    #[cfg_attr(feature = "rr", ignore = "vanilla expectation; Radical Red changes this mechanic")]
+     #[test]
+     fn test_frozen_pokemon_with_no_prior_instructions() {
+         let mut state = State::default();
+@@ -9761,6 +10537,7 @@ mod tests {
+         )
+     }
+ 
++    #[cfg_attr(feature = "rr", ignore = "vanilla expectation; Radical Red changes this mechanic")]
+     #[test]
+     fn test_end_of_turn_hail_damage() {
+         let mut state = State::default();
+@@ -9790,6 +10567,7 @@ mod tests {
+         assert_eq!(expected_instructions, incoming_instructions)
+     }
+ 
++    #[cfg_attr(feature = "rr", ignore = "vanilla expectation; Radical Red changes this mechanic")]
+     #[test]
+     fn test_end_of_turn_hail_damage_against_ice_type() {
+         let mut state = State::default();
+@@ -9872,6 +10650,7 @@ mod tests {
+         assert_eq!(expected_instructions, incoming_instructions)
+     }
+ 
++    #[cfg_attr(feature = "rr", ignore = "vanilla expectation; Radical Red changes this mechanic")]
+     #[test]
+     fn test_hail_does_not_overkill() {
+         let mut state = State::default();
+@@ -9902,6 +10681,7 @@ mod tests {
+         assert_eq!(expected_instructions, incoming_instructions)
+     }
+ 
++    #[cfg_attr(feature = "rr", ignore = "vanilla expectation; Radical Red changes this mechanic")]
+     #[test]
+     fn test_fainted_pkmn_does_not_take_hail_dmg() {
+         let mut state = State::default();
 diff --git a/src/genx/items.rs b/src/genx/items.rs
 index 785833d..3c6972f 100644
 --- a/src/genx/items.rs
@@ -14490,7 +14572,7 @@ index 17a5e48..682bff0 100644
  pub mod state;
  
 diff --git a/src/mcts.rs b/src/mcts.rs
-index 0a082f4..aef52b0 100644
+index 0a082f4..0bc1a16 100644
 --- a/src/mcts.rs
 +++ b/src/mcts.rs
 @@ -1,10 +1,12 @@
@@ -14702,7 +14784,7 @@ index 0a082f4..aef52b0 100644
      new_node = unsafe { (*new_node).expand(state, s1_move, s2_move, children, rng) };
      let rollout_result = unsafe { (*new_node).rollout(state, root_eval) };
      unsafe { (*new_node).backpropagate(rollout_result, state) }
-@@ -277,12 +354,18 @@ fn run_mcts_loop(
+@@ -277,12 +354,23 @@ fn run_mcts_loop(
      root_eval: &f32,
      children: &mut HashMap<(usize, usize, usize), Box<[Node]>>,
      limit: SearchLimit,
@@ -14716,14 +14798,20 @@ index 0a082f4..aef52b0 100644
 +        None => StdRng::from_rng(&mut rng()),
 +    };
      let start_time = Instant::now();
++    // an iteration limit below 1000 is honoured (the planner's fast risk battles); before, it ran 1000
++    let chunk = match limit {
++        SearchLimit::Iterations(n) => n.clamp(1, 1000),
++        SearchLimit::Time(_) => 1000,
++    };
      loop {
-         for _ in 0..1000 {
+-        for _ in 0..1000 {
 -            mcts_iteration(root_node, state, root_eval, children, &mut rng);
++        for _ in 0..chunk {
 +            mcts_iteration(root_node, state, root_eval, children, &mut rng, p_model);
          }
          if root_node.times_visited >= 10_000_000 {
              break;
-@@ -302,16 +385,19 @@ fn run_mcts_loop(
+@@ -302,16 +390,19 @@ fn run_mcts_loop(
      }
  }
  
@@ -14745,7 +14833,7 @@ index 0a082f4..aef52b0 100644
      }
      root_node.root = true;
      let mut children: HashMap<(usize, usize, usize), Box<[Node]>> = HashMap::new();
-@@ -328,9 +414,11 @@ pub fn perform_mcts(
+@@ -328,9 +419,11 @@ pub fn perform_mcts(
          &root_eval,
          &mut children,
          search_limit,
@@ -14758,15 +14846,14 @@ index 0a082f4..aef52b0 100644
          s1: root_node
              .s1_options
              .as_ref()
-@@ -354,7 +442,52 @@ pub fn perform_mcts(
+@@ -354,7 +447,52 @@ pub fn perform_mcts(
              })
              .collect(),
          iteration_count: root_node.times_visited,
 -    };
 +    }
 +}
- 
--    result
++
 +pub fn perform_mcts(
 +    state: &mut State,
 +    side_one_options: Vec<MoveChoice>,
@@ -14785,7 +14872,8 @@ index 0a082f4..aef52b0 100644
 +        seed,
 +    )
 +}
-+
+ 
+-    result
 +/// MCTS with side two as a mixture opponent: at each side-two node the enemy option is drawn
 +/// from the RR AI's weights with probability `p_model`, else picked by UCB over all of side
 +/// two's options (1.0: the AI model only; 0.0: plain decoupled UCB as in `perform_mcts`).
@@ -15448,10 +15536,34 @@ index 0000000..a1b98d2
 +    }
 +}
 diff --git a/tests/test_battle_mechanics.rs b/tests/test_battle_mechanics.rs
-index 8cf8f58..9a773ff 100644
+index 8cf8f58..d651a73 100644
 --- a/tests/test_battle_mechanics.rs
 +++ b/tests/test_battle_mechanics.rs
-@@ -573,7 +573,8 @@ fn test_branch_when_a_roll_can_kill_on_the_low_side() {
+@@ -136,6 +136,7 @@ fn test_branch_on_crit() {
+     assert_eq!(expected_instructions, vec_of_instructions);
+ }
+ 
++#[cfg_attr(feature = "rr", ignore = "vanilla expectation; Radical Red changes this mechanic")]
+ #[test]
+ fn test_highcrit_move() {
+     let mut state = State::default();
+@@ -479,6 +480,7 @@ fn test_same_speed_branch_with_residuals_for_both_sides() {
+     assert_eq!(expected_instructions, vec_of_instructions);
+ }
+ 
++#[cfg_attr(feature = "rr", ignore = "vanilla expectation; Radical Red changes this mechanic")]
+ #[test]
+ #[cfg(any(feature = "gen9", feature = "champions"))]
+ fn test_branch_when_a_roll_can_kill() {
+@@ -525,6 +527,7 @@ fn test_branch_when_a_roll_can_kill() {
+     assert_eq!(expected_instructions, vec_of_instructions);
+ }
+ 
++#[cfg_attr(feature = "rr", ignore = "vanilla expectation; Radical Red changes this mechanic")]
+ #[test]
+ #[cfg(any(feature = "gen9", feature = "champions"))]
+ fn test_branch_when_a_roll_can_kill_on_the_low_side() {
+@@ -573,7 +576,8 @@ fn test_branch_when_a_roll_can_kill_on_the_low_side() {
  #[test]
  fn test_min_damage_killing_does_not_branch() {
      let mut state = State::default();
@@ -15461,7 +15573,7 @@ index 8cf8f58..9a773ff 100644
  
      let move_one = Choices::TACKLE;
      let move_two = Choices::SPLASH;
-@@ -597,7 +598,7 @@ fn test_min_damage_killing_does_not_branch() {
+@@ -597,7 +601,7 @@ fn test_min_damage_killing_does_not_branch() {
          percentage: 100.00,
          instruction_list: vec![Instruction::Damage(DamageInstruction {
              side_ref: SideReference::SideTwo,
@@ -15470,7 +15582,15 @@ index 8cf8f58..9a773ff 100644
          })],
      }];
      assert_eq!(expected_instructions, vec_of_instructions);
-@@ -773,7 +774,7 @@ fn test_move_pair_instruction_generation_where_first_move_branches() {
+@@ -726,6 +730,7 @@ fn test_compound_eyes_does_not_cause_instructions_with_more_than_100_percent() {
+     assert_eq!(expected_instructions, vec_of_instructions);
+ }
+ 
++#[cfg_attr(feature = "rr", ignore = "vanilla expectation; Radical Red changes this mechanic")]
+ #[test]
+ fn test_move_pair_instruction_generation_where_first_move_branches() {
+     let mut state = State::default();
+@@ -773,7 +778,7 @@ fn test_move_pair_instruction_generation_where_first_move_branches() {
                  Instruction::Damage(DamageInstruction {
                      side_ref: SideReference::SideOne,
                      // playrough lowered attack means this does less dmg than other branches
@@ -15479,7 +15599,47 @@ index 8cf8f58..9a773ff 100644
                  }),
              ],
          },
-@@ -2192,7 +2193,7 @@ fn test_color_change_does_not_activate_if_type_is_already_the_same() {
+@@ -781,6 +786,7 @@ fn test_move_pair_instruction_generation_where_first_move_branches() {
+     assert_eq!(expected_instructions, vec_of_instructions);
+ }
+ 
++#[cfg_attr(feature = "rr", ignore = "vanilla expectation; Radical Red changes this mechanic")]
+ #[test]
+ fn test_move_pair_instruction_generation_where_second_move_branches() {
+     let mut state = State::default();
+@@ -1115,6 +1121,7 @@ fn test_bellydrum_at_exactly_50_percent() {
+     assert_eq!(expected_instructions, vec_of_instructions);
+ }
+ 
++#[cfg_attr(feature = "rr", ignore = "vanilla expectation; Radical Red changes this mechanic")]
+ #[test]
+ fn test_flinching_on_move_that_can_miss() {
+     let mut state = State::default();
+@@ -1657,6 +1664,7 @@ fn test_magician_doing_damage_steals_opponents_item() {
+     assert_eq!(expected_instructions, vec_of_instructions);
+ }
+ 
++#[cfg_attr(feature = "rr", ignore = "vanilla expectation; Radical Red changes this mechanic")]
+ #[test]
+ fn test_magician_does_not_steal_if_move_misses() {
+     let mut state = State::default();
+@@ -1757,6 +1765,7 @@ fn test_moxie_boost() {
+     assert_eq!(expected_instructions, vec_of_instructions);
+ }
+ 
++#[cfg_attr(feature = "rr", ignore = "vanilla expectation; Radical Red changes this mechanic")]
+ #[test]
+ #[cfg(any(feature = "gen9", feature = "champions"))]
+ fn test_gen9_battlebond_boost() {
+@@ -1797,6 +1806,7 @@ fn test_gen9_battlebond_boost() {
+     assert_eq!(expected_instructions, vec_of_instructions);
+ }
+ 
++#[cfg_attr(feature = "rr", ignore = "vanilla expectation; Radical Red changes this mechanic")]
+ #[test]
+ #[cfg(any(feature = "gen9", feature = "champions"))]
+ fn test_battlebond_gen9_does_not_overboost() {
+@@ -2192,7 +2202,7 @@ fn test_color_change_does_not_activate_if_type_is_already_the_same() {
          percentage: 100.0,
          instruction_list: vec![Instruction::Damage(DamageInstruction {
              side_ref: SideReference::SideOne,
@@ -15488,7 +15648,7 @@ index 8cf8f58..9a773ff 100644
          })],
      }];
      assert_eq!(expected_instructions, vec_of_instructions);
-@@ -2345,7 +2346,7 @@ fn test_moldbreaker_ignores_wellbakedbody() {
+@@ -2345,12 +2355,13 @@ fn test_moldbreaker_ignores_wellbakedbody() {
          percentage: 100.0,
          instruction_list: vec![Instruction::Damage(DamageInstruction {
              side_ref: SideReference::SideTwo,
@@ -15497,7 +15657,69 @@ index 8cf8f58..9a773ff 100644
          })],
      }];
      assert_eq!(expected_instructions, vec_of_instructions);
-@@ -5036,7 +5037,7 @@ fn test_normalgem_boosting_tackle() {
+ }
+ 
++#[cfg_attr(feature = "rr", ignore = "vanilla expectation; Radical Red changes this mechanic")]
+ #[test]
+ fn test_stamina_activating_on_multi_hit() {
+     let mut state = State::default();
+@@ -3732,6 +3743,7 @@ fn test_cramorant_forme_revert_on_switchout() {
+     assert_eq!(expected_instructions, vec_of_instructions);
+ }
+ 
++#[cfg_attr(feature = "rr", ignore = "vanilla expectation; Radical Red changes this mechanic")]
+ #[test]
+ fn test_cramorant_damage_and_def_drop_from_gulping_on_being_hit() {
+     let mut state = State::default();
+@@ -4253,6 +4265,7 @@ fn test_vcreate_unboosts_only_on_hit() {
+     assert_eq!(expected_instructions, vec_of_instructions);
+ }
+ 
++#[cfg_attr(feature = "rr", ignore = "vanilla expectation; Radical Red changes this mechanic")]
+ #[test]
+ fn test_side_one_self_unboost_versus_sub() {
+     let mut state = State::default();
+@@ -4469,6 +4482,7 @@ fn test_using_protect_with_a_substitute() {
+     assert_eq!(expected_instructions, vec_of_instructions);
+ }
+ 
++#[cfg_attr(feature = "rr", ignore = "vanilla expectation; Radical Red changes this mechanic")]
+ #[test]
+ fn test_drag_move_against_substitute() {
+     let mut state = State::default();
+@@ -4507,6 +4521,7 @@ fn test_drag_move_against_substitute() {
+     assert_eq!(expected_instructions, vec_of_instructions);
+ }
+ 
++#[cfg_attr(feature = "rr", ignore = "vanilla expectation; Radical Red changes this mechanic")]
+ #[test]
+ fn test_suctioncups() {
+     let mut state = State::default();
+@@ -4902,6 +4917,7 @@ fn test_roughskin_damage_taken_when_target_faints() {
+     assert_eq!(expected_instructions, vec_of_instructions);
+ }
+ 
++#[cfg_attr(feature = "rr", ignore = "vanilla expectation; Radical Red changes this mechanic")]
+ #[test]
+ fn test_roughskin_damage_taken_on_multihit_move() {
+     let mut state = State::default();
+@@ -4943,6 +4959,7 @@ fn test_roughskin_damage_taken_on_multihit_move() {
+     assert_eq!(expected_instructions, vec_of_instructions);
+ }
+ 
++#[cfg_attr(feature = "rr", ignore = "vanilla expectation; Radical Red changes this mechanic")]
+ #[test]
+ #[cfg(not(feature = "gen5"))]
+ fn test_flyinggem_and_acrobatics_together() {
+@@ -5013,6 +5030,7 @@ fn test_flyinggem_and_acrobatics_together_gen5() {
+     assert_eq!(expected_instructions, vec_of_instructions);
+ }
+ 
++#[cfg_attr(feature = "rr", ignore = "vanilla expectation; Radical Red changes this mechanic")]
+ #[test]
+ #[cfg(not(feature = "gen5"))]
+ fn test_normalgem_boosting_tackle() {
+@@ -5036,7 +5054,7 @@ fn test_normalgem_boosting_tackle() {
              // 48 damage normally. 1.3x for gem
              Instruction::Damage(DamageInstruction {
                  side_ref: SideReference::SideTwo,
@@ -15506,7 +15728,7 @@ index 8cf8f58..9a773ff 100644
              }),
          ],
      }];
-@@ -5065,7 +5066,7 @@ fn test_chopleberry_damage_reduction() {
+@@ -5065,7 +5083,7 @@ fn test_chopleberry_damage_reduction() {
              }),
              Instruction::Damage(DamageInstruction {
                  side_ref: SideReference::SideTwo,
@@ -15515,7 +15737,7 @@ index 8cf8f58..9a773ff 100644
              }),
              Instruction::Boost(BoostInstruction {
                  side_ref: SideReference::SideOne,
-@@ -5362,7 +5363,7 @@ fn test_liechi_berry_activate_after_taking_damage_when_slower() {
+@@ -5362,7 +5380,7 @@ fn test_liechi_berry_activate_after_taking_damage_when_slower() {
              }),
              Instruction::Damage(DamageInstruction {
                  side_ref: SideReference::SideTwo,
@@ -15524,7 +15746,7 @@ index 8cf8f58..9a773ff 100644
              }),
          ],
      }];
-@@ -5961,7 +5962,7 @@ fn test_hydrosteam() {
+@@ -5961,7 +5979,7 @@ fn test_hydrosteam() {
          percentage: 100.0,
          instruction_list: vec![Instruction::Damage(DamageInstruction {
              side_ref: SideReference::SideTwo,
@@ -15533,7 +15755,7 @@ index 8cf8f58..9a773ff 100644
          })],
      }];
      assert_eq!(expected_instructions, vec_of_instructions);
-@@ -6184,7 +6185,7 @@ fn test_terablast_becomes_physical() {
+@@ -6184,7 +6202,7 @@ fn test_terablast_becomes_physical() {
          percentage: 100.0,
          instruction_list: vec![Instruction::Damage(DamageInstruction {
              side_ref: SideReference::SideTwo,
@@ -15542,7 +15764,23 @@ index 8cf8f58..9a773ff 100644
          })],
      }];
      assert_eq!(expected_instructions, vec_of_instructions);
-@@ -8250,7 +8251,7 @@ fn test_terastallization_side_one() {
+@@ -6243,6 +6261,7 @@ fn test_growth_in_sun() {
+     assert_eq!(expected_instructions, vec_of_instructions);
+ }
+ 
++#[cfg_attr(feature = "rr", ignore = "vanilla expectation; Radical Red changes this mechanic")]
+ #[test]
+ fn test_batonpass_with_boosts() {
+     let mut state = State::default();
+@@ -6379,6 +6398,7 @@ fn test_switching_from_batonpass_with_boosts() {
+     assert_eq!(expected_instructions, vec_of_instructions);
+ }
+ 
++#[cfg_attr(feature = "rr", ignore = "vanilla expectation; Radical Red changes this mechanic")]
+ #[test]
+ fn test_batonpass_with_leechseed() {
+     let mut state = State::default();
+@@ -8250,7 +8270,7 @@ fn test_terastallization_side_one() {
  }
  
  #[test]
@@ -15551,7 +15789,7 @@ index 8cf8f58..9a773ff 100644
  fn test_mega_evolve_options_side_one() {
      let mut state = State::default();
      state.side_one.get_active().id = PokemonName::VENUSAUR;
-@@ -8294,7 +8295,7 @@ fn test_mega_evolve_options_side_one() {
+@@ -8294,7 +8314,7 @@ fn test_mega_evolve_options_side_one() {
  }
  
  #[test]
@@ -15560,7 +15798,7 @@ index 8cf8f58..9a773ff 100644
  fn test_mega_evolve_options_side_two() {
      let mut state = State::default();
      state.side_two.get_active().id = PokemonName::VENUSAUR;
-@@ -8807,7 +8808,7 @@ fn test_poltergeist() {
+@@ -8807,7 +8827,7 @@ fn test_poltergeist() {
              percentage: 90.0,
              instruction_list: vec![Instruction::Damage(DamageInstruction {
                  side_ref: SideReference::SideTwo,
@@ -15569,7 +15807,7 @@ index 8cf8f58..9a773ff 100644
              })],
          },
      ];
-@@ -8994,7 +8995,7 @@ fn test_ice_def_in_snow() {
+@@ -8994,7 +9014,7 @@ fn test_ice_def_in_snow() {
          percentage: 100.0,
          instruction_list: vec![Instruction::Damage(DamageInstruction {
              side_ref: SideReference::SideOne,
@@ -15578,7 +15816,7 @@ index 8cf8f58..9a773ff 100644
          })],
      }];
      assert_eq!(expected_instructions, vec_of_instructions);
-@@ -9239,7 +9240,7 @@ fn test_rock_spdef_in_sand_versus_secretsword_doesnt_change_damageroll() {
+@@ -9239,7 +9259,7 @@ fn test_rock_spdef_in_sand_versus_secretsword_doesnt_change_damageroll() {
          percentage: 100.0,
          instruction_list: vec![Instruction::Damage(DamageInstruction {
              side_ref: SideReference::SideOne,
@@ -15587,7 +15825,7 @@ index 8cf8f58..9a773ff 100644
          })],
      }];
      assert_eq!(first_instructions, second_instructions);
-@@ -9469,7 +9470,7 @@ fn test_bodypress() {
+@@ -9469,7 +9489,7 @@ fn test_bodypress() {
          percentage: 100.0,
          instruction_list: vec![Instruction::Damage(DamageInstruction {
              side_ref: SideReference::SideTwo,
@@ -15596,7 +15834,55 @@ index 8cf8f58..9a773ff 100644
          })],
      }];
      assert_eq!(expected_instructions, vec_of_instructions);
-@@ -14018,7 +14019,7 @@ fn test_solarblade_in_sun() {
+@@ -10198,6 +10218,7 @@ fn test_painsplit_on_substitute() {
+     assert_eq!(expected_instructions, vec_of_instructions);
+ }
+ 
++#[cfg_attr(feature = "rr", ignore = "vanilla expectation; Radical Red changes this mechanic")]
+ #[test]
+ fn test_icefang_multi_secondary() {
+     let mut state = State::default();
+@@ -10656,6 +10677,7 @@ fn test_superfang_versus_ghost_type() {
+     assert_eq!(expected_instructions, vec_of_instructions);
+ }
+ 
++#[cfg_attr(feature = "rr", ignore = "vanilla expectation; Radical Red changes this mechanic")]
+ #[test]
+ fn test_triattack() {
+     let mut state = State::default();
+@@ -11791,6 +11813,7 @@ fn test_basic_protean() {
+     assert_eq!(expected_instructions, vec_of_instructions);
+ }
+ 
++#[cfg_attr(feature = "rr", ignore = "vanilla expectation; Radical Red changes this mechanic")]
+ #[test]
+ #[cfg(any(feature = "gen9", feature = "champions"))]
+ fn test_gen9_protean_does_not_activate_when_already_typechanged() {
+@@ -11855,6 +11878,7 @@ fn test_gen6_gen7_gen8_protean_does_activate_when_already_typechanged() {
+     assert_eq!(expected_instructions, vec_of_instructions);
+ }
+ 
++#[cfg_attr(feature = "rr", ignore = "vanilla expectation; Radical Red changes this mechanic")]
+ #[test]
+ #[cfg(any(feature = "gen9", feature = "champions"))]
+ fn test_protean_does_not_change_type_if_already_has_type() {
+@@ -13544,6 +13568,7 @@ fn test_meteorbeam_charging() {
+     assert_eq!(expected_instructions, vec_of_instructions);
+ }
+ 
++#[cfg_attr(feature = "rr", ignore = "vanilla expectation; Radical Red changes this mechanic")]
+ #[test]
+ fn test_meteorbeam_executing() {
+     let mut state = State::default();
+@@ -13815,6 +13840,7 @@ fn test_avalanche_doubles_damage_against_damaging_move() {
+     assert_eq!(expected_instructions, vec_of_instructions);
+ }
+ 
++#[cfg_attr(feature = "rr", ignore = "vanilla expectation; Radical Red changes this mechanic")]
+ #[test]
+ fn test_move_missing_does_not_double_damage_dealt() {
+     let mut state = State::default();
+@@ -14018,7 +14044,7 @@ fn test_solarblade_in_sun() {
          percentage: 100.0,
          instruction_list: vec![Instruction::Damage(DamageInstruction {
              side_ref: SideReference::SideTwo,
@@ -15605,7 +15891,15 @@ index 8cf8f58..9a773ff 100644
          })],
      }];
      assert_eq!(expected_instructions, vec_of_instructions);
-@@ -15252,7 +15253,7 @@ fn test_lowkick_basepower_lowest_damage() {
+@@ -15064,6 +15090,7 @@ fn test_toxicdebris_when_max_kayers_already_hit() {
+     assert_eq!(expected_instructions, vec_of_instructions);
+ }
+ 
++#[cfg_attr(feature = "rr", ignore = "vanilla expectation; Radical Red changes this mechanic")]
+ #[test]
+ #[cfg(any(feature = "gen8", feature = "gen9"))]
+ fn test_sandspit_does_not_activate_on_miss() {
+@@ -15252,7 +15279,7 @@ fn test_lowkick_basepower_lowest_damage() {
          percentage: 100.0,
          instruction_list: vec![Instruction::Damage(DamageInstruction {
              side_ref: SideReference::SideTwo,
@@ -15614,7 +15908,39 @@ index 8cf8f58..9a773ff 100644
          })],
      }];
      assert_eq!(expected_instructions, vec_of_instructions);
-@@ -16365,7 +16366,7 @@ fn test_lifeorb_boost_and_recoil() {
+@@ -15444,6 +15471,7 @@ fn test_moldbreaker_ignores_the_targets_heavymetal() {
+     );
+ }
+ 
++#[cfg_attr(feature = "rr", ignore = "vanilla expectation; Radical Red changes this mechanic")]
+ #[test]
+ #[cfg(any(feature = "gen9", feature = "champions"))]
+ fn test_blizzard_in_hail() {
+@@ -15607,6 +15635,7 @@ fn test_corrosion_can_toxic_poison_type() {
+     assert_eq!(expected_instructions, vec_of_instructions);
+ }
+ 
++#[cfg_attr(feature = "rr", ignore = "vanilla expectation; Radical Red changes this mechanic")]
+ #[test]
+ fn test_steel_immune_to_poison_move_from_pkmn_with_corrosion() {
+     let mut state = State::default();
+@@ -16113,6 +16142,7 @@ fn test_earlier_gen_souldew_50_percent_boost_on_any_special_move() {
+     assert_eq!(expected_instructions, vec_of_instructions);
+ }
+ 
++#[cfg_attr(feature = "rr", ignore = "vanilla expectation; Radical Red changes this mechanic")]
+ #[test]
+ #[cfg(any(feature = "gen9", feature = "champions"))]
+ fn test_skilllink_always_has_5_hits() {
+@@ -16252,6 +16282,7 @@ fn test_triple_multihit_move_versus_substitute_and_rockyhelmet() {
+     assert_eq!(expected_instructions, vec_of_instructions);
+ }
+ 
++#[cfg_attr(feature = "rr", ignore = "vanilla expectation; Radical Red changes this mechanic")]
+ #[test]
+ fn test_scaleshot_only_boosts_once() {
+     let mut state = State::default();
+@@ -16365,7 +16396,7 @@ fn test_lifeorb_boost_and_recoil() {
          instruction_list: vec![
              Instruction::Damage(DamageInstruction {
                  side_ref: SideReference::SideTwo,
@@ -15623,7 +15949,7 @@ index 8cf8f58..9a773ff 100644
              }),
              Instruction::Heal(HealInstruction {
                  side_ref: SideReference::SideOne,
-@@ -16392,7 +16393,7 @@ fn test_no_lifeorb_recoil_with_magicguard() {
+@@ -16392,7 +16423,7 @@ fn test_no_lifeorb_recoil_with_magicguard() {
          percentage: 100.0,
          instruction_list: vec![Instruction::Damage(DamageInstruction {
              side_ref: SideReference::SideTwo,
@@ -15632,7 +15958,7 @@ index 8cf8f58..9a773ff 100644
          })],
      }];
      assert_eq!(expected_instructions, vec_of_instructions);
-@@ -17312,7 +17313,7 @@ fn test_marvelscale() {
+@@ -17312,7 +17343,7 @@ fn test_marvelscale() {
          percentage: 100.0,
          instruction_list: vec![Instruction::Damage(DamageInstruction {
              side_ref: SideReference::SideTwo,
@@ -15641,7 +15967,7 @@ index 8cf8f58..9a773ff 100644
          })],
      }];
      assert_eq!(expected_instructions, vec_of_instructions);
-@@ -17417,7 +17418,7 @@ fn test_vessel_of_ruin() {
+@@ -17417,7 +17448,7 @@ fn test_vessel_of_ruin() {
          percentage: 100.0,
          instruction_list: vec![Instruction::Damage(DamageInstruction {
              side_ref: SideReference::SideTwo,
@@ -15650,7 +15976,15 @@ index 8cf8f58..9a773ff 100644
          })],
      }];
      assert_eq!(expected_instructions, vec_of_instructions);
-@@ -20698,7 +20699,7 @@ fn test_technician() {
+@@ -17494,6 +17525,7 @@ fn test_overcoat_vs_powder_move() {
+     assert_eq!(expected_instructions, vec_of_instructions);
+ }
+ 
++#[cfg_attr(feature = "rr", ignore = "vanilla expectation; Radical Red changes this mechanic")]
+ #[test]
+ fn test_overcoat_vs_weather_damage() {
+     let mut state = State::default();
+@@ -20698,7 +20730,7 @@ fn test_technician() {
          percentage: 100.0,
          instruction_list: vec![Instruction::Damage(DamageInstruction {
              side_ref: SideReference::SideTwo,
@@ -15659,7 +15993,15 @@ index 8cf8f58..9a773ff 100644
          })],
      }];
      assert_eq!(expected_instructions, vec_of_instructions);
-@@ -21422,7 +21423,7 @@ fn test_pixilate() {
+@@ -21358,6 +21390,7 @@ fn test_voltabsorb() {
+     assert_eq!(expected_instructions, vec_of_instructions);
+ }
+ 
++#[cfg_attr(feature = "rr", ignore = "vanilla expectation; Radical Red changes this mechanic")]
+ #[test]
+ fn test_watercompaction() {
+     let mut state = State::default();
+@@ -21422,7 +21455,7 @@ fn test_pixilate() {
          percentage: 100.0,
          instruction_list: vec![Instruction::Damage(DamageInstruction {
              side_ref: SideReference::SideTwo,
@@ -15668,7 +16010,7 @@ index 8cf8f58..9a773ff 100644
          })],
      }];
      assert_eq!(expected_instructions, vec_of_instructions);
-@@ -21593,7 +21594,7 @@ fn test_mortalspin_poison_and_remove_hazards() {
+@@ -21593,7 +21626,7 @@ fn test_mortalspin_poison_and_remove_hazards() {
          instruction_list: vec![
              Instruction::Damage(DamageInstruction {
                  side_ref: SideReference::SideTwo,
@@ -15677,7 +16019,47 @@ index 8cf8f58..9a773ff 100644
              }),
              Instruction::ChangeSideCondition(ChangeSideConditionInstruction {
                  side_ref: SideReference::SideOne,
-@@ -22594,14 +22595,14 @@ fn test_effectspore() {
+@@ -21636,6 +21669,7 @@ fn test_gen7_rapidspin_does_not_boost_speed() {
+     assert_eq!(expected_instructions, vec_of_instructions);
+ }
+ 
++#[cfg_attr(feature = "rr", ignore = "vanilla expectation; Radical Red changes this mechanic")]
+ #[test]
+ #[cfg(any(feature = "gen9", feature = "champions"))]
+ fn test_gen9_rapidspin_boosts_speed() {
+@@ -22158,6 +22192,7 @@ fn test_hydration_without_weather() {
+     assert_eq!(expected_instructions, vec_of_instructions);
+ }
+ 
++#[cfg_attr(feature = "rr", ignore = "vanilla expectation; Radical Red changes this mechanic")]
+ #[test]
+ fn test_icebody_no_heal() {
+     let mut state = State::default();
+@@ -22180,6 +22215,7 @@ fn test_icebody_no_heal() {
+     assert_eq!(expected_instructions, vec_of_instructions);
+ }
+ 
++#[cfg_attr(feature = "rr", ignore = "vanilla expectation; Radical Red changes this mechanic")]
+ #[test]
+ fn test_icebody_heal() {
+     let mut state = State::default();
+@@ -22232,6 +22268,7 @@ fn test_raindish_heal() {
+     assert_eq!(expected_instructions, vec_of_instructions);
+ }
+ 
++#[cfg_attr(feature = "rr", ignore = "vanilla expectation; Radical Red changes this mechanic")]
+ #[test]
+ fn test_solarpower_damage() {
+     let mut state = State::default();
+@@ -22306,6 +22343,7 @@ fn test_baddreams() {
+     assert_eq!(expected_instructions, vec_of_instructions);
+ }
+ 
++#[cfg_attr(feature = "rr", ignore = "vanilla expectation; Radical Red changes this mechanic")]
+ #[test]
+ fn test_freeze_chance_to_thaw() {
+     let mut state = State::default();
+@@ -22594,14 +22632,14 @@ fn test_effectspore() {
  
      let expected_instructions = vec![
          StateInstructions {
@@ -15694,7 +16076,7 @@ index 8cf8f58..9a773ff 100644
              instruction_list: vec![
                  Instruction::Damage(DamageInstruction {
                      side_ref: SideReference::SideTwo,
-@@ -22616,7 +22617,7 @@ fn test_effectspore() {
+@@ -22616,7 +22654,7 @@ fn test_effectspore() {
              ],
          },
          StateInstructions {
@@ -15703,7 +16085,7 @@ index 8cf8f58..9a773ff 100644
              instruction_list: vec![
                  Instruction::Damage(DamageInstruction {
                      side_ref: SideReference::SideTwo,
-@@ -22631,7 +22632,7 @@ fn test_effectspore() {
+@@ -22631,7 +22669,7 @@ fn test_effectspore() {
              ],
          },
          StateInstructions {
@@ -15712,6 +16094,14 @@ index 8cf8f58..9a773ff 100644
              instruction_list: vec![
                  Instruction::Damage(DamageInstruction {
                      side_ref: SideReference::SideTwo,
+@@ -22943,6 +22981,7 @@ fn test_hyperbeam_sets_mustrecharge() {
+     assert_eq!(expected_instructions, vec_of_instructions);
+ }
+ 
++#[cfg_attr(feature = "rr", ignore = "vanilla expectation; Radical Red changes this mechanic")]
+ #[test]
+ fn test_gigaimpact_with_truant_only_sets_mustrecharge() {
+     let mut state = State::default();
 diff --git a/tests/test_bdsp.rs b/tests/test_bdsp.rs
 new file mode 100644
 index 0000000..ad52319

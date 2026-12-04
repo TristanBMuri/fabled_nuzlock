@@ -33,7 +33,7 @@ def fight(job) -> dict:
     size = row["player"].count("]") + 1
     for _ in range(n):
         st = game_state.state(row["player"], row["enemy"], game)
-        won, fainted, turns, timed_out = convert.pe.bdsp_play(st, iterations, rng.randrange(1 << 62))
+        won, fainted, turns, timed_out, *_ = convert.pe.bdsp_play(st, iterations, rng.randrange(1 << 62))
         res.append([won, sum(fainted[:size]), turns, timed_out])
     return {"i": row["i"], "trainer": row["trainer"], "breakpoint": row["breakpoint"], "battles": res,
             "seconds": time.time() - t0}

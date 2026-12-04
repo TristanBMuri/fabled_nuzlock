@@ -16,7 +16,7 @@ from gauntlet import (Mon, ability_slots, assign_items, encounter_moves, evolve,
                       load_encounters, load_evolutions, load_game, load_trainers, pack_team, player_evs,
                       roll_ability, trainer_mons)
 import runner
-from runner import SimBattleRunner
+from runner import EngineBattleRunner, SimBattleRunner
 
 MAX_PARTY = 6
 
@@ -54,14 +54,16 @@ class NuzlockeEnv:
     def __init__(self, seed: int | None = None, policy: str | None = None,
                  search: tuple[int, int] | None = None, rules: Rules = Rules(),
                  search_all: bool = False, slice_len: int = SLICE_LEN,
-                 deep: tuple[int, int] | None = None, full_info: bool = False):
+                 deep: tuple[int, int] | None = None, full_info: bool = False,
+                 engine: tuple[int, int] | None = None):
         """slice_len: trainers per episode (21 = through Roark, 59 = through Gardenia,
         167 = Maylene, 405 = the whole game). policy selects the battler (None =
         SimpleHeuristics, 'calc' = the damage-calc bot, a path = a BC prior);
         search=(k, r) plays boss fights with rollout search, search_all every fight.
         deep=(k, r): wider search at breakpoints and at any fight the risk query
         flags as hard (DEEP_HP) — the compute dial per trainer. full_info: the
-        battler knows every enemy set from turn one (the full-docs regime). rules: see Rules."""
+        battler knows every enemy set from turn one (the full-docs regime). engine=(i, r): every
+        battle on poke-engine instead (runner.EngineBattleRunner). rules: see Rules."""
         self.search_all = search_all
         self.deep = deep
         self.n_deep = 0  # fights played at the deep width (cost accounting)
@@ -69,7 +71,8 @@ class NuzlockeEnv:
         self.rules = rules
         self.max_roster = rules.box  # living mons the box holds
         self.rng = random.Random(seed)
-        self.runner = SimBattleRunner(policy=policy, search=search, full_info=full_info)
+        self.runner = (EngineBattleRunner(engine) if engine else
+                       SimBattleRunner(policy=policy, search=search, full_info=full_info))
         self.trace_tag, self.trace_seed = "run", 0  # names the recorded champion fights (runner.TRACES)
         self.encounters = load_encounters()["routes"]
         self._reset_state()
