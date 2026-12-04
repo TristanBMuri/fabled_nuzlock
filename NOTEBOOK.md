@@ -4316,3 +4316,18 @@ pins which stone a candidate may hold, so `assign_items` cannot swap X for Y), a
 `mod_data.json`, so all 54 stones have one (Steelix, Coalossal, Tyranitar, Latios, Orbeetle were read as the
 base form). Check at fight 85: Charizard X 4 safe answers, Y 2, none 1. No baseline change possible (first
 stone at fight 44).
+**Engine gaps (2026-12-04, Opus delegate, engine branch `rr/engine-gaps` merged into `rr/overnight`).** Fixed
+with a conformance test each: Phoenix Down restores PP, Illusion's 1.3x while disguised (a volatile set on
+switch-in, removed by a damaging hit; the disguise's looks are not modelled, and a mon already disguised in a
+converted state gets no boost until `rl/convert.py` passes it), Forecast sets the held rock's weather. Rivalry
+not done: RR's version is 1.25x on the same gender, the rr state has no gender (needs a field in `state.rs`,
+the Python binding and `convert.py`). Engine tests rr 1072 pass / 0 fail / 47 ignored, gen8 939, bdsp 955.
+`engine_diff --rr`: 16 of 400 disagree, as before. Baseline `rr_runs_dens_now` replayed: identical 36/36.
+**Run interface, decision 1: the agent's decisions (2026-12-04).** Options: team only; team + catches; team +
+catches + loadout. The user asked to decouple them (credit assignment) and said the automatic loadout does and
+will cost fights. Decided: three step kinds, one decision each (catch offer, team, loadout), every one with a
+scripted default the environment plays if the agent passes (dens at the first chance, `cover`, `assign_items`);
+only fights pay reward, each step is credited by the change in V (temporal-difference error). Learning order:
+team, then loadout, then catches. `user call: agreed ("sounds good")`, with the requirement that V sees the
+open encounters (a counter or similar), otherwise waiting has no value it can read. Out of scope, stated as
+limits: delayed wild encounters, route order, Repel manipulation, evolution timing.

@@ -9344,27 +9344,28 @@ index fcab748..0d881a7 100644
  pub mod state;
 diff --git a/src/genx/rr_abilities.rs b/src/genx/rr_abilities.rs
 new file mode 100644
-index 0000000..79703b4
+index 0000000..590b8e1
 --- /dev/null
 +++ b/src/genx/rr_abilities.rs
-@@ -0,0 +1,1021 @@
+@@ -0,0 +1,1179 @@
 +#![allow(unused_variables)]
 +use super::abilities::{ignores_target_ability, Abilities};
 +use super::damage_calc::{damage_parts, type_effectiveness_modifier};
 +use super::generate_instructions::{add_remove_status_instructions, apply_boost_instruction};
-+use super::items::get_choice_move_disable_instructions;
++use super::items::{get_choice_move_disable_instructions, Items};
 +use super::state::{MoveChoice, PokemonVolatileStatus, Weather};
 +use crate::choices::{
 +    Choice, Choices, Effect, MoveCategory, MoveTarget, MultiAccuracyMove, MultiHitMove, Secondary,
 +};
 +use crate::instruction::{
 +    ApplyVolatileStatusInstruction, BoostInstruction, ChangeAbilityInstruction, ChangeType,
-+    FormeChangeInstruction, HealInstruction, Instruction, StateInstructions,
++    ChangeWeather, DecrementPPInstruction, FormeChangeInstruction, HealInstruction, Instruction,
++    RemoveVolatileStatusInstruction, StateInstructions,
 +};
 +use crate::pokemon::PokemonName;
 +use crate::state::{
-+    LastUsedMove, Pokemon, PokemonBoostableStat, PokemonStatus, PokemonType, Side, SideReference,
-+    State,
++    LastUsedMove, Pokemon, PokemonBoostableStat, PokemonMoveIndex, PokemonStatus, PokemonType,
++    Side, SideReference, State,
 +};
 +use std::cmp;
 +
@@ -9499,6 +9500,24 @@ index 0000000..79703b4
 +    {
 +        return;
 +    }
++    // Illusion's onDamagingHit: a damaging hit breaks the disguise
++    if damage_dealt > 0
++        && defending_side
++            .volatile_statuses
++            .contains(&PokemonVolatileStatus::ILLUSION)
++    {
++        instructions
++            .instruction_list
++            .push(Instruction::RemoveVolatileStatus(
++                RemoveVolatileStatusInstruction {
++                    side_ref: side_ref.get_other_side(),
++                    volatile_status: PokemonVolatileStatus::ILLUSION,
++                },
++            ));
++        defending_side
++            .volatile_statuses
++            .remove(&PokemonVolatileStatus::ILLUSION);
++    }
 +    match active_pkmn.ability {
 +        Abilities::BATTLEBOND => {
 +            // Radical Red uses Gen 7/8 Ash-Greninja forme change on KO while foe has mons left.
@@ -9562,6 +9581,23 @@ index 0000000..79703b4
 +    let active_index = attacking_side.active_index;
 +    let active_ability = attacking_side.get_active_immutable().ability;
 +    match active_ability {
++        Abilities::ILLUSION => {
++            // Illusion's onBeforeSwitchIn: disguised as the last unfainted party member after it
++            // (the switch-in is in slot 0 in Showdown's order, so: any other mon alive)
++            if attacking_side.visible_alive_pkmn() > 1 {
++                instructions
++                    .instruction_list
++                    .push(Instruction::ApplyVolatileStatus(
++                        ApplyVolatileStatusInstruction {
++                            side_ref: *side_ref,
++                            volatile_status: PokemonVolatileStatus::ILLUSION,
++                        },
++                    ));
++                attacking_side
++                    .volatile_statuses
++                    .insert(PokemonVolatileStatus::ILLUSION);
++            }
++        }
 +        Abilities::CASHSPLASH => {
 +            if attacking_side.get_active_immutable().status == PokemonStatus::BURN {
 +                add_remove_status_instructions(
@@ -9648,6 +9684,40 @@ index 0000000..79703b4
 +        }
 +        _ => {}
 +    }
++
++    // gen9rr abilities.ts forecast onStart: a held weather rock sets its weather, for 8 turns (the
++    // weather's durationCallback with the rock held); setWeather fails if it is already up, and
++    // the strong weathers block it (data/abilities.ts onAnySetWeather)
++    let active = state.get_side_immutable(side_ref).get_active_immutable();
++    if active.ability == Abilities::FORECAST {
++        let item = active.item;
++        let weather = match item {
++            Items::DAMPROCK => Weather::RAIN,
++            Items::HEATROCK => Weather::SUN,
++            Items::SMOOTHROCK => Weather::SAND,
++            Items::ICYROCK => Weather::HAIL,
++            _ => Weather::NONE,
++        };
++        if weather != Weather::NONE
++            && !state.weather_is_active(&weather)
++            && !matches!(
++                state.weather.weather_type,
++                Weather::HARSHSUN | Weather::HEAVYRAIN | Weather::DELTASTREAM
++            )
++        {
++            let turns = super::rr_moves::rr_weather_turns(item, weather);
++            instructions
++                .instruction_list
++                .push(Instruction::ChangeWeather(ChangeWeather {
++                    new_weather: weather,
++                    new_weather_turns_remaining: turns,
++                    previous_weather: state.weather.weather_type,
++                    previous_weather_turns_remaining: state.weather.turns_remaining,
++                }));
++            state.weather.weather_type = weather;
++            state.weather.turns_remaining = turns;
++        }
++    }
 +}
 +
 +pub fn rr_ability_modify_attack_being_used(
@@ -9662,6 +9732,15 @@ index 0000000..79703b4
 +        return;
 +    }
 +    match attacking_pkmn.ability {
++        // gen9rr abilities.ts illusion: onBasePower chainModify([5325, 4096]) while disguised
++        Abilities::ILLUSION => {
++            if attacking_side
++                .volatile_statuses
++                .contains(&PokemonVolatileStatus::ILLUSION)
++            {
++                attacker_choice.base_power = chain_modify_bp(attacker_choice.base_power, 5325);
++            }
++        }
 +        Abilities::BADCOMPANY => {
 +            if attacker_choice.move_id != Choices::STRUGGLE {
 +                attacker_choice.recoil = None;
@@ -10367,7 +10446,86 @@ index 0000000..79703b4
 +        add_remove_status_instructions(instructions, active_index, *side_ref, side);
 +    }
 +    clear_all_boosts(side, side_ref, instructions);
++    // gen9rr abilities.ts phoenixdown: every move slot back to its max PP
++    let pkmn = side.get_active();
++    for move_index in [
++        PokemonMoveIndex::M0,
++        PokemonMoveIndex::M1,
++        PokemonMoveIndex::M2,
++        PokemonMoveIndex::M3,
++    ] {
++        let m = &mut pkmn.moves[&move_index];
++        let max_pp = rr_max_pp(m.id);
++        if m.id != Choices::NONE && m.pp < max_pp {
++            instructions
++                .instruction_list
++                .push(Instruction::DecrementPP(DecrementPPInstruction {
++                    side_ref: *side_ref,
++                    move_index,
++                    amount: m.pp - max_pp,
++                }));
++            m.pp = max_pp;
++        }
++    }
 +    true
++}
++
++/// A move's max PP in Radical Red (Showdown: pp * 8/5 with PP Ups, pp if noPPBoosts) for the
++/// moves where it is below 10, from the gen9rr dex. The engine only tracks PP below 10
++/// (generate_instructions decrements it only there), so 10 stands in for every other move's max.
++fn rr_max_pp(move_id: Choices) -> i8 {
++    match move_id {
++        Choices::AEROBLAST | Choices::ANCIENTPOWER | Choices::ARMORCANNON | Choices::AROMATHERAPY
++        | Choices::ASTRALBARRAGE | Choices::BEHEMOTHBASH | Choices::BEHEMOTHBLADE
++        | Choices::BLIZZARD | Choices::BLOCK | Choices::BLOODMOON | Choices::BLUEFLARE
++        | Choices::BOLTSTRIKE | Choices::BOUNCE | Choices::BOUNCYBUBBLE | Choices::BURNINGJEALOUSY
++        | Choices::BURNUP | Choices::CHARM | Choices::CIRCLETHROW | Choices::CLANGINGSCALES
++        | Choices::CLANGOROUSSOUL | Choices::CLOSECOMBAT | Choices::COLLISIONCOURSE
++        | Choices::CROSSCHOP | Choices::CRUSHGRIP | Choices::DARKHOLE | Choices::DEATHBALL
++        | Choices::DESTINYBOND | Choices::DETECT | Choices::DIAMONDSTORM | Choices::DOOMDESIRE
++        | Choices::DOUBLEIRONBASH | Choices::DOUBLESHOCK | Choices::DRACOBARRAGE
++        | Choices::DRACOMETEOR | Choices::DRAGONASCENT | Choices::DRAGONENERGY
++        | Choices::DRAGONTAIL | Choices::DYNAMAXCANNON | Choices::DYNAMICPUNCH
++        | Choices::EERIESPELL | Choices::ELECTRODRIFT | Choices::ENCORE | Choices::ENDEAVOR
++        | Choices::ERUPTION | Choices::ETERNABEAM | Choices::EXPLOSION | Choices::EXTREMESPEED
++        | Choices::FAKEOUT | Choices::FEATHERDANCE | Choices::FICKLEBEAM | Choices::FINALGAMBIT
++        | Choices::FIREBLAST | Choices::FISHIOUSREND | Choices::FISSURE | Choices::FLEURCANNON
++        | Choices::FOCUSBLAST | Choices::FREEZESHOCK | Choices::FREEZYFROST | Choices::FUSIONBOLT
++        | Choices::FUSIONFLARE | Choices::GIGAIMPACT | Choices::GIGATONHAMMER
++        | Choices::GLACIALLANCE | Choices::GLAIVERUSH | Choices::GRAVITY | Choices::GRUDGE
++        | Choices::GUILLOTINE | Choices::GUNKSHOT | Choices::GYROBALL | Choices::HAZE
++        | Choices::HEADLONGRUSH | Choices::HEADSMASH | Choices::HEALBELL | Choices::HONEYSIP
++        | Choices::HORNDRILL | Choices::HYDROPUMP | Choices::HYPERBEAM | Choices::HYPERDRILL
++        | Choices::HYPERSPACEFURY | Choices::HYPERSPACEHOLE | Choices::ICEBURN | Choices::INFERNO
++        | Choices::LASHOUT | Choices::LASTRESORT | Choices::LEAFSTORM | Choices::LIGHTOFRUIN
++        | Choices::LOCKON | Choices::LUNARBLESSING | Choices::MAGMASTORM | Choices::MAKEITRAIN
++        | Choices::MALIGNANTCHAIN | Choices::MEANLOOK | Choices::MEGAKICK | Choices::MIGHTYCLEAVE
++        | Choices::MILKDRINK | Choices::MINDBLOWN | Choices::MINDREADER | Choices::MISTYEXPLOSION
++        | Choices::MOONGEISTBEAM | Choices::MOONLIGHT | Choices::MORNINGSUN
++        | Choices::MOUNTAINGALE | Choices::MYENTIRESKELETON | Choices::NORETREAT
++        | Choices::OMINOUSWIND | Choices::OVERHEAT | Choices::PEABURST | Choices::PERISHSONG
++        | Choices::PHOTONGEYSER | Choices::POLTERGEIST | Choices::PSYCHOBOOST
++        | Choices::PUNISHMENT | Choices::PYROBALL | Choices::RAINDANCE | Choices::RECOVER
++        | Choices::REST | Choices::RETALIATE | Choices::ROAR | Choices::ROCKWRECKER
++        | Choices::ROOST | Choices::SACREDFIRE | Choices::SACRIFICIALROOM | Choices::SAPPYSEED
++        | Choices::SEARINGSHOT | Choices::SEEDFLARE | Choices::SELFDESTRUCT | Choices::SELFTINKER
++        | Choices::SHADOWFORCE | Choices::SHEERCOLD | Choices::SHELLTRAP | Choices::SHOREUP
++        | Choices::SILVERWIND | Choices::SKYATTACK | Choices::SLACKOFF | Choices::SNAPTRAP
++        | Choices::SOFTBOILED | Choices::SOULROBBERY | Choices::SPACIALREND
++        | Choices::SPARKLYSWIRL | Choices::SPINOUT | Choices::SPRINGTIDESTORM
++        | Choices::STEAMERUPTION | Choices::STEELBEAM | Choices::STEELROLLER | Choices::STONEEDGE
++        | Choices::STRENGTHSAP | Choices::SUCKERPUNCH | Choices::SUNNYDAY
++        | Choices::SUNSTEELSTRIKE | Choices::SUPERPOWER | Choices::SURGINGSTRIKES
++        | Choices::SYNTHESIS | Choices::TECHNOBLAST | Choices::TERASTARSTORM
++        | Choices::THUNDERCLAP | Choices::TRICKROOM | Choices::VCREATE | Choices::WATERSPOUT
++        | Choices::WHIRLWIND | Choices::WICKEDBLOW | Choices::WRINGOUT | Choices::ZAPCANNON
++        | Choices::ZIPPYZAP => 8,
++        Choices::FORBIDDENSPELL | Choices::PRISMATICLASER | Choices::REVIVALBLESSING
++        | Choices::SKETCH => 1,
++        Choices::BLASTBURN | Choices::FRENZYPLANT | Choices::HYDROCANNON | Choices::METEORASSAULT => 4,
++        Choices::TRUMPCARD => 5,
++        _ => 10,
++    }
 +}
 diff --git a/src/genx/rr_ai.rs b/src/genx/rr_ai.rs
 new file mode 100644
@@ -14248,7 +14406,7 @@ index 0000000..4eb5558
 +    rr_try_flat_heal_item(side_ref, side, instructions);
 +}
 diff --git a/src/genx/state.rs b/src/genx/state.rs
-index dffb267..75dbbab 100644
+index dffb267..b1ac149 100644
 --- a/src/genx/state.rs
 +++ b/src/genx/state.rs
 @@ -85,6 +85,15 @@ impl MoveChoice {
@@ -14267,7 +14425,7 @@ index dffb267..75dbbab 100644
  
          let mut pkmn_iter = side.pokemon.into_iter();
          while let Some(pkmn) = pkmn_iter.next() {
-@@ -265,10 +274,41 @@ define_enum_with_from_str! {
+@@ -265,10 +274,43 @@ define_enum_with_from_str! {
          UPROAR,
          YAWN,
          TRAPPED,
@@ -14286,6 +14444,8 @@ index dffb267..75dbbab 100644
 +        METRONOME5,
 +        // a Ghost's Curse on this side (feature `bdsp`; the vanilla CURSE stays the inert self mark)
 +        GHOSTCURSE,
++        // Illusion's disguise is up (feature `rr`: the mod's 1.3x power while disguised)
++        ILLUSION,
      },
      default = NONE
  }
@@ -14309,7 +14469,7 @@ index dffb267..75dbbab 100644
  define_enum_with_from_str! {
      #[repr(u8)]
      #[derive(Debug, PartialEq, Copy, Clone)]
-@@ -308,11 +348,15 @@ impl Pokemon {
+@@ -308,11 +350,15 @@ impl Pokemon {
          // this assumes that if you have the correct mega stone, you can always mega evolve
          // even if another pkmn on the team already mega evolved
          // it is incorrect but practically most teams aren't going to have multiple mega stones
@@ -14329,7 +14489,7 @@ index dffb267..75dbbab 100644
      }
  
      pub fn recalculate_stats(
-@@ -505,7 +549,10 @@ impl Pokemon {
+@@ -505,7 +551,10 @@ impl Pokemon {
                          if encored && last_used_move != &iter.pokemon_move_index {
                              continue;
                          } else if (self.moves[last_used_move].id == Choices::BLOODMOON
@@ -14341,7 +14501,7 @@ index dffb267..75dbbab 100644
                              && &iter.pokemon_move_index == last_used_move
                          {
                              continue;
-@@ -522,6 +569,13 @@ impl Pokemon {
+@@ -522,6 +571,13 @@ impl Pokemon {
                  {
                      continue;
                  }
@@ -14355,7 +14515,7 @@ index dffb267..75dbbab 100644
                  vec.push(MoveChoice::Move(iter.pokemon_move_index));
                  if can_tera {
                      vec.push(MoveChoice::MoveTera(iter.pokemon_move_index));
-@@ -557,10 +611,45 @@ impl Pokemon {
+@@ -557,10 +613,45 @@ impl Pokemon {
      }
  
      pub fn item_is_permanent(&self) -> bool {
@@ -14401,7 +14561,7 @@ index dffb267..75dbbab 100644
              Items::RUSTEDSWORD => {
                  self.id == PokemonName::ZACIANCROWNED || self.id == PokemonName::ZACIAN
              }
-@@ -801,7 +890,18 @@ impl Pokemon {
+@@ -801,7 +892,18 @@ impl Pokemon {
  
          if stat == &PokemonBoostableStat::Attack && self.ability == Abilities::HYPERCUTTER {
              return true;
@@ -14421,7 +14581,7 @@ index dffb267..75dbbab 100644
              return true;
          }
  
-@@ -950,6 +1050,7 @@ impl Side {
+@@ -950,6 +1052,7 @@ impl Side {
              (PokemonVolatileStatus::SKYDROP, Choices::SKYDROP),
              (PokemonVolatileStatus::SOLARBEAM, Choices::SOLARBEAM),
              (PokemonVolatileStatus::SOLARBLADE, Choices::SOLARBLADE),
@@ -14429,7 +14589,7 @@ index dffb267..75dbbab 100644
          ];
  
          let vs = &self.volatile_statuses;
-@@ -964,9 +1065,26 @@ impl Side {
+@@ -964,9 +1067,26 @@ impl Side {
                  }
              }
          }
@@ -14456,7 +14616,7 @@ index dffb267..75dbbab 100644
      pub fn calculate_highest_stat(&self) -> PokemonBoostableStat {
          let mut highest_stat = PokemonBoostableStat::Attack;
          let mut highest_stat_value = self.calculate_boosted_stat(PokemonBoostableStat::Attack);
-@@ -1333,6 +1451,12 @@ impl State {
+@@ -1333,6 +1453,12 @@ impl State {
                  self.side_one.can_use_tera(),
                  self.side_one.can_use_mega(),
              );
@@ -14469,7 +14629,7 @@ index dffb267..75dbbab 100644
              if !self.side_one.trapped(side_two_active) {
                  self.side_one.add_switches(&mut side_one_options);
              }
-@@ -1363,6 +1487,12 @@ impl State {
+@@ -1363,6 +1489,12 @@ impl State {
                  self.side_two.can_use_tera(),
                  self.side_two.can_use_mega(),
              );
@@ -14482,7 +14642,7 @@ index dffb267..75dbbab 100644
              if !self.side_two.trapped(side_one_active) {
                  self.side_two.add_switches(&mut side_two_options);
              }
-@@ -1478,11 +1608,11 @@ impl State {
+@@ -1478,11 +1610,11 @@ impl State {
      }
  
      pub fn terrain_is_active(&self, terrain: &Terrain) -> bool {
@@ -14496,7 +14656,7 @@ index dffb267..75dbbab 100644
              self.terrain.terrain_type
          } else {
              Terrain::NONE
-@@ -1553,6 +1683,27 @@ impl State {
+@@ -1553,6 +1685,27 @@ impl State {
          ]) {
              self.use_last_used_move = true
          }
@@ -18841,10 +19001,10 @@ index 0000000..86cf4d3
 +}
 diff --git a/tests/test_rr_conformance.rs b/tests/test_rr_conformance.rs
 new file mode 100644
-index 0000000..28931ca
+index 0000000..e04dded
 --- /dev/null
 +++ b/tests/test_rr_conformance.rs
-@@ -0,0 +1,557 @@
+@@ -0,0 +1,764 @@
 +#![cfg(feature = "rr")]
 +
 +use poke_engine::choices::Choices;
@@ -18853,8 +19013,8 @@ index 0000000..28931ca
 +use poke_engine::engine::items::Items;
 +use poke_engine::engine::state::{MoveChoice, PokemonVolatileStatus, Terrain, Weather};
 +use poke_engine::instruction::{
-+    ApplyVolatileStatusInstruction, BoostInstruction, ChangeItemInstruction, DamageInstruction,
-+    HealInstruction, Instruction, StateInstructions,
++    ApplyVolatileStatusInstruction, BoostInstruction, ChangeItemInstruction, ChangeWeather,
++    DamageInstruction, HealInstruction, Instruction, StateInstructions,
 +};
 +use poke_engine::pokemon::PokemonName;
 +use poke_engine::state::{
@@ -19401,6 +19561,213 @@ index 0000000..28931ca
 +    s.apply_instructions(&ins[0].instruction_list);
 +    assert_eq!(s.side_one.get_active().item, Items::LIGHTBALL);
 +    assert_eq!(s.side_two.get_active().item, Items::NONE);
++}
++
++#[test]
++fn test_phoenixdown_restores_pp() {
++    // gen9rr abilities.ts phoenixdown: `moveSlot.pp = moveSlot.maxpp` for every slot. Hydro Pump
++    // (5 PP, max 8 with PP Ups) goes back to 8; a move with max PP >= 10 to 10 (the engine only
++    // tracks PP below 10); Blast Burn (4 PP, noPPBoosts in RR) to 4.
++    let mut state = State::default();
++    state.side_one.get_active().speed = 200;
++    state.side_two.get_active().speed = 50;
++    state.side_two.get_active().ability = Abilities::PHOENIXDOWN;
++    state.side_two.get_active().hp = 1;
++    state
++        .side_one
++        .get_active()
++        .replace_move(PokemonMoveIndex::M0, Choices::TACKLE);
++    let mon = state.side_two.get_active();
++    mon.replace_move(PokemonMoveIndex::M0, Choices::SPLASH);
++    mon.replace_move(PokemonMoveIndex::M1, Choices::HYDROPUMP);
++    mon.replace_move(PokemonMoveIndex::M2, Choices::TACKLE);
++    mon.replace_move(PokemonMoveIndex::M3, Choices::BLASTBURN);
++    mon.moves[&PokemonMoveIndex::M0].pp = 30;
++    mon.moves[&PokemonMoveIndex::M1].pp = 2;
++    mon.moves[&PokemonMoveIndex::M2].pp = 3;
++    mon.moves[&PokemonMoveIndex::M3].pp = 0;
++
++    let ins = run_turn(
++        &mut state,
++        &MoveChoice::Move(PokemonMoveIndex::M0),
++        &MoveChoice::Move(PokemonMoveIndex::M0),
++        false,
++    );
++    assert_eq!(ins.len(), 1);
++    let mut s = state.clone();
++    s.apply_instructions(&ins[0].instruction_list);
++    let mon = s.side_two.get_active();
++    assert_eq!(mon.hp, 50);
++    assert_eq!(mon.moves[&PokemonMoveIndex::M0].pp, 30);
++    assert_eq!(mon.moves[&PokemonMoveIndex::M1].pp, 8);
++    assert_eq!(mon.moves[&PokemonMoveIndex::M2].pp, 10);
++    assert_eq!(mon.moves[&PokemonMoveIndex::M3].pp, 4);
++    // the instructions reverse cleanly back to the drained PP
++    s.reverse_instructions(&ins[0].instruction_list);
++    assert_eq!(s.side_two.get_active().moves[&PokemonMoveIndex::M1].pp, 2);
++}
++
++#[test]
++fn test_illusion_power_boost_while_disguised() {
++    // gen9rr abilities.ts illusion: onBasePower chainModify([5325, 4096]) while `attacker.illusion`
++    // is set; the base Illusion disguises on switch-in when another party mon is alive and a
++    // damaging hit breaks it (data/abilities.ts illusion onBeforeSwitchIn / onDamagingHit).
++    fn tackle_damage(disguised: bool) -> i16 {
++        let mut state = State::default();
++        state.side_one.get_active().ability = Abilities::ILLUSION;
++        state.side_two.get_active().maxhp = 300;
++        state.side_two.get_active().hp = 300;
++        if disguised {
++            state
++                .side_one
++                .volatile_statuses
++                .insert(PokemonVolatileStatus::ILLUSION);
++        }
++        state
++            .side_one
++            .get_active()
++            .replace_move(PokemonMoveIndex::M0, Choices::TACKLE);
++        state
++            .side_two
++            .get_active()
++            .replace_move(PokemonMoveIndex::M0, Choices::SPLASH);
++        let ins = run_turn(
++            &mut state,
++            &MoveChoice::Move(PokemonMoveIndex::M0),
++            &MoveChoice::Move(PokemonMoveIndex::M0),
++            false,
++        );
++        let mut s = state.clone();
++        s.apply_instructions(&ins[0].instruction_list);
++        300 - s.side_two.get_active().hp
++    }
++    let (plain, boosted) = (tackle_damage(false), tackle_damage(true));
++    assert!(
++        (boosted as f32 / plain as f32 - 1.3).abs() < 0.05,
++        "{} vs {}",
++        boosted,
++        plain
++    );
++
++    // switching in with a teammate alive raises the disguise; as the last mon it does not
++    let mut state = State::default();
++    state.side_one.pokemon[PokemonIndex::P1].ability = Abilities::ILLUSION;
++    state
++        .side_two
++        .get_active()
++        .replace_move(PokemonMoveIndex::M0, Choices::SPLASH);
++    let ins = run_turn(
++        &mut state,
++        &MoveChoice::Switch(PokemonIndex::P1),
++        &MoveChoice::Move(PokemonMoveIndex::M0),
++        false,
++    );
++    let mut s = state.clone();
++    s.apply_instructions(&ins[0].instruction_list);
++    assert!(s
++        .side_one
++        .volatile_statuses
++        .contains(&PokemonVolatileStatus::ILLUSION));
++    for i in [
++        PokemonIndex::P0,
++        PokemonIndex::P2,
++        PokemonIndex::P3,
++        PokemonIndex::P4,
++        PokemonIndex::P5,
++    ] {
++        state.side_one.pokemon[i].hp = 0;
++    }
++    let ins = run_turn(
++        &mut state,
++        &MoveChoice::Switch(PokemonIndex::P1),
++        &MoveChoice::Move(PokemonMoveIndex::M0),
++        false,
++    );
++    let mut last = state.clone();
++    last.apply_instructions(&ins[0].instruction_list);
++    assert!(!last
++        .side_one
++        .volatile_statuses
++        .contains(&PokemonVolatileStatus::ILLUSION));
++
++    // a damaging hit breaks the disguise
++    s.side_two
++        .get_active()
++        .replace_move(PokemonMoveIndex::M0, Choices::TACKLE);
++    s.side_one
++        .get_active()
++        .replace_move(PokemonMoveIndex::M0, Choices::SPLASH);
++    let ins = run_turn(
++        &mut s,
++        &MoveChoice::Move(PokemonMoveIndex::M0),
++        &MoveChoice::Move(PokemonMoveIndex::M0),
++        false,
++    );
++    s.apply_instructions(&ins[0].instruction_list);
++    assert!(!s
++        .side_one
++        .volatile_statuses
++        .contains(&PokemonVolatileStatus::ILLUSION));
++}
++
++#[test]
++fn test_forecast_sets_weather_from_held_rock() {
++    // gen9rr abilities.ts forecast onStart: Damp Rock -> rain, Heat Rock -> sun, Smooth Rock ->
++    // sandstorm, Icy Rock -> hail; 8 turns from the rock. No rock (or the weather already up): no change.
++    for (item, weather) in [
++        (Items::DAMPROCK, Weather::RAIN),
++        (Items::HEATROCK, Weather::SUN),
++        (Items::SMOOTHROCK, Weather::SAND),
++        (Items::ICYROCK, Weather::HAIL),
++        (Items::LEFTOVERS, Weather::NONE),
++    ] {
++        let mut state = State::default();
++        state.side_one.pokemon[PokemonIndex::P1].ability = Abilities::FORECAST;
++        state.side_one.pokemon[PokemonIndex::P1].item = item;
++        state
++            .side_two
++            .get_active()
++            .replace_move(PokemonMoveIndex::M0, Choices::SPLASH);
++        let ins = run_turn(
++            &mut state,
++            &MoveChoice::Switch(PokemonIndex::P1),
++            &MoveChoice::Move(PokemonMoveIndex::M0),
++            false,
++        );
++        let set = Instruction::ChangeWeather(ChangeWeather {
++            new_weather: weather,
++            new_weather_turns_remaining: 8,
++            previous_weather: Weather::NONE,
++            previous_weather_turns_remaining: -1,
++        });
++        assert_eq!(
++            ins[0].instruction_list.contains(&set),
++            weather != Weather::NONE,
++            "{:?}: {:?}",
++            item,
++            ins[0].instruction_list
++        );
++    }
++
++    let mut state = State::default();
++    state.weather.weather_type = Weather::RAIN;
++    state.weather.turns_remaining = 3;
++    state.side_one.pokemon[PokemonIndex::P1].ability = Abilities::FORECAST;
++    state.side_one.pokemon[PokemonIndex::P1].item = Items::DAMPROCK;
++    state
++        .side_two
++        .get_active()
++        .replace_move(PokemonMoveIndex::M0, Choices::SPLASH);
++    let ins = run_turn(
++        &mut state,
++        &MoveChoice::Switch(PokemonIndex::P1),
++        &MoveChoice::Move(PokemonMoveIndex::M0),
++        false,
++    );
++    assert!(!ins[0]
++        .instruction_list
++        .iter()
++        .any(|i| matches!(i, Instruction::ChangeWeather(c) if c.new_weather_turns_remaining == 8)));
 +}
 diff --git a/tests/test_rr_gaps.rs b/tests/test_rr_gaps.rs
 new file mode 100644
