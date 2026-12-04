@@ -9,12 +9,14 @@ run would, so answering everything with it replays the baseline run of that seed
 same fight get the same battle. A finished run is appended to results/human_runs.jsonl.
 GET /view -> the state (scripts/rr_state.py) and what is pending; POST /new {seed}; POST /step {action};
 POST /predict {team} -> the linear value model's win chance, death chance per member and remaining fights
-for that six (fitted on logs/rr_round0.jsonl.gz at the first call, about 10 s).
+for that six (fitted on logs/rr_round0.jsonl.gz at the first call, about 10 s). GET /runs and
+/run?file=&seed= serve the stored runs of results/ for the read-only viewer at the bottom of the page.
 """
 
 import http.server
 import json
 import sys
+import urllib.parse
 from pathlib import Path
 
 UI = Path(__file__).resolve().parent
@@ -102,8 +104,16 @@ class Handler(http.server.BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self) -> None:
+        q = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
         if self.path.startswith("/view"):
             self.reply(json.dumps(view()).encode())
+        elif self.path.startswith("/runs"):  # the stored run files and their seeds
+            files = {p.name: [json.loads(x)["seed"] for x in p.read_text().splitlines()] for p in sorted((ROOT / "results").glob("*runs*.jsonl"))}
+            self.reply(json.dumps(files).encode())
+        elif self.path.startswith("/run?"):  # one stored run (a file of results/, by seed)
+            path = ROOT / "results" / Path(q["file"][0]).name
+            rows = [json.loads(x) for x in path.read_text().splitlines()]
+            self.reply(json.dumps(next((r for r in rows if str(r["seed"]) == q["seed"][0]), {})).encode())
         else:
             self.reply((UI / "play.html").read_bytes(), "text/html; charset=utf-8")
 

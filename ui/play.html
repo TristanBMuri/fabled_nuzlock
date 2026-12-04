@@ -29,6 +29,7 @@ input[type=number] { width:70px; } .won { color:#2e8b57; } .lost { color:#c0392b
     <div class="card"><h2>Open Raid Dens</h2><div id="dens"></div></div>
   </div>
 </div>
+<div class="card"><h2>Stored runs</h2><div class="bar">file <select id="sfile"></select> seed <select id="sseed"></select> <span id="ssum" class="mut"></span></div><div id="stored"></div></div>
 <script>
 let V = null, tab = 0, pick = [];
 const $ = id => document.getElementById(id);
@@ -117,6 +118,19 @@ function renderLog() {
       `<td title="${esc((x.team || []).join(', '))}"><span class="${x.won ? 'won' : 'lost'}">${x.won ? 'won' : 'lost'}</span>${x.died.length ? ', died: ' + x.died.map(esc).join(', ') : ''}</td>`;
     return `<tr><td>#${r.t} ${esc(r.name || '')}</td>${cell(r)}${cell(o)}</tr>`; }).join('') + '</table>';
 }
+let FILES = {};
+async function stored() {  // a finished run from results/: every fight with its six, the deaths and the table's verdict
+  const r = await (await fetch(`/run?file=${encodeURIComponent($('sfile').value)}&seed=${$('sseed').value}`)).json();
+  if (!r.fights) { $('stored').innerHTML = ''; return; }
+  $('ssum').textContent = `starter ${r.starter}, cleared ${r.cleared} of ${r.of}, ${r.deaths.length} dead`;
+  $('stored').innerHTML = '<table><tr><th>fight</th><th>cap</th><th>box</th><th>result</th><th>foes without a safe answer</th><th>six</th><th>died</th></tr>' +
+    r.fights.map(f => !('won' in f) ? `<tr><td>#${f.t} ${esc(f.name || '')}</td><td colspan="6" class="mut">skipped (no team data)</td></tr>` :
+      `<tr><td>#${f.t} ${esc(f.name)}</td><td>${f.cap}</td><td>${f.box}</td><td class="${f.won ? 'won' : 'lost'}">${f.won ? 'won' : 'lost'}</td>
+       <td class="c">${f.table ? (f.table.foes - f.table.safe) + ' of ' + f.table.foes : ''}</td><td>${f.team.map(esc).join(', ')}</td><td>${f.died.map(esc).join(', ')}</td></tr>`).join('') + '</table>';
+}
+function seeds() { $('sseed').innerHTML = [...(FILES[$('sfile').value] || [])].sort((a, b) => a - b).map(x => `<option>${x}</option>`).join(''); stored(); }
+fetch('/runs').then(r => r.json()).then(f => { FILES = f; $('sfile').innerHTML = Object.keys(f).map(k => `<option>${esc(k)}</option>`).join(''); $('sfile').value = 'rr_runs_base.jsonl'; seeds(); });
+$('sfile').onchange = seeds; $('sseed').onchange = stored;
 $('new').onclick = () => call('/new', {seed: +$('seed').value});
 call('/view');
 </script>

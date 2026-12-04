@@ -30,7 +30,7 @@ on with the next item. A bet cannot be asked: write your own bet into the notebo
   dynamic programming, NetHack, Metamon, PokéChamp, Go-Explore). A notebook entry "what is left for us": per
   paper what it does, whether it values single units, what we would cite it for; say for each whether it was
   read in full, skimmed or not found. No compute.
-- [ ] N7 A read-only viewer for stored runs in the play page (pick a results file and a seed, step through the
+- [x] N7 (done: "Stored runs" at the bottom of the play page, `/runs` and `/run` in `ui/play.py`; checked in the T3 preview) A read-only viewer for stored runs in the play page (pick a results file and a seed, step through the
   fights with team, deaths and the table's verdict). Only if N1-N6 are done.
 - [x] N8 (done: items 2-4 under "For the morning") Prepare, do not decide (under "For the morning"): the set model's architecture; what a rerolled gauntlet
   changes; a data variation that matches the question (a choice kept up to the boss instead of one swap).

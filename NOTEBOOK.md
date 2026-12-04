@@ -4644,3 +4644,7 @@ it), the candidates on average no better than `cover`'s (they are clearly worse)
 team choice is already at its ceiling for the box; `cover` picks about the best six there is. With N2 (the
 right six from the whole pool wins 9 of 9) this puts the lost fights upstream: in what is caught and what
 survives until Misty, not in the six on the day.
+**Stored-run viewer (2026-12-05 night, N7).** The play page has a "Stored runs" card: pick a file of
+`results/` (every `*runs*.jsonl`) and a seed, and see each fight with cap, box size, result, enemy mons without a
+safe answer in the six (where the run recorded it), the six and who died. Checked in the T3 preview. The night
+queue N1-N8 is done.
