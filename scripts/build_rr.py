@@ -68,6 +68,8 @@ SPECIES_ALIASES = {
     "ursalunabm": "ursalunabloodmoon",
     "flabébé": "flabebe",
     "anycappikachu": "pikachuoriginal",
+    "gourgeistsu": "gourgeistsuper",  # the den sheet's short names
+    "squawkabillyg": "squawkabilly",
 }
 
 
@@ -471,15 +473,21 @@ def fights() -> None:
             out.append(dump_trainer(t)[0])
         except KeyError:
             missing.append(f"#{t} {order[t]['name']}")
-    (RR / "trainers.json").write_text(json.dumps({"trainers": out}, indent=1))
+    (RR / "trainers.json").write_text(json.dumps({"trainers": out}, indent=0))
     print(f"data/rr/trainers.json: {len(out)} of {len(order)} fights; no dump trainer for {missing}")
+
+
+DEN_PLACES = {"Mt. Moon": "MT MOON 1F", "Rock Tunnel": "ROCK TUNNEL 1F", "Pokemon Mansion": "MANSION 1F",  # den sheet -> location
+              "Safari Zone Far-Western Area": "SAFARI FAR-WEST (ZONE 5)", "Seafoam Islands": "SEAFOAM 1F",
+              "Cerulean Cave": "CERULEAN CAVE 1F", "Victory Road": "VICTORY ROAD 1F"}
 
 
 def encounters() -> None:
     """data/rr/encounters.json in the shape of data/bdsp/encounters.json: the starters (STARTERS) and the tracker's locations before the post-game, in order, each
     open from the first trainer whose `reach` (order.json) gets there (no trainer: len(order)), with
     its encounters (species id, level range, rarity in percent as the weight, method). The method gates
-    (rods, Surf) and the gifts stay in order.json."""
+    (rods, Surf) and the gifts stay in order.json. `dens`: the Raid Dens before the post-game, each open
+    with its location, with the species per star level (the sheet gives no levels or rarities)."""
     enc = json.load(open(RR / "tracker_encounters.json"))
     order = json.load(open(RR / "order.json"))["entries"]
     routes = []
@@ -488,8 +496,15 @@ def encounters() -> None:
         routes.append({"name": l["name"], "before_trainer": opens, "encounters": [
             {"species": to_id_str(x["species"]), "level": [int(v) for v in x["levels"].split("-")],
              "weight": float(x["rarity"].rstrip("%")) or 1.0, "method": meth} for meth, tb in l["methods"].items() for x in tb]})
-    (RR / "encounters.json").write_text(json.dumps({"starter": STARTERS, "routes": routes}, indent=1))
-    print(f"data/rr/encounters.json: {len(routes)} locations, {sum(len(r['encounters']) for r in routes)} encounters")
+    dens = {}
+    for d in enc["raids"]["locations"]:
+        place = DEN_PLACES.get(d["location"], d["location"].upper())
+        opens = next(r["before_trainer"] for r in routes if r["name"] == place)
+        den = dens.setdefault(d["location"], {"name": d["location"], "before_trainer": opens, "stars": {}})
+        den["stars"][str(d["stars"])] = [norm_species(x["species"]) for x in d["dens"]]
+    out = {"starter": STARTERS, "routes": routes, "dens": [d for d in dens.values() if d["before_trainer"] < len(order)]}
+    (RR / "encounters.json").write_text(json.dumps(out, indent=0))
+    print(f"data/rr/encounters.json: {len(routes)} locations, {sum(len(r['encounters']) for r in routes)} encounters, {len(out['dens'])} raid dens")
 
 
 def main() -> None:
@@ -503,6 +518,7 @@ def main() -> None:
     names |= {sp for sps in enc.get("fossils", {}).values() for sp in sps}
     names |= {sp for sps in enc.get("eggVendor", {}).values() for sp in sps}
     names |= {st["species"] for st in enc.get("statics", []) if st.get("species")}
+    names |= {x["species"] for d in enc["raids"]["locations"] for x in d["dens"]}
     ids = sorted({norm_species(n) for n in names} | set(STARTERS))  # the starters are not wild encounters
     raw = subprocess.run(["node", "-e", NODE, str(FORK), *ids], capture_output=True, text=True, check=True).stdout
     data = json.loads(raw)

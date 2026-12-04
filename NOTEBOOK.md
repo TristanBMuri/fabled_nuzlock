@@ -4240,3 +4240,74 @@ model (rebuild at the cap); the user chose to keep both. Cost accepted: a furthe
 Tests of RR's own additions (asked): all 28 new abilities and all 27 new moves are named in a `test_rr_*.rs`
 test; of the changed ones 28 of 32 abilities and 76 of 461 moves (most move changes are numbers); of 40 new
 items 6 (the rest are mega stones, covered by the mega mechanism's tests, and items without a battle effect).
+
+**Decision (the user, 2026-12-04): the run level works with complete information.** The chooser / the run-level
+value is given what a full-docs player knows, the future included: each mon's evolutions and when they open, megas,
+and which items and TMs arrive before which fight. The user's reason: a Gible is rated badly if the agent never
+learns it becomes Garchomp; the same for a mon whose mega stone arrives later. Consequence for P1: the run
+interface (`scripts/run_env.py`) carries this as its observation; today it hands out names only. Known holes in
+the data: Radical Red's run plays the player without held items and rebuilds mons at the cap, so "when does the
+stone / the evolution arrive" is not modelled there yet (data/rr has `evolutions.json`, `items.json`,
+`tracker_items.json`). Open, to decide with the user: the form in which a mon's future is given.
+**Form of a mon's future in the run-level input (2026-12-04).** Options: 1 a timeline per mon (its future
+states with the fight where each starts), 2 the mon as it will be at the next bosses, 3 a computed score of the
+future. `user call: 1 50%` (unsure about the volume of data; 2 does not cover long waits; 3 only makes sense if
+the model learns it). Claude's recommendation: 1. Decided: 1.
+**What is an entry on the timeline (2026-12-04).** Options: 1 forms only (evolution, mega; items and TMs as one
+run-level arrival list), 2 forms and move changes, 3 one entry per fight. `user call: 1, below 50%` ("makes sense
+to try 1 first and escalate if we spot problems"). Claude's recommendation: 1. Decided: 1; escalate to 2 when mons
+are seen misjudged because of a move.
+**Radical Red runs: player items and megas (2026-12-04).** Options: 1 switch both on, 2 keep the runs without,
+3 megas only. `user call: 1 90%`. Claude's recommendation: 1. Decided: 1; every Radical Red baseline is re-run,
+runs before and after are not mixed.
+Correction the same day: the Radical Red runs already do this. `rr_run.probe_args` has `items=True`, the six hold
+the items in hand (`gauntlet.assign_items`), a mon holds its mega stone once it has arrived (`mega_stone`), forms
+follow the cap and the stone gate (checked by building mons at fights 18 and 60: Charizard with Charizardite,
+Alakazam with Alakazite at 60). Claude's claim "without held items and megas" came from `rr_probe.py`'s docstring,
+which is about the older probe. No rule change, no baseline re-run. What was missing is only that the agent is
+not told. Built: the timeline, `RRGame.future(key)` and `BdspGame.future(i)`: (fight, form, mega stone) at the
+next fight and wherever one of the two changes, computed with the same functions that build the mon for a fight,
+so it cannot disagree with the run. Seen: `data/rr/evolutions.json` has no entry for dratini, dragonair, gible
+(gabite has one); to check whether these are outside the obtainable pool or a hole.
+**The evolution "holes" (2026-12-04).** `data/rr/evolutions.json` and `species.json` are built from the species
+named in the encounter, gift, trade, fossil, egg and boss tables. 39 base species are absent, all because Radical
+Red 4.1 does not offer them there: the pseudo-legendary lines are wild only fully evolved on Victory Road at
+level 80-82 (Garchomp, Dragonite, Tyranitar, Salamence, Metagross, Goodra, Kommo-o, Dragapult, Baxcalibur, also
+Aegislash, Volcarona, Toxtricity), the baby forms are not encounters. Every species that is in the table has the
+evolutions the simulator's dex gives it (0 empty where the dex has one). So the timeline is right for what a run
+can catch; there is no Gible in a Radical Red run before Victory Road (BDSP has the line). One real gap behind
+it: Raid Dens are not modelled as encounters (6 of the 39 appear only there: Koffing, Tangela, Klink, Toxel,
+Impidimp, Milcery). Megas (the user): the run gives a mon its stone whenever the stone is in hand and it then
+megas on its first move; the `cover` chooser allows one stone holder a team. Not modelled: choosing not to mega
+(a non-mega item instead), which matters where the mega is not an upgrade.
+**Optional mega (2026-12-04; the user: "yes").** Correction first: the one-stone rule was only in the `searched`
+chooser, not in `cover`, and `cover`'s matchup rows read a stone holder as its base form (the stone does nothing
+in the dummy battle), so the baseline chooser never saw a mega. Built (`rr_team_probe.py`): a mon whose stone is
+in hand is two candidates, `key` (holds the stone) and `key~` (stone stays in the bag, ordinary item); both use
+the same caught-mon slot; one stone a team in every chooser (`fits`); the rows read a stone holder as its mega
+form, species and ability (`matchup_rows`). Check at fight 60, seed 1 box: Swampert (2 safe answers as mega, 1
+without), Alakazam (5 races won vs 1), Charizard (2 safe as Mega X, 3 without: not an upgrade here); chosen six =
+Mega Swampert, plain Charizard and Gengar with type items. Baseline: no run of `rr_runs_s0b_cover` gets past
+fight 29 and the first stone arrives at 44, so nothing can change; re-run of the 36 seeds identical 36/36 (mean
+13.72). Open: Charizardite X and Y are one candidate (the first stone found); 5 stones have no mega form in
+`species.json` (Coalossal, Orbeetle, Tyranitar, Latios, Steelix) and are read as the base form.
+**Raid Dens as encounters (2026-12-04; the user: own encounter per den location, delayable, legendaries
+allowed, the raid itself is a free catch).** Built: `build_rr.py` writes `dens` into `encounters.json` (26 den
+locations before the post-game, species per star level; 9 species new to the tables), `rr_probe.den_pools` (the
+stars a den shows follow the badge count, from the sheet), `sample_box(dens=)` on its own random stream so the
+wild draws stay the same, `rr_run.py --dens now|top|off`. "Delayable" needs a rule for when to wait; measured
+both ends on the 36 baseline seeds, `cover` chooser, paired with `rr_runs_s0b_cover` (no dens, mean 13.72):
+`now` (first chance) mean 15.64, difference +1.92 ± 0.95, 15 runs further / 14 same / 7 less, one run reaches
+fight 40 (+21; without it +1.37 ± 0.80); `top` (wait for the den's highest star level) mean 14.08, +0.36 ± 0.45.
+The median is 14 in all three and Misty ends 10 runs without dens, 12 with `now`. `user bet: about the same (13 to 14.5), 7`;
+Claude's bet: the same, 55%. Outcome: `now` lands above 14.5 on the mean. Reading: early extra mons help a
+little, waiting gives them up for legendaries no run lives to catch (no run has 5 badges). Not decided: the
+baseline's den rule. Also noted for later (the user): Repel manipulation, `TODO.md` G1.
+**Den timing belongs to the planner (2026-12-04, the user).** Options were a hand rule on the matchup table,
+on simulated fights, or both, with two tuned thresholds. `user call:` none of them as a hand rule: the
+run-level planner's own estimate of the next fight (win chance, cost) is the trigger; it asks for a den catch
+when that estimate is too bad and a catch could lift it enough; the threshold is learned with the planner. It
+should fire rarely, and where it fires often the catch is taken early anyway. Decided: catching a den is an
+action of the run interface (benchmark v0 / P1), not a tuned baseline rule. Until the planner has such an
+estimate (Radical Red has none today: `cover` gives no win chance) the baseline is `--dens now`,
+`results/rr_runs_dens_now` (mean 15.64), which is also the limit of a rule that fires often.

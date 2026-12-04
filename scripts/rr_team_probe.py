@@ -39,6 +39,7 @@ import argparse
 import collections
 import contextlib
 import copy
+import dataclasses
 import json
 import multiprocessing as mp
 import os
@@ -54,9 +55,11 @@ from poke_env.data import to_id_str  # noqa: E402
 import rr_probe as rp  # noqa: E402
 from rr_postmortem import attribution  # noqa: E402  (sets gauntlet.GAME = "rr", injects the mod data)
 from gauntlet import (STATS, Mon, assign_items, base_species, encounter_moves, evolve,  # noqa: E402
-                      expand_branches, format_species, mega_stone, pack_team, split_evo_key)
+                      expand_branches, format_species, load_game, mega_stone, pack_team, split_evo_key)
 
 SHORT, TOP = 24, 6
+MEGA_FORM = {k: to_id_str(v["megaStone"]) for k, v in json.load(open(rp.RR / "mod_data.json"))["items"].items()
+             if "megaStone" in v}  # stone id -> the mega form's species id
 SCREEN_KEEP = 3  # --chooser searched: the screen's best sixes replayed on the table's seeds
 GREEDY_N, SUBSETS = 4, 150
 
@@ -121,8 +124,9 @@ def build_mon(species: str, cap: int, known: dict, progress: int, boss: dict | N
                                  progress, boss)
     if not moves:
         return None
-    m = Mon(ev, cap, moves, ability=ability, item=mega_stone(ev, progress), caught_level=5,
-            nature=rp.choose_nature(ev, moves, known, boss, cap))
+    plain = species.endswith("~")  # the candidate without its mega stone (expand_box)
+    m = Mon(ev, cap, moves, ability=ability, item=None if plain else mega_stone(ev, progress), caught_level=5,
+            nature=rp.choose_nature(ev, moves, known, boss, cap), no_mega=plain)
     m.evs = dict.fromkeys(STATS, 0)
     return m
 
@@ -295,17 +299,45 @@ def team_value(ctx, team: tuple) -> float:
 def greedy(ctx, short: list[str], start: tuple = ()) -> tuple:
     """(B) add the species that lifts the team's calc-bot progress most, until six (or the
     box runs out)."""
-    limits = getattr(ctx, "slot_limits", None)
     team = tuple(sorted(start))
     while len(team) < 6:
-        avail = [s for s in short if s not in team and (
-            limits is None or sum(1 for t in team if base_species(t) == base_species(s)) < limits.get(base_species(s), 1)
-        )]
+        avail = [s for s in short if fits(ctx, team, s)]
         if not avail:
             break
         best = max(avail, key=lambda s: team_value(ctx, tuple(sorted(team + (s,)))))
         team = tuple(sorted(team + (best,)))
     return team
+
+
+def fits(ctx, team, c: str) -> bool:
+    """May box key c join the team: not in it, a free slot for its caught mon (ctx.slot_limits: a
+    branch or the no-stone candidate uses the same mon), and one mega stone per team."""
+    limits = getattr(ctx, "slot_limits", None)
+    b, twin = base_species(c), c.rstrip("~")
+    if any(t.rstrip("~") == twin for t in team) or (limits is not None and sum(base_species(t) == b for t in team) >= limits.get(b, 1)):
+        return False
+    return not (stone(ctx, c) and any(stone(ctx, t) for t in team))
+
+
+def stone(ctx, key: str) -> str | None:
+    """The mega stone box key `key` holds in this fight."""
+    m = mon_of(ctx, key)
+    return m.item if m is not None and m.item and "mega" in load_game()["items"].get(m.item, {}) else None
+
+
+def matchup_rows(ctx, keys) -> dict:
+    """ai_util.matchup.rows_for for box keys. A stone holder is read as its mega form (species and
+    ability; until 2026-12-04 the rows saw the base form, so the cover chooser never saw a mega)."""
+    from ai_util.matchup import rows_for
+    mons = {}
+    for s in keys:
+        if (m := mon_of(ctx, s)) is None:
+            continue
+        mega = MEGA_FORM.get(stone(ctx, s) or "")
+        if mega in ctx.known:
+            m = dataclasses.replace(m, species=ctx.known[mega]["name"], ability=ctx.known[mega]["abilities"]["0"])
+        mons[s] = m
+    return rows_for(ctx.bridge, rp.FMT, mons, ctx.enemy_packed, ctx.arena)
 
 
 def cover_team(ctx, species: list[str]) -> tuple:
@@ -314,25 +346,25 @@ def cover_team(ctx, species: list[str]) -> tuple:
     paired seeds; ~4 ms each) — the paper's tiers miss the enemy AI's free first turn, status
     and items (TODO.md B3); the duel sees all of them."""
     from poke_env.data import to_id_str
-    from ai_util.matchup import cover, rows_for
-    mons = {s: m for s in species if (m := mon_of(ctx, s)) is not None}
-    rows = rows_for(ctx.bridge, rp.FMT, mons, ctx.enemy_packed, ctx.arena)
+    from ai_util.matchup import cover
+    rows = matchup_rows(ctx, species)
     names = [x.split("|")[0] for x in ctx.enemy_packed.split("]")]
     if ctx.args.chooser == "duel":
-        for s in mons:
+        for s in list(rows):
             for name in names:
                 w, h = duel(ctx, s, name, ctx.args.n_duel)
                 rows.setdefault(s, {}).setdefault(to_id_str(name), {}).update(win=w, hp=h)
     trace = []
-    limits = getattr(ctx, "slot_limits", None)
-    team = tuple(sorted(cover(rows, [to_id_str(n) for n in names], 6, trace, limits=limits, group_fn=base_species)))
+    team = tuple(sorted(cover(rows, [to_id_str(n) for n in names], 6, trace, ok=lambda team, c: fits(ctx, team, c))))
     emit(ctx.args, "draft", boss=ctx.name, picks=trace)  # the draft view: why each pick, and the runner-up
     return team
 
 
 def playable(ctx, species: list[str]) -> list[str]:
     """The run rules every stage applies: buildable, one per evolved species (dupes clause), no
-    Truant, no Ditto / Smeargle (poke-env: Transform / Sketch)."""
+    Truant, no Ditto / Smeargle (poke-env: Transform / Sketch). A mon whose mega stone is in hand
+    is two candidates: `key` holds it, `key~` leaves it in the bag for another item (the user,
+    2026-12-04: a mega is not always the better form, and only one mon can mega)."""
     out, seen = [], set()
     for sp in species:
         m = mon_of(ctx, sp)
@@ -340,6 +372,8 @@ def playable(ctx, species: list[str]) -> list[str]:
             continue
         seen.add(m.species)
         out.append(sp)
+        if stone(ctx, sp):
+            out.append(sp + "~")
     return out
 
 
@@ -366,8 +400,8 @@ def lead_first(ctx, team: tuple) -> tuple:
     order; sorted sixes led alphabetically until 2026-11-24). Best = matchup tiers (safe, race,
     edge) of the cell against the boss's first mon."""
     from poke_env.data import to_id_str
-    from ai_util.matchup import edge, race, rows_for, safe
-    rows = rows_for(ctx.bridge, rp.FMT, {s: mon_of(ctx, s) for s in team}, ctx.enemy_packed, ctx.arena)
+    from ai_util.matchup import edge, race, safe
+    rows = matchup_rows(ctx, team)
     e = to_id_str(ctx.enemy_packed.split("]")[0].split("|")[0])
     score = lambda c: (safe(rows[c][e]), race(rows[c][e]), edge(rows[c][e])) if e in rows.get(c, {}) else (False, False, -9.0)
     lead = max(sorted(team), key=score)
@@ -402,38 +436,27 @@ def searched_cands(ctx, species: list[str], n: int, k: int = 5) -> list[tuple]:
     The cover six over the shortlist, then random sixes that draw one answer per boss mon. The lead
     is the best answer to the boss's lead (the tuple's order is the team's order)."""
     from poke_env.data import to_id_str
-    from ai_util.matchup import cover, edge, race, rows_for, safe
-    mons = {sp: mon_of(ctx, sp) for sp in playable(ctx, species)}
-    rows = rows_for(ctx.bridge, rp.FMT, mons, ctx.enemy_packed, ctx.arena)
+    from ai_util.matchup import cover, edge, race, safe
+    rows = matchup_rows(ctx, playable(ctx, species))
     enemies = [to_id_str(x.split("|")[0]) for x in ctx.enemy_packed.split("]")]
     score = lambda c, e: (safe(rows[c][e]), race(rows[c][e]), edge(rows[c][e])) if e in rows.get(c, {}) else (False, False, -9.0)
     answers = {e: sorted(rows, key=lambda c: score(c, e), reverse=True)[:k] for e in enemies}
     short = list(dict.fromkeys(c for e in enemies for c in answers[e]))
     total = lambda c: sum(score(c, e)[2] for e in enemies)
-    limits = getattr(ctx, "slot_limits", None)
-
-    def fits(team, c):
-        stone = lambda x: mega_stone(mons[x].species, ctx.progress)  # by the stone, not "holds an item"
-        if c in team or (stone(c) and any(stone(t) for t in team)):
-            return False
-        if limits is not None:
-            b = base_species(c)
-            if sum(1 for t in team if base_species(t) == b) >= limits.get(b, 1):
-                return False
-        return True
+    ok = lambda team, c: fits(ctx, team, c)
 
     def finish(team):
         for c in sorted(short, key=total, reverse=True):
             if len(team) >= 6:
                 break
-            if fits(team, c):
+            if ok(team, c):
                 team.append(c)
         lead = max(team, key=lambda c: score(c, enemies[0]))
         return (lead,) + tuple(sorted(c for c in team if c != lead))
 
     first = []
-    for c in cover({c: rows[c] for c in short}, enemies, 6, limits=limits, group_fn=base_species):
-        if fits(first, c):
+    for c in cover({c: rows[c] for c in short}, enemies, 6, ok=ok):
+        if ok(first, c):
             first.append(c)
     cands = [finish(first)]
     for _ in range(50 * n):
@@ -442,7 +465,7 @@ def searched_cands(ctx, species: list[str], n: int, k: int = 5) -> list[tuple]:
         team = []
         for e in ctx.rng.sample(enemies, len(enemies)):
             c = ctx.rng.choice(answers[e])
-            if fits(team, c):
+            if ok(team, c):
                 team.append(c)
         t = finish(team)
         if t not in cands:

@@ -398,6 +398,19 @@ class BdspGame:
     def fight(self) -> tuple | None:
         return None if self.env.done else (self.env.trainer_idx, ORDER[self.env.trainer_idx]["trainer_name"])
 
+    def future(self, i: int) -> list[tuple]:
+        """Roster mon i's timeline (NOTEBOOK 2026-12-04: forms only): (fight, form, None) at the next
+        fight and at every later one where it has evolved, under the cap level rule (BDSP has no megas)."""
+        env, m, out = self.env, self.env.roster[i], []
+        level, form = m.level, m.species
+        for k in range(env.trainer_idx, env.slice_len):
+            boss = next((e for e in ORDER[k:env.slice_len] if e["breakpoint"] != "none"), ORDER[env.slice_len - 1])
+            level = max(level, min(boss["max_level"] + env.rules.level_margin, 100))
+            form = evolve(form, level, None, m.caught_level, k)
+            if not out or out[-1][1] != form:
+                out.append((k, form, None))
+        return out
+
     def cleared(self) -> int:
         return self.env.trainer_idx
 

@@ -6,6 +6,7 @@ data/rr/order.json the probe's chooser picks six from the living box (all of the
 level cap with the items in hand, and plays ONE searched battle (the box-probe settings). Every mon that
 faints dies; a loss ends the run. Healed between fights.
 
+Raid Dens give one more catch each (--dens; the raid itself is not played, legendaries allowed).
 Not modelled: doubles fights (played as singles), optional fights, Celadon eggs, in-game trades,
 shops, evolution timing (the probe's cap rule), the player's own catch / route choices (random).
 The run is scripts/run_env.RunEnv over RRGame (below); --out rows are run_env's result row.
@@ -58,7 +59,7 @@ def fight(seed: int, chooser: str, t: int, box: list[str], team: tuple | None = 
     died = [s for s, m in zip(team, party) if to_id_str(m.species) in fainted]
     row = {"t": t, "name": ORDER[t]["name"], "cap": ctx.cap, "box": len(alive), "team": [m.species for m in party],
            "won": won, "died": [tp.mon_of(ctx, s).species for s in died], "turn_cap": r[6],
-           "died_keys": [s.split(">")[0] for s in died]}  # a branched key ("eevee>vaporeon") is its caught mon
+           "died_keys": [tp.base_species(s) for s in died]}  # a branched key ("eevee>vaporeon") is its caught mon
     ctx.bridge.close()
     return row
 
@@ -85,9 +86,9 @@ class RRGame:
     """Radical Red's run for run_env.RunEnv (the model in the module docstring): the box holds
     species keys, every encounter is caught (no offers), a team of None is the chooser's six."""
 
-    def __init__(self, chooser: str, max_fights: int = 0, boss_weights: str | None = None):
-        self.chooser, self.boss_weights = chooser, boss_weights
-        by, self.known = rp.pools()
+    def __init__(self, chooser: str, max_fights: int = 0, boss_weights: str | None = None, dens: str = "now"):
+        self.chooser, self.boss_weights, self.dens = chooser, boss_weights, dens
+        by, self.known = self.by, _ = rp.pools()
         self.fights = [t for t in range(len(ORDER)) if f"#{t}" in by and not ORDER[t]["optional"]][:max_fights or None]
         self.of = len(self.fights)
 
@@ -105,8 +106,8 @@ class RRGame:
         if self.fight() is None:
             return
         t = self.fights[self.i]
-        for sp, where in rp.sample_box(random.Random(f"run-{self.seed}-{t}"), t, self.known, starter=self.starter):
-            key = where.split(" / ")[0]  # the location (a wild encounter) or the gift
+        for sp, where in rp.sample_box(random.Random(f"run-{self.seed}-{t}"), t, self.known, starter=self.starter, dens=self.dens):
+            key = where.split(" / ")[0]  # the location (a wild encounter), the gift or the Raid Den
             if key in self.seen_where:
                 continue
             self.seen_where.add(key)
@@ -124,6 +125,18 @@ class RRGame:
         if self.lost or self.i >= len(self.fights):
             return None
         return self.fights[self.i], ORDER[self.fights[self.i]]["name"]
+
+    def future(self, key: str) -> list[tuple]:
+        """A box mon's timeline (NOTEBOOK 2026-12-04: forms only): (fight, form, mega stone in hand) at
+        the next fight and at every later fight where one of the two changes, as build_mon would build it."""
+        out = []
+        for t in self.fights[self.i:]:
+            _, cap, _, progress = self.by[f"#{t}"]
+            form = tp.evolve(key, cap, None, caught_level=5, trainer_idx=progress)
+            now = (form, tp.mega_stone(form, progress))
+            if not out or out[-1][1:] != now:
+                out.append((t, *now))
+        return out
 
     def cleared(self) -> int:
         return self.won
@@ -151,8 +164,8 @@ class RRGame:
         return rows
 
 
-def run(seed: int, chooser: str, out: str | None, max_fights: int = 0, boss_weights: str | None = None) -> dict:
-    env = RunEnv(RRGame(chooser, max_fights, boss_weights), "rr")
+def run(seed: int, chooser: str, out: str | None, max_fights: int = 0, boss_weights: str | None = None, dens: str = "now") -> dict:
+    env = RunEnv(RRGame(chooser, max_fights, boss_weights, dens), "rr")
     env.reset(seed)
     while not env.done:
         for row in env.step():
@@ -177,8 +190,10 @@ def main() -> None:
     ap.add_argument("--max-fights", type=int, default=0, help="stop each run after this many fights (smoke test)")
     ap.add_argument("--boss-weights", help="evaluation weights file for fights with a field effect (gym leaders, story bosses); "
                     "the other fights use POKE_ENGINE_EVAL_WEIGHTS or the default")
+    ap.add_argument("--dens", choices=("now", "top", "off"), default="now", help="Raid Den catches: at the first chance, waiting for the "
+                    "den's highest star level, or none (the runs before 2026-12-04)")
     args = ap.parse_args()
-    jobs = [(s, args.chooser, args.out, args.max_fights, args.boss_weights) for s in range(args.seed, args.seed + args.runs)]
+    jobs = [(s, args.chooser, args.out, args.max_fights, args.boss_weights, args.dens) for s in range(args.seed, args.seed + args.runs)]
     with ProcessPoolExecutor(min(args.workers, args.runs), mp_context=mp.get_context("spawn")) as pool:  # non-daemonic: a worker may spawn
         res = list(pool.map(run, *zip(*jobs)))
     print(f"\n{len(res)} runs, {res[0]['of']} mandatory fights each")

@@ -503,8 +503,28 @@ def eligible_trades(box_species: list[str] | set[str], t: int, known: dict) -> l
     return out
 
 
+LEADERS = ("BROCK", "MISTY", "LT. SURGE", "ERIKA", "SABRINA", "KOGA", "BLAINE", "CLAIR")  # a badge each
+DEN_STARS = {1: (1,), 2: (1, 2), 3: (2,), 4: (2, 3), 5: (3, 4), 6: (4,), 7: (4, 5), 8: (5,)}  # badges -> stars a den can show (the sheet)
+
+
+def den_pools(t: int, wait: bool = False) -> list[tuple[str, int, list[str]]]:
+    """The Raid Dens a run can catch from before trainer t: (location, stars, species) for every den
+    open by then and every star level its badges allow (the user, 2026-12-04: a den is its own
+    encounter next to the location's wild one, legendaries allowed, the raid itself is not played).
+    wait: only a den's highest star level before the Hall of Fame (the catch is delayed until then)."""
+    order = json.load(open(RR / "order.json"))["entries"]
+    badges = sum(e["name"] in LEADERS for e in order[:t])
+    out = []
+    for d in load_game("rr")["encounters"].get("dens", []):
+        if d["before_trainer"] <= t:
+            top = max(int(s) for s in d["stars"] if int(s) <= 5)
+            out += [(d["name"], s, d["stars"][str(s)]) for s in DEN_STARS.get(badges, ())
+                    if str(s) in d["stars"] and (not wait or s == top)]
+    return out
+
+
 def sample_box(rng: random.Random, t: int, known: dict, starter: str | None = None,
-               include_trades: bool = False) -> list[tuple[str, str]]:
+               include_trades: bool = False, dens: str = "now") -> list[tuple[str, str]]:
     """A run's box at trainer t (random wild encounters, one per open location, drawn by rarity):
     per location one method a run would use (grass by day or night, a rod or Surf once in hand,
     equal odds) and one species from it by rarity among those at or under the cap; a species
@@ -514,6 +534,9 @@ def sample_box(rng: random.Random, t: int, known: dict, starter: str | None = No
       Saffron Dojo picks between Tauros-Paldea-Blaze / Tauros-Paldea-Aqua).
     - In-game trades are disabled unless you actually own a mon in the required `give` line (and
       only executed in `sample_box` when `include_trades=True`, removing the traded-away mon).
+    - Raid Dens (`dens`): one catch per den location, a random star level its badges allow and a
+      random species of it; "now" = at the first chance, "top" = waits for the den's highest star
+      level, "off" = none (the runs before 2026-12-04).
     Returns [(species id, where)]."""
     from gauntlet import evo_line
     order = json.load(open(RR / "order.json"))
@@ -565,6 +588,15 @@ def sample_box(rng: random.Random, t: int, known: dict, starter: str | None = No
         if sp not in have or sp == "eevee":
             have.add(sp)
             box.append((sp, g["how"]))
+    if dens != "off":  # last, on its own stream: the draws above are the same with and without dens
+        drng, by_den = random.Random(rng.random()), {}
+        for name, stars, species in den_pools(t, wait=dens == "top"):
+            by_den.setdefault(name, []).append((stars, [s for s in species if s in known and s in dex9 and s not in have]))
+        for name, levels in by_den.items():
+            stars, species = drng.choice(levels)
+            if species:
+                box.append((drng.choice(species), f"den {name} / {stars} stars"))
+                have.add(box[-1][0])
     return box
 
 

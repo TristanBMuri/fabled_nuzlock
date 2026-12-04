@@ -179,6 +179,16 @@ expected gain of visiting each. Then the run layer (plan C5: `NuzlockeEnv`
 on `data/rr`, bosses first, route trainers after `parse_dump` keeps the
 relative-level mons). Routing 1 hd; run layer large, after F.
 
+**G1. Repel manipulation (later; the user, 2026-12-04).** A Repel hides every wild mon below the
+lead's level, so a lead at a table's top level leaves only the slots that reach it. In
+`data/rr/encounters.json` almost every table has one level range for all its species (231 of 242),
+so there the Repel cannot pick a species. It can in 8 early grass tables where one species sits a
+level higher and would be a guaranteed catch: Route 1 Pidgey (10%), Viridian City Cubchoo (10%),
+Route 2 Litleo by day / Houndour by night (5%), Viridian Forest Joltik (1%), Forest Expansion
+Nymble (1%). Not checked: whether the ROM has per-slot levels the sheet flattens into one range (if
+so there are more), where Repels are first sold, and the DexNav, which may make this moot. Belongs
+with G0 as one more way to steer a location's draw, next to dupes and delayed encounters.
+
 ## What only the user can do
 
 - ROM-side ground truth for A1–A3: an emulator with save states at each

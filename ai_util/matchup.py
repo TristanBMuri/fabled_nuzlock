@@ -101,20 +101,20 @@ def edge(p: dict) -> float:
 
 
 def cover(rows: dict, enemies: list[str], k: int = 6, trace: list | None = None,
-          limits: dict[str, int] | None = None, group_fn=None) -> list:
+          limits: dict[str, int] | None = None, group_fn=None, ok=None) -> list:
     """rows: {candidate: {enemy: pair}}. Greedy set cover in two tiers: the candidate that is
     the safe answer to most uncovered enemies, then the race-winner to most, ties by total
     edge, until every enemy has one or none is left; enemies nobody answers get the best
     edge; the remaining slots go to total edge. trace: gets one row per pick (why, what it
     newly answers, its gain and the runner-up's) for the draft view.
     limits / group_fn: optional per-group cap (e.g. at most 1 branch per caught Eevee, or 2
-    if the box owns two Eevees)."""
+    if the box owns two Eevees). ok(team, candidate): any other team rule (one mega stone)."""
     team, uncovered = [], set(enemies)
     used: dict[str, int] = {}
     note = (lambda **r: trace.append(r)) if trace is not None else (lambda **r: None)
 
     def avail(c):
-        if c in team:
+        if c in team or (ok is not None and not ok(team, c)):
             return False
         if limits is not None and group_fn is not None:
             g = group_fn(c)

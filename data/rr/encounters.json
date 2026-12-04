@@ -13142,5 +13142,420 @@
 }
 ]
 }
+],
+"dens": [
+{
+"name": "Route 3",
+"before_trainer": 7,
+"stars": {
+"1": [
+"meowthgalar",
+"fletchling",
+"nidoranm",
+"capsakid",
+"tandemaus"
+]
+}
+},
+{
+"name": "Route 4",
+"before_trainer": 10,
+"stars": {
+"1": [
+"pawmi",
+"tatsugiri",
+"pansear",
+"pansage",
+"panpour"
+]
+}
+},
+{
+"name": "Mt. Moon",
+"before_trainer": 8,
+"stars": {
+"1": [
+"cetoddle",
+"cufant",
+"lunatone",
+"magnemite",
+"varoom"
+],
+"3": [
+"regirock",
+"registeel",
+"regice"
+],
+"6": [
+"regigigas"
+]
+}
+},
+{
+"name": "Route 24",
+"before_trainer": 17,
+"stars": {
+"1": [
+"shroodle",
+"abra",
+"charcadet",
+"applin",
+"lotad"
+]
+}
+},
+{
+"name": "Route 25",
+"before_trainer": 17,
+"stars": {
+"1": [
+"tadbulb",
+"psyduck",
+"klawf",
+"milcery",
+"clauncher"
+],
+"4": [
+"necrozma",
+"calyrex",
+"celebi"
+]
+}
+},
+{
+"name": "Route 5",
+"before_trainer": 20,
+"stars": {
+"1": [
+"hatenna",
+"flamigo",
+"flittle",
+"rhyhorn",
+"oricorio"
+]
+}
+},
+{
+"name": "Route 6",
+"before_trainer": 20,
+"stars": {
+"1": [
+"applin",
+"litleo",
+"mienfoo",
+"blitzle",
+"squawkabilly"
+]
+}
+},
+{
+"name": "Route 11",
+"before_trainer": 24,
+"stars": {
+"1": [
+"scraggy",
+"veluza",
+"drowzee",
+"misdreavus",
+"swadloon"
+]
+}
+},
+{
+"name": "Diglett Cave",
+"before_trainer": 27,
+"stars": {
+"1": [
+"gligar",
+"sandile",
+"stonjourner",
+"misdreavus",
+"klink"
+]
+}
+},
+{
+"name": "Route 2",
+"before_trainer": 1,
+"stars": {
+"2": [
+"pinsir",
+"koffing",
+"impidimp",
+"shelloseast",
+"spritzee"
+],
+"4": [
+"entei",
+"suicune",
+"raikou"
+]
+}
+},
+{
+"name": "Route 9",
+"before_trainer": 27,
+"stars": {
+"2": [
+"shelmet",
+"electrodehisui",
+"falinks",
+"turtonator",
+"tangela"
+]
+}
+},
+{
+"name": "Route 10",
+"before_trainer": 29,
+"stars": {
+"2": [
+"zoruahisui",
+"zorua",
+"eevee",
+"heracross",
+"toxel"
+],
+"4": [
+"azelf",
+"mesprit",
+"uxie"
+]
+}
+},
+{
+"name": "Rock Tunnel",
+"before_trainer": 29,
+"stars": {
+"2": [
+"delibird",
+"tinkatuff",
+"ferroseed",
+"sandshrewalola",
+"orthworm"
+],
+"5": [
+"ironboulder",
+"ironleaves",
+"ironcrown"
+]
+}
+},
+{
+"name": "Route 16",
+"before_trainer": 53,
+"stars": {
+"2": [
+"porygon",
+"passimian",
+"oranguru",
+"cramorant",
+"kleavor"
+],
+"4": [
+"zygarde10",
+"diancie",
+"pecharunt"
+]
+}
+},
+{
+"name": "Route 8",
+"before_trainer": 32,
+"stars": {
+"2": [
+"venipede",
+"girafarig",
+"yanma",
+"drampa",
+"basculegion"
+]
+}
+},
+{
+"name": "Route 12",
+"before_trainer": 53,
+"stars": {
+"2": [
+"corsolagalar",
+"slowpokegalar",
+"sliggoohisui",
+"luvdisc",
+"tauros"
+]
+}
+},
+{
+"name": "Viridian Forest",
+"before_trainer": 1,
+"stars": {
+"3": [
+"gourgeistsuper",
+"golurk",
+"granbull"
+],
+"5": [
+"fluttermane",
+"zarude",
+"shaymin"
+],
+"6": [
+"tapubulu"
+]
+}
+},
+{
+"name": "Route 13",
+"before_trainer": 56,
+"stars": {
+"3": [
+"indeedee",
+"duraludon",
+"qwilfishhisui",
+"breloom",
+"torkoal"
+],
+"5": [
+"victini",
+"volcanion",
+"cresselia"
+]
+}
+},
+{
+"name": "Route 14",
+"before_trainer": 63,
+"stars": {
+"3": [
+"pelipper",
+"amoonguss",
+"sneaselhisui",
+"dedenne",
+"weezinggalar"
+]
+}
+},
+{
+"name": "Route 15",
+"before_trainer": 63,
+"stars": {
+"3": [
+"sigilyph",
+"exploud",
+"dusclops",
+"persianalola",
+"pincurchin"
+]
+}
+},
+{
+"name": "Pokemon Mansion",
+"before_trainer": 81,
+"stars": {
+"4": [
+"floatzel",
+"magcargo",
+"noctowl"
+],
+"5": [
+"spectrier",
+"hoopa",
+"regidrago"
+],
+"6": [
+"tapulele"
+]
+}
+},
+{
+"name": "Safari Zone Far-Western Area",
+"before_trainer": 81,
+"stars": {
+"4": [
+"munkidori",
+"fezandipiti",
+"okidogi"
+]
+}
+},
+{
+"name": "Power Plant",
+"before_trainer": 81,
+"stars": {
+"4": [
+"dracozolt",
+"arctozolt",
+"heliolisk"
+],
+"5": [
+"zeraora",
+"ironvaliant",
+"regieleki"
+],
+"6": [
+"tapukoko"
+]
+}
+},
+{
+"name": "Seafoam Islands",
+"before_trainer": 81,
+"stars": {
+"4": [
+"dracovish",
+"arctovish",
+"basculegion"
+],
+"5": [
+"dracovish",
+"arctovish",
+"glastrier"
+],
+"6": [
+"kyurem",
+"tapufini",
+"manaphy"
+]
+}
+},
+{
+"name": "Cerulean Cave",
+"before_trainer": 91,
+"stars": {
+"4": [
+"xurkitree",
+"stakataka",
+"guzzlord"
+],
+"5": [
+"buzzwole",
+"xurkitree",
+"stakataka",
+"guzzlord",
+"nihilego"
+],
+"6": [
+"blacephalon",
+"kartana",
+"poipole",
+"pheromosa",
+"celesteela"
+]
+}
+},
+{
+"name": "Victory Road",
+"before_trainer": 91,
+"stars": {
+"5": [
+"meloetta",
+"genesect",
+"jirachi"
+],
+"6": [
+"zygarde"
+]
+}
+}
 ]
 }
