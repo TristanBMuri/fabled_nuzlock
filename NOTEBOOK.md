@@ -4389,3 +4389,24 @@ arena, cap, every team candidate as raw facts with its matchup cell per enemy mo
 open dens. Seed 1 before fight 10: 12 mons, 7 fights to Misty, 22 open dens. Not in it yet: BDSP (its game
 object has `future` only), a den catch taken by the agent draws from another random stream than the scripted
 `--dens now`, so "agent always catches" is not seed-identical to the baseline.
+**Model design, decision 1: where the training data comes from (2026-12-04).** Options: 1 scripted runs only
+(policy evaluation of `cover`, no other team ever seen); 2 scripted runs with random team deviations (a noisy
+behaviour policy); 3 branching several sixes from the same saved state (Monte Carlo rollouts, the cleanest
+comparison, several times the cost, needs save / restore); 4 iterate: the model picks, those runs retrain it
+(policy iteration; needs a first model). `user call: 4 50%`, and asked what modern RL offers. Claude's
+recommendation: 4 as the loop, round zero from 2, a small set from 3 as the check. Survey given from memory, not
+read (related work still open): search + learned value iterated (AlphaZero / expert iteration; fits, we have an
+exact simulator), Go-Explore (return to archived states; close to the user's frontier idea), offline RL (CQL,
+IQL, Decision Transformer; for a fixed log, overrates untried actions, which we can simply play), PPO (too many
+episodes at 30 s a run), learned world models (not needed), TD on afterstates (our credit mechanism), LLM
+agents (a possible baseline). The deciding fact: thousands of runs are affordable, not millions.
+Decided (the user: "sounds good"):
+1. Round zero: scripted runs with random team deviations, a few hundred seeds.
+2. Check set: a few dozen saved states, each branched into several sixes, each played several times; the model
+   is judged on ranking those sixes.
+3. Iterate: the model picks teams with some deviations kept in; those runs retrain it.
+4. If runs stay stuck at one boss: restart from saved states just before it (Go-Explore sense).
+Needs save / restore of a run (box, fight index, caught set, seed); not built.
+The remaining model decisions, in order: 2 what it predicts (remaining fights; also the next fight's outcome?),
+3 inputs, 4 architecture, 5 loss and targets (gamma 1 per fight as a parameter), 6 split (seeds; a held-out
+game), 7 gate and stop criteria.
