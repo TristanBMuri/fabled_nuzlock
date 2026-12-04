@@ -4653,3 +4653,15 @@ queue N1-N8 is done.
 each box mon taken out in turn, same battle seeds, played to the end. Claude's bet before reading: most mons of
 a box are worth nothing measurable; two to four a box are worth more than one fight; worth follows the matchup
 table against Misty (safe answers) and being in `cover`'s six much more than strength on paper (70%).
+**The walls table for Brock and Lt. Surge (2026-12-04 night, M2; as N2, Shedinja left out).**
+- Brock (#6, cap 16, permanent sandstorm; 292 round-zero runs arrive with 9.7 mons, 78% win). Candidates with
+  a safe answer / runs arriving without one: Hippopotas 52 / 1%, Cacnea 10 / 31%, Lunatone 12 / 31%, Lileep 15 /
+  34%, Archen 17 / 22%, Varoom 22 / 16%. Won by his mons without a safe answer in the box: 0 → 92% (90 runs),
+  1 → 84% (83), 2 → 78% (68), 3 → 49% (35), 4 → 45% (11), 5 → 0% (5). `cover`'s six from the whole pool: 9 of 9,
+  0.7 deaths.
+- Lt. Surge (#26, cap 36, permanent Electric Terrain; 57 runs arrive with 21.9 mons, 60% win). Rotom-Frost 22 /
+  12%, Hisuian Electrode 5 / 56%, Alolan Raichu 22 / 12%, Hitmonlee 10 / 56%, Pawmot 1 (Phanpy) / 96%, Ampharos
+  6 / 60%. Won: 1-2 unanswered 75% (24 runs), 3 → 60% (15), 4 → 38% (13). `cover`'s six from the whole pool
+  wins only 4 of 9 with 4.8 deaths, so here the table's best six is not a reliable win and the ceiling is unknown.
+Reading: the same picture at Brock as at Misty (the box decides, the right six wins every time); Brock is lost
+with a small box of 10. Surge is harder than the table says even with every catchable mon.

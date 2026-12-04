@@ -42,7 +42,7 @@ on with the next item. A bet cannot be asked: write your own bet into the notebo
   seeds, played to the end → `logs/rr_worth18.jsonl`. Report: how large worths are against the noise, how many
   mons of a box are worth anything, and whether worth follows strength on paper (base stat total), the six, or
   the matchup table (safe answers to Misty). This is also the "needed" of the hindsight oracle (S0).
-- [ ] M2 The walls table of N2 for Brock (#6, ends 23 of 100 held-out runs) and Lt. Surge (#26, 11).
+- [x] M2 (done: Brock 92% won with every mon answered down to 49% with three unanswered, the pool's six wins 9 of 9; Surge: the pool's `cover` six wins only 4 of 9; NOTEBOOK) The walls table of N2 for Brock (#6, ends 23 of 100 held-out runs) and Lt. Surge (#26, 11).
 - [ ] M3 An upper bound for encounter routing (TODO G0; a measurement, not a legal run): each location gives
   the species of its table with the most safe answers to the next boss instead of a random draw; `cover`, the 36
   baseline seeds, paired. Labelled as an upper bound wherever it is reported.
