@@ -3,6 +3,7 @@
 keep (the hand-written look-ahead, NOTEBOOK 2026-12-04): before a fight that is not the boss, the box mons
 that are the only safe answer to one of the next boss's mons stay out of the six, unless the six picked
 without them leaves more enemy mons of this fight without a safe answer than the usual six does.
+routed (an upper bound, not a legal run): every location gives its best species against the next boss.
 
     uv run python scripts/rr_arms.py --arm keep --runs 36 --seed 1 --workers 10 --out results/rr_runs_keep
 """
@@ -20,6 +21,7 @@ sys.path[:0] = [str(ROOT), str(ROOT / "scripts")]
 import rr_run as rr  # noqa: E402
 import rr_state  # noqa: E402
 import rr_team_probe as tp  # noqa: E402
+from ai_util.matchup import edge as rr_arms_edge, race as rr_arms_race, safe as rr_arms_safe  # noqa: E402
 from run_env import RunEnv  # noqa: E402
 
 safe_by = lambda a, keys, j: {tp.base_species(k) for k in keys if k in a["mons"] and a["mons"][k]["vs"][j] and a["mons"][k]["vs"][j][0]}
@@ -46,12 +48,54 @@ def keep(game) -> tuple[tuple | None, list]:
     return (tuple(spare), sorted(only)) if bare(spare) <= bare(usual) else (None, [])
 
 
+class Routed(rr.RRGame):
+    """routed: an upper bound for encounter routing (TODO G0), not a legal run. Each location gives the
+    species of its tables (methods in hand, at or under the cap, not caught yet) with the most safe
+    answers to the next boss, by the matchup table at that boss, instead of its random draw."""
+
+    def best(self, t: int) -> dict:
+        """{species: (safe answers, races won, summed margin)} against the next boss from fight t on."""
+        boss = next((x for x in self.fights[self.i:] if rr_state.BOSS(x)), self.fights[-1])
+        cache = self.__dict__.setdefault("scores", {})
+        if boss not in cache:
+            ctx = tp.setup(rr.probe_args(self.seed, "cover"), f"#{boss}", announce=False)
+            keys = tp.expand_box(ctx, [s for s in ctx.pool if tp.mon_of(ctx, s) is not None and s != "nincada"])
+            rows, cache[boss] = tp.matchup_rows(ctx, keys), {}
+            for k in keys:
+                c = list(rows.get(k, {}).values())
+                score = (sum(rr_arms_safe(x) for x in c), sum(rr_arms_race(x) for x in c), sum(rr_arms_edge(x) for x in c))
+                cache[boss][tp.base_species(k)] = max(cache[boss].get(tp.base_species(k), (-1, 0, 0)), score)
+            ctx.bridge.close()
+        return cache[boss]
+
+    def arrive(self) -> None:
+        if self.fight() is None:
+            return
+        import random
+        t = self.fights[self.i]
+        cap, score = self.by[f"#{t}"][1], self.best(t)
+        tables = {name: [x for tb in methods.values() for x in tb] for name, methods in rr.rp.open_locations(t)}
+        for sp, where in rr.rp.sample_box(random.Random(f"run-{self.seed}-{t}"), t, self.known, starter=self.starter, dens="off"):
+            key = where.split(" / ")[0]
+            if key in self.seen_where:
+                continue
+            self.seen_where.add(key)
+            options = [x["species"] for x in tables.get(key, []) if x["level"][0] <= cap and x["species"] in score and x["species"] not in self.caught]
+            if options:
+                sp = max(options, key=lambda x: score[x])
+            if sp not in self.caught or sp == "eevee":
+                self.caught.add(sp)
+                self.box_.append(sp)
+        while self.den_rule == "now" and self.open_den():
+            self.catch(1)
+
+
 def run(seed: int, arm: str, out: str | None) -> dict:
-    env = RunEnv(rr.RRGame("cover"), f"rr-{arm}")
+    env = RunEnv(Routed("cover") if arm == "routed" else rr.RRGame("cover"), f"rr-{arm}")
     env.reset(seed)
     kept = 0
     while not env.done:
-        team, only = keep(env.game)
+        team, only = keep(env.game) if arm == "keep" else (None, [])
         kept += team is not None
         env.step(team)
     res = {**env.row(), "kept": kept}
@@ -64,7 +108,7 @@ def run(seed: int, arm: str, out: str | None) -> dict:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--arm", choices=("keep",), default="keep")
+    ap.add_argument("--arm", choices=("keep", "routed"), default="keep")
     ap.add_argument("--runs", type=int, default=36)
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--workers", type=int, default=10)
