@@ -4771,3 +4771,8 @@ reference arm of the paper roadmap (`searched`) is measured: not better than `co
 **A third seed set, started (2026-12-05 night, M9).** Baseline, `method` and `routed` on seeds 2100-2199, because
 `method` gained +0.92 ± 1.57 on the 36 development seeds and +4.79 ± 1.06 on the 100 held-out ones. Claude's
 bet before reading: `method` between +2.5 and +5 over the baseline (65%).
+**The third seed set (2026-12-05 night, M9; seeds 2100-2199).** Baseline 13.19, `method` 17.88 (+4.69 ± 1.08),
+`routed` 22.13 (+8.94 ± 0.83). The two held-out sets agree to a tenth of a fight; the 36 development seeds
+(+0.92, +5.97) were the outlier. Over all 236 seeds: `method` +4.16 ± 0.69, `routed` +8.49 ± 0.54. With
+`method`: Brock 91/100 (78/99), Misty 61/76 (29/65), Lt. Surge 29/44 (8/18). Claude's bet before reading:
+`method` between +2.5 and +5; outcome +4.69. The night queue is finished.

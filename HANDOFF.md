@@ -58,7 +58,7 @@ on with the next item. A bet cannot be asked: write your own bet into the notebo
 - [x] M8 (done: 17.60 against 18.08 fights, −0.48 ± 0.92, at seven times the compute; no gain; NOTEBOOK) `searched` at bosses on top of `method` (`rr_arms.py --arm method-searched`), held-out seeds in two halves
   → `results/rr_runs_msearched_held`, paired with `rr_runs_method_held`.
 
-- [ ] M9 A third seed set to settle the size of the routing gains: baseline, `method` and `routed` on seeds
+- [x] M9 (done: baseline 13.19, `method` 17.88 (+4.69 ± 1.08), `routed` 22.13 (+8.94 ± 0.83); over all 236 seeds `method` +4.16 ± 0.69, `routed` +8.49 ± 0.54) A third seed set to settle the size of the routing gains: baseline, `method` and `routed` on seeds
   2100-2199 (`results/rr_runs_{base,method,routed}_held2`). When it is done the queue is finished: morning summary.
 
 **Limits, in full.** Git only through `distrobox-host-exec git`; work on branch `rr/overnight`; commit locally
@@ -83,8 +83,8 @@ unverified, the decisions waiting under "For the morning").
 | Keep the boss's only answers out of route fights | 36 | baseline 15.39 | −0.53 ± 0.63 |
 | Other candidate sixes at Misty | 29 boxes | `cover`'s six, 63% won | 46% won; best of twelve = luck |
 | `searched` chooser at bosses (on top of method routing) | 100 held-out | 18.08 | −0.48 ± 0.92 |
-| Choose where to look in each location (legal) | 100 held-out | 13.29 | +4.79 ± 1.06 |
-| Best catch from each location (upper bound, not legal) | 100 held-out | 13.29 | +8.95 ± 0.87 |
+| Choose where to look in each location (legal) | 236 (three sets) | baseline | +4.16 ± 0.69 (held-out sets +4.79, +4.69) |
+| Best catch from each location (upper bound, not legal) | 236 (three sets) | baseline | +8.49 ± 0.54 |
 
 Everything that changes the six does nothing; everything that changes the box moves runs by 5 to 9 fights.
 
