@@ -58,6 +58,9 @@ on with the next item. A bet cannot be asked: write your own bet into the notebo
 - [x] M8 (done: 17.60 against 18.08 fights, −0.48 ± 0.92, at seven times the compute; no gain; NOTEBOOK) `searched` at bosses on top of `method` (`rr_arms.py --arm method-searched`), held-out seeds in two halves
   → `results/rr_runs_msearched_held`, paired with `rr_runs_method_held`.
 
+- [ ] M9 A third seed set to settle the size of the routing gains: baseline, `method` and `routed` on seeds
+  2100-2199 (`results/rr_runs_{base,method,routed}_held2`). When it is done the queue is finished: morning summary.
+
 **Limits, in full.** Git only through `distrobox-host-exec git`; work on branch `rr/overnight`; commit locally
 after each finished item (results logs without poke-env WARNING lines); never commit on main, never push, never
 touch the engine fork's remote (changes there go into `rl/poke-engine.patch`). One heavy job at a time, at most

@@ -4768,3 +4768,6 @@ beat `cover`'s six in real boxes, at seven times the cost. Four screen battles a
 (N3: among twelve equal sixes the luckiest looks 15 points better). M7's finding that some sixes beat Surge 9
 of 9 was on the whole pool; in a run's own box it does not show. So `cover` stays the chooser, and the
 reference arm of the paper roadmap (`searched`) is measured: not better than `cover`.
+**A third seed set, started (2026-12-05 night, M9).** Baseline, `method` and `routed` on seeds 2100-2199, because
+`method` gained +0.92 ± 1.57 on the 36 development seeds and +4.79 ± 1.06 on the 100 held-out ones. Claude's
+bet before reading: `method` between +2.5 and +5 over the baseline (65%).
