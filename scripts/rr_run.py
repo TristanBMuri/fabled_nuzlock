@@ -35,11 +35,14 @@ from run_env import RunEnv  # noqa: E402
 ORDER = json.load(open(rp.RR / "order.json"))["entries"]
 
 
+CANDS = 24  # --chooser searched: candidate sixes screened per fight (4 battles each on seeds the fight does not use)
+
+
 def probe_args(seed: int, chooser: str) -> argparse.Namespace:
     """The box probe's settings (results/rr_d19_all): greedy chooser, best4 sets, engine search 20000."""
     return argparse.Namespace(
         bosses="", n_solo=3, n_team=4, n_search=6, n_duel=4, search="9,8", seed=seed, workers=1, legal=True, normal=False,
-        arena=True, blind_field=False, repair=False, boxes=0, chooser=chooser, cands=24, n_screen=4, matchup=True,
+        arena=True, blind_field=False, repair=False, boxes=0, chooser=chooser, cands=CANDS, n_screen=4, matchup=True,
         death_weight=6.0, no_items=False, items=True, engine=20000, engine_p=0.8, enemy="python", states=False,
         engine_opp="ai", sets="best4", alt=0, out=None)
 
@@ -229,7 +232,8 @@ class RRGame:
             self.i += 1
             self.passed.clear()
             boss = self.boss_weights and ORDER[t]["effect"]  # a fight with a field effect = a gym leader or story boss
-            args = (self.seed, self.chooser, t, self.box_, team, items, True, self.salt)
+            chooser = getattr(self, "boss_chooser", None) if ORDER[t]["effect"] or ORDER[t]["name"] in rp.LEADERS else None
+            args = (self.seed, chooser or self.chooser, t, self.box_, team, items, True, self.salt)
             try:
                 row = fight_with(self.boss_weights, *args) if boss else fight(*args)
             except ValueError:  # items not in hand: nothing happened, the loadout step is asked again

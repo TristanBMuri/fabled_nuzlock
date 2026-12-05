@@ -6,6 +6,8 @@ without them leaves more enemy mons of this fight without a safe answer than the
 routed (an upper bound, not a legal run): every location gives its best species against the next boss.
 method (legal): in every location the player looks where the expected catch is best against the next boss
 (grass by day or night, a rod); the species is drawn by rarity among those not caught yet.
+searched / method-searched: at gym leaders and story bosses the six comes from the `searched` chooser
+(candidate sixes played out on other battle seeds), elsewhere from `cover`.
 
     uv run python scripts/rr_arms.py --arm keep --runs 36 --seed 1 --workers 10 --out results/rr_runs_keep
 """
@@ -105,8 +107,10 @@ class Routed(rr.RRGame):
 
 
 def run(seed: int, arm: str, out: str | None) -> dict:
-    env = RunEnv(Routed("cover") if arm in ("routed", "method") else rr.RRGame("cover"), f"rr-{arm}")
-    env.game.by_method = arm == "method"
+    env = RunEnv(Routed("cover") if arm in ("routed", "method", "method-searched") else rr.RRGame("cover"), f"rr-{arm}")
+    env.game.by_method = arm.startswith("method")
+    if arm.endswith("searched"):  # gym leaders and story bosses: the `searched` chooser (12 candidate sixes, 4 screen battles each)
+        rr.CANDS, env.game.boss_chooser = 12, "searched"
     env.reset(seed)
     kept = 0
     while not env.done:
@@ -123,7 +127,7 @@ def run(seed: int, arm: str, out: str | None) -> dict:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--arm", choices=("keep", "routed", "method"), default="keep")
+    ap.add_argument("--arm", choices=("keep", "routed", "method", "method-searched", "searched"), default="keep")
     ap.add_argument("--runs", type=int, default=36)
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--workers", type=int, default=10)

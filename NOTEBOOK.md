@@ -4749,3 +4749,11 @@ location, already recovers a good part of what the catches can give, and it need
 the next boss. The baseline picks the method at random, which no player does, so every number before today
 understates a sensible run. The rest of the gap to the bound needs steering the draw itself (dupes clause,
 Repel) or looking further than the next boss.
+**The `searched` chooser at bosses on top of legal routing, started (2026-12-05 night, M8).** `rr_arms.py --arm
+method-searched`: as `method`, and at gym leaders and story bosses (a fight with a field effect, or a leader)
+the six is the `searched` chooser's (12 candidate sixes, each played 4 times on battle seeds the fight itself
+does not use, the best one plays); `cover` elsewhere. The paper roadmap names `searched` as the reference arm;
+it had never been run inside a run. Reason to try it now: at Lt. Surge four of twelve sixes win 9 of 9 while
+`cover`'s wins 4 of 9 and the table cannot tell them apart (M7). A first single run, seed 2003: 40 fights
+against 14 with `method` alone. Held-out seeds 2000-2099 in two halves (a run takes up to 17 minutes) →
+`results/rr_runs_msearched_held`. Claude's bet before reading: +3 fights or more over `method` (60%).

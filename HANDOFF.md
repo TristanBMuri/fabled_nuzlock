@@ -55,6 +55,9 @@ on with the next item. A bet cannot be asked: write your own bet into the notebo
 - [x] M7 (done: four of twelve pool sixes win 9 of 9, `cover`'s wins 4 of 9, and the table gives all twelve the same verdict; NOTEBOOK) The ceiling at Lt. Surge (#26): `cover`'s six and 11 `searched` candidates from the whole pool, 9
   battle seeds each (N2 found `cover`'s pool six wins only 4 of 9).
 
+- [ ] M8 `searched` at bosses on top of `method` (`rr_arms.py --arm method-searched`), held-out seeds in two halves
+  → `results/rr_runs_msearched_held`, paired with `rr_runs_method_held`.
+
 **Limits, in full.** Git only through `distrobox-host-exec git`; work on branch `rr/overnight`; commit locally
 after each finished item (results logs without poke-env WARNING lines); never commit on main, never push, never
 touch the engine fork's remote (changes there go into `rl/poke-engine.patch`). One heavy job at a time, at most
