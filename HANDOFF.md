@@ -49,7 +49,7 @@ on with the next item. A bet cannot be asked: write your own bet into the notebo
 - [x] M4 (not run: M1 shows no worths above the noise for single mons) M1 at an early state (before fight #7, after Brock) for the same seeds, if M1 shows worths above the noise.
 
 - [x] M5 (done: 22.24 against 13.29 fights, +8.95 ± 0.87; Misty 92 of 98; the wall moves to Lt. Surge, 35 of 75) M3 on the 100 held-out seeds (`results/rr_runs_routed_held`, against `rr_runs_base_held`).
-- [ ] M6 How much of the routing bound is legal at once: arm `method` (the player chooses where to look in a
+- [x] M6 (done: held-out 18.08 against 13.29, +4.79 ± 1.06, the bound is 22.24; development seeds +0.92 ± 1.57; NOTEBOOK) How much of the routing bound is legal at once: arm `method` (the player chooses where to look in a
   location, grass by day or night or a rod; the species is still drawn by rarity among those not caught yet),
   the method with the best expected safe answers to the next boss. 36 baseline seeds and the 100 held-out seeds.
 - [x] M7 (done: four of twelve pool sixes win 9 of 9, `cover`'s wins 4 of 9, and the table gives all twelve the same verdict; NOTEBOOK) The ceiling at Lt. Surge (#26): `cover`'s six and 11 `searched` candidates from the whole pool, 9

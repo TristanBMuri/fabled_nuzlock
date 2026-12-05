@@ -4731,3 +4731,21 @@ without a safe answer. Reading: Surge is beatable every time with the right six,
 does not tell the winning sixes from `cover`'s losing one. Unlike at Misty (N3: no better six in the box),
 at Surge the choice of six matters and needs more than the table: playing the candidates out (the `searched`
 chooser) or a learned fight prediction. This was measured on the whole pool, not on real boxes.
+**Legal routing by method (2026-12-05 night, M6; `results/rr_runs_method`, `rr_runs_method_held`, paired with
+the baselines).** In every location the player looks where the expected catch is best against the next boss;
+the species is still a random draw by rarity.
+
+| Seeds | Baseline | Method chosen (legal) | Best catch (upper bound) |
+|---|---|---|---|
+| 36 development | 15.39 | 16.31 (+0.92 ± 1.57; 16 further, 14 less) | 21.36 |
+| 100 held-out | 13.29 | 18.08 (+4.79 ± 1.06; 65 further, 23 less) | 22.24 |
+
+Held-out, by boss (won of reached), baseline → method: Brock 77/100 → 88/99, Misty 31/65 → 59/78, second
+Brendan 18/25 → 42/52, Lt. Surge 6/17 → 27/42. Runs end at Misty 19 (34), Lt. Surge 15, Brock 11 (23).
+Claude's bet before reading: about a third of the bound, +2 to +3 fights on the held-out seeds; outcome +4.8,
+a little over half of the bound there. On the 36 development seeds the gain is small and inside the noise;
+the two sets together (136 seeds) give about +3.8. Reading: a fully legal choice, where to look in each
+location, already recovers a good part of what the catches can give, and it needs only the matchup table at
+the next boss. The baseline picks the method at random, which no player does, so every number before today
+understates a sensible run. The rest of the gap to the bound needs steering the draw itself (dupes clause,
+Repel) or looking further than the next boss.
