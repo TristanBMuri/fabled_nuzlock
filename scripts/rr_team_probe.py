@@ -364,14 +364,15 @@ def cover_team(ctx, species: list[str]) -> tuple:
 
 def playable(ctx, species: list[str]) -> list[str]:
     """The run rules every stage applies: buildable, one per evolved species (dupes clause), no
-    Truant, no Ditto / Smeargle (poke-env: Transform / Sketch). A mon whose mega stone is in hand
+    Truant, no Ditto / Smeargle (poke-env: Transform / Sketch), no species the hardcore sheet calls
+    unobtainable (Shedinja; normal rules keep it). A mon whose mega stone is in hand
     is two candidates: `key` holds it, `key~` leaves it in the bag for another item (the user,
     2026-12-04: a mega is not always the better form, and only one mon can mega); a second stone
     (Charizardite Y) is a third, `key~stone`."""
     out, seen = [], set()
     for sp in species:
         m = mon_of(ctx, sp)
-        if m is None or m.ability == "Truant" or m.species in seen or base_species(sp) in ("ditto", "smeargle"):
+        if m is None or m.ability == "Truant" or m.species in seen or base_species(sp) in ("ditto", "smeargle") or to_id_str(m.species) in rp.UNOBTAINABLE:
             continue
         seen.add(m.species)
         out.append(sp)

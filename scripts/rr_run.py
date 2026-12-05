@@ -39,9 +39,11 @@ CANDS = 24  # --chooser searched: candidate sixes screened per fight (4 battles 
 
 
 def probe_args(seed: int, chooser: str) -> argparse.Namespace:
-    """The box probe's settings (results/rr_d19_all): greedy chooser, best4 sets, engine search 20000."""
+    """The box probe's settings (results/rr_d19_all): greedy chooser, best4 sets, engine search 20000.
+    RR_RULES=normal in the environment (so workers inherit it): the player plays normal rules (every move
+    and ability, Shedinja) against the same hardcore trainers; not normal mode's own trainers and caps."""
     return argparse.Namespace(
-        bosses="", n_solo=3, n_team=4, n_search=6, n_duel=4, search="9,8", seed=seed, workers=1, legal=True, normal=False,
+        bosses="", n_solo=3, n_team=4, n_search=6, n_duel=4, search="9,8", seed=seed, workers=1, legal=os.environ.get("RR_RULES") != "normal", normal=False,
         arena=True, blind_field=False, repair=False, boxes=0, chooser=chooser, cands=CANDS, n_screen=4, matchup=True,
         death_weight=6.0, no_items=False, items=True, engine=20000, engine_p=0.8, enemy="python", states=False,
         engine_opp="ai", sets="best4", alt=0, out=None)

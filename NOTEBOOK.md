@@ -4776,3 +4776,34 @@ bet before reading: `method` between +2.5 and +5 over the baseline (65%).
 (+0.92, +5.97) were the outlier. Over all 236 seeds: `method` +4.16 ± 0.69, `routed` +8.49 ± 0.54. With
 `method`: Brock 91/100 (78/99), Misty 61/76 (29/65), Lt. Surge 29/44 (8/18). Claude's bet before reading:
 `method` between +2.5 and +5; outcome +4.69. The night queue is finished.
+**What the agent decides, decided (2026-12-05 morning).** user call: yes to both (no confidence given), after
+the recommendation. (1) The agent's first learned decision is the catch (which location, which method, when to
+take a den; later the dupes clause and Repel); `cover` stays the fixed team chooser. (2) "Choose where to
+look" (`method`) joins the baseline, about 18 fights on the held-out sets. Basis: four measurements with no
+gain from changing the six, +4.16 ± 0.69 from the legal method choice and +8.49 ± 0.54 as the bound from the
+best catch (236 seeds). Open: the wording of the paper's question, and the design of the catch decision
+(state, actions, target), one choice at a time.
+**Shedinja in the baselines, checked (2026-12-05 morning).** Nincada: Viridian Forest and Forest Expansion,
+grass at night, 10%; evolves at 16. Shedinja was in 15 of 236 baseline runs and never reached Misty alive:
+died at Brock in 10, at a route fight (#8, #9) in 2, at the Rocket Grunt (#16) in 3. So it did not touch the
+Misty numbers; the fix (drop the branch) mainly changes Brock in about 6% of runs.
+**The new baseline without Shedinja (2026-12-05 morning).** Shedinja is out under hardcore rules only
+(`rr_probe.UNOBTAINABLE`, read from the sheet's line "Shedinja is unobtainable."; `playable` skips it); normal
+player rules keep it (`RR_RULES=normal`: every move and ability against the same hardcore trainers; normal
+mode's own trainers and caps are not built). Replay of `method` as `results/rr_runs_base2*`: 16.56 (36
+development seeds; one run changed, 16.31 before), 18.08 and 17.88 (held-out sets, every run identical). The
+`method` runs never had Shedinja: night grass in Viridian Forest is never the best method against Brock.
+Claude's bet before reading: within +-0.5 of 18.08 (75%); outcome: 0.00. user bet: none. So the baseline is
+18.08 / 17.88 fights, and Shedinja only ever appeared with random catches (15 of 236 runs, dead before
+Misty in all, 10 of them at Brock: Rock moves pass Wonder Guard and the permanent sandstorm kills it).
+**Can the script and the model use Shedinja? (2026-12-05 morning.)** The 15 seeds whose random catches bring
+Nincada, replayed under `RR_RULES=normal` with `cover` (`logs/rr_shedinja.json`, 210 fights; scratch script,
+`rr_data.run(seed, 0)`). `cover` fields Shedinja in 34 fights: Brock 15 of 15 runs (table: a safe answer to
+17% of his mons; died 9), Catcher Sammy 5 (died 0), Super Nerd Miguel 5 (died 1), Archer 1 (died 1),
+Youngster Timmy 4 as lead (safe against 67%; died 0), the Rocket Grunt #16 4 (died 4). The linear model's
+death chance for Shedinja: 13% on average against 44% observed (Brock 24% against 60%, Grunt 6% against
+100%); for every other mon in the same runs 15% against 16%. Claude's bets before reading: under 50% at Brock
+(65%) and at least 8 deaths at Brock (70%); both held. user bet: none. Reading: neither can use it. The
+model is calibrated on ordinary mons and wrong by a factor of three on Shedinja, because its inputs are
+matchup margins and a mon that lives or dies on a single hit (1 HP, Wonder Guard, weather) looks the same in
+them as any other. Not checked: which hit or weather killed it in each fight.

@@ -290,6 +290,7 @@ def choose_nature(species: str, moves: list[str], known: dict, boss: dict | None
 ABILITY_SWAPS: dict = {}  # hardcore only (hardcore()): ability id -> what the player's mon gets instead
 SPECIES_SWAPS: dict = {}  # species id -> its own replacement (Tyranitar: Intimidate, not Sand Force)
 KEEPS: dict = {}  # species id -> the ability it keeps despite the swap (Spinda: Contrary)
+UNOBTAINABLE: set = set()  # hardcore only: species the player cannot have (the sheet: "Shedinja is unobtainable.")
 
 
 def hardcore() -> None:
@@ -306,6 +307,7 @@ def hardcore() -> None:
     gauntlet.NO_SLOT_MOVES = gauntlet.NO_SLOT_MOVES | {"rest"}
     gauntlet.STATUS_MOVES = [m for m in gauntlet.STATUS_MOVES if m != "rest"]
     gauntlet.CHOICE_ALL_ATTACKS = True
+    UNOBTAINABLE.update(to_id_str(g.split(" is ")[0]) for g in r["general"] if g.endswith(" is unobtainable.") and " " not in g.split(" is ")[0])
     ABILITY_SWAPS.update({to_id_str(a): b for a, b in r["ability_changes"].items()})
     for name, ab in r["species_ability_changes"].items():  # "Mega Tyranitar" -> tyranitarmega
         SPECIES_SWAPS[to_id_str(name[5:]) + "mega" if name.startswith("Mega ") else to_id_str(name)] = ab

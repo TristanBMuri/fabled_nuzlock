@@ -88,7 +88,8 @@ unverified, the decisions waiting under "For the morning").
 
 Everything that changes the six does nothing; everything that changes the box moves runs by 5 to 9 fights.
 
-0. **What the agent decides, after this night.** The team decision has no room on top of `cover` (four
+0. **DECIDED 2026-12-05: (a), and `method` joins the baseline.** Next: design the catch decision with the
+   user, one choice at a time. Was: **What the agent decides, after this night.** The team decision has no room on top of `cover` (four
    measurements). The catches have. Options: (a) the agent's first learned decision becomes the catch (which
    location, which method, when to take a den, later the dupes clause and Repel), with `cover` as the fixed
    team chooser; (b) keep the team decision first as designed and change what the data varies; (c) both in
