@@ -4718,3 +4718,16 @@ Brendan 79 of 89 (18 of 25), Lt. Surge 35 of 75 (6 of 17), Erika 15 of 16. Runs 
 Giovanni 10, Brendan 10, Picnicker Dana 8, Picnicker Alicia 7, Misty 6. Reading: confirmed on seeds never
 looked at, and larger than on the 36 development seeds. With the catches chosen, the wall moves from Misty to
 Lt. Surge.
+**Legal routing by method, started (2026-12-05 night, M6).** `rr_arms.py --arm method`: in every location the
+player looks where the expected catch is best against the next boss (grass by day or night, a rod); the species
+is drawn by rarity among those not caught yet. Claude's bet before reading: about a third of the bound, +2 to
++3 fights on the held-out seeds (55%).
+**The ceiling at Lt. Surge (2026-12-05 night, M7).** Fight #26, the whole pool (287 species), `cover`'s six and
+11 `searched` candidates, 9 battle seeds each. `cover`'s six (Camerupt, Chimecho, Beheeyem, Illumise, Leavanny,
+Clodsire) wins 4 of 9 with 4.8 deaths. Four candidates win 9 of 9 with 1.1 to 2.3 deaths (for example Magneton,
+Whiscash, Swalot, Galarian Weezing, Mudsdale, Luxray; Sirfetch'd, Sandy Wormadam, Chimecho, Flamigo, Swalot,
+Quagsire), three win 8 of 9, the rest 6 or 7. All twelve have the same table verdict: one of his mons (Pawmot)
+without a safe answer. Reading: Surge is beatable every time with the right six, but here the matchup table
+does not tell the winning sixes from `cover`'s losing one. Unlike at Misty (N3: no better six in the box),
+at Surge the choice of six matters and needs more than the table: playing the candidates out (the `searched`
+chooser) or a learned fight prediction. This was measured on the whole pool, not on real boxes.

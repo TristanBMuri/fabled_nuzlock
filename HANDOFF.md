@@ -52,7 +52,7 @@ on with the next item. A bet cannot be asked: write your own bet into the notebo
 - [ ] M6 How much of the routing bound is legal at once: arm `method` (the player chooses where to look in a
   location, grass by day or night or a rod; the species is still drawn by rarity among those not caught yet),
   the method with the best expected safe answers to the next boss. 36 baseline seeds and the 100 held-out seeds.
-- [ ] M7 The ceiling at Lt. Surge (#26): `cover`'s six and 11 `searched` candidates from the whole pool, 9
+- [x] M7 (done: four of twelve pool sixes win 9 of 9, `cover`'s wins 4 of 9, and the table gives all twelve the same verdict; NOTEBOOK) The ceiling at Lt. Surge (#26): `cover`'s six and 11 `searched` candidates from the whole pool, 9
   battle seeds each (N2 found `cover`'s pool six wins only 4 of 9).
 
 **Limits, in full.** Git only through `distrobox-host-exec git`; work on branch `rr/overnight`; commit locally
