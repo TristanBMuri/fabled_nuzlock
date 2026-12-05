@@ -55,7 +55,7 @@ on with the next item. A bet cannot be asked: write your own bet into the notebo
 - [x] M7 (done: four of twelve pool sixes win 9 of 9, `cover`'s wins 4 of 9, and the table gives all twelve the same verdict; NOTEBOOK) The ceiling at Lt. Surge (#26): `cover`'s six and 11 `searched` candidates from the whole pool, 9
   battle seeds each (N2 found `cover`'s pool six wins only 4 of 9).
 
-- [ ] M8 `searched` at bosses on top of `method` (`rr_arms.py --arm method-searched`), held-out seeds in two halves
+- [x] M8 (done: 17.60 against 18.08 fights, −0.48 ± 0.92, at seven times the compute; no gain; NOTEBOOK) `searched` at bosses on top of `method` (`rr_arms.py --arm method-searched`), held-out seeds in two halves
   → `results/rr_runs_msearched_held`, paired with `rr_runs_method_held`.
 
 **Limits, in full.** Git only through `distrobox-host-exec git`; work on branch `rr/overnight`; commit locally
@@ -71,6 +71,26 @@ queue (nuzlock_rl)" and write the owner a morning summary in the thread (what ea
 unverified, the decisions waiting under "For the morning").
 
 ### For the morning
+
+**The night in one table** (fights cleared; details in NOTEBOOK, 2026-12-04 night and 2026-12-05):
+
+| What was changed | Seeds | Against | Change |
+|---|---|---|---|
+| The model's first-ranked six instead of `cover`'s (one fight) | 40 states | `cover`'s six | −0.13 ± 0.13 |
+| Keep the boss's only answers out of route fights | 36 | baseline 15.39 | −0.53 ± 0.63 |
+| Other candidate sixes at Misty | 29 boxes | `cover`'s six, 63% won | 46% won; best of twelve = luck |
+| `searched` chooser at bosses (on top of method routing) | 100 held-out | 18.08 | −0.48 ± 0.92 |
+| Choose where to look in each location (legal) | 100 held-out | 13.29 | +4.79 ± 1.06 |
+| Best catch from each location (upper bound, not legal) | 100 held-out | 13.29 | +8.95 ± 0.87 |
+
+Everything that changes the six does nothing; everything that changes the box moves runs by 5 to 9 fights.
+
+0. **What the agent decides, after this night.** The team decision has no room on top of `cover` (four
+   measurements). The catches have. Options: (a) the agent's first learned decision becomes the catch (which
+   location, which method, when to take a den, later the dupes clause and Repel), with `cover` as the fixed
+   team chooser; (b) keep the team decision first as designed and change what the data varies; (c) both in
+   one model. And: does "choose where to look" become part of the baseline (no player picks the method at
+   random), which lifts the baseline to about 18 fights? Recommendation: (a), and yes for the baseline.
 
 1. **Shedinja is playable although the hardcore sheet says it is unobtainable** (`nincada>shedinja` is a
    candidate; in a played team in 2 of 36 baseline runs and 8 of 100 held-out runs). Fix: drop the branch for

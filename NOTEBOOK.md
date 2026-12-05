@@ -4757,3 +4757,14 @@ it had never been run inside a run. Reason to try it now: at Lt. Surge four of t
 `cover`'s wins 4 of 9 and the table cannot tell them apart (M7). A first single run, seed 2003: 40 fights
 against 14 with `method` alone. Held-out seeds 2000-2099 in two halves (a run takes up to 17 minutes) →
 `results/rr_runs_msearched_held`. Claude's bet before reading: +3 fights or more over `method` (60%).
+**The `searched` chooser at bosses on top of legal routing (2026-12-05 night, M8; `results/rr_runs_msearched_held`,
+100 held-out seeds, paired with `rr_runs_method_held`).** Mean 17.60 against 18.08 fights (−0.48 ± 0.92; 30
+further, 26 same, 44 less), median 16 against 19 (the median moves a lot between 14 and 21 here, the mean is
+the steadier number). By boss, won of reached, `method` → with `searched`: Brock 88/99 → 89/99, Misty 59/78 →
+51/75, second Brendan 42/52 → 37/46, Lt. Surge 27/42 → 23/36, Erika 15/16 → 14/14. A run takes 5.9 minutes
+against 0.8. Claude's bet before reading: +3 fights or more (60%); outcome: no gain. The single trial run
+(seed 2003, 14 → 40) was luck. Reading: playing 12 candidate sixes 4 times each and taking the best does not
+beat `cover`'s six in real boxes, at seven times the cost. Four screen battles a six rank mostly on noise
+(N3: among twelve equal sixes the luckiest looks 15 points better). M7's finding that some sixes beat Surge 9
+of 9 was on the whole pool; in a run's own box it does not show. So `cover` stays the chooser, and the
+reference arm of the paper roadmap (`searched`) is measured: not better than `cover`.
